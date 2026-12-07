@@ -1,0 +1,897 @@
+<div id="mobile-experience" class="min-h-screen lg:hidden">
+
+
+  <!-- Social-Inspired Mobile Feed Shell (No Bottom Nav) -->
+  <div class="max-w-md mx-auto min-h-screen bg-[#FAF8F4] shadow-2xl relative pb-12">
+
+    <!-- Editable Offer Strip -->
+    <div id="m-promo-banner" class="bg-[#12372A] text-amber-50 text-[11px] py-2 px-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 min-w-0 flex-1">
+        <span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold text-[10px] shrink-0">OFFER</span>
+        <p id="m-promo-text" class="truncate font-medium">Complimentary stay when you book your wedding venue!</p>
+        <input
+          id="m-promo-input"
+          type="text"
+          class="hidden flex-1 bg-white/10 text-white px-2 py-0.5 rounded border border-amber-300/40 text-[11px] focus:outline-none"
+          value="Complimentary stay when you book your wedding venue!"
+          aria-label="Edit announcement"
+        />
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="m-edit-promo-btn" type="button" class="p-1 text-amber-200 hover:text-white cursor-pointer" aria-label="Edit offer">
+          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+        </button>
+        <button id="m-close-promo-btn" type="button" class="p-1 text-amber-200/80 hover:text-white cursor-pointer" aria-label="Dismiss offer">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Social App Header -->
+    <header class="sticky top-0 z-30 bg-[#FAF8F4]/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-[#12372A] text-amber-300 flex items-center justify-center shadow-sm">
+          <i data-lucide="trees" class="w-4 h-4"></i>
+        </span>
+        <div>
+          <span class="font-display font-bold text-base text-[#12372A] leading-none block">Acamms Lodge</span>
+          <span id="m-header-branch-sub" class="text-[11px] text-stone-500 font-medium">Mongu • Lusaka • Kalabo</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="m-open-saved-btn" type="button" class="relative p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition cursor-pointer" aria-label="View saved items">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+          <span id="m-saved-count-badge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#C86D3B] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button id="m-quick-book-trigger" type="button" class="inline-flex items-center gap-1.5 bg-[#12372A] text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition cursor-pointer">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-300"></i>
+          <span>Book</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stories / Branch & Highlights Row -->
+    <section aria-label="Branch Stories" class="bg-white border-b border-stone-200/70 px-3 py-3">
+      <div class="flex gap-3.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-story-branch="mongu" class="story-btn flex flex-col items-center gap-1 shrink-0 cursor-pointer">
+          <div class="story-ring p-[2.5px] rounded-full">
+            <img src="/images/hero.jpg" alt="Mongu" class="pointer-events-auto w-14 h-14 rounded-full object-cover border-2 border-white" />
+          </div>
+          <span class="text-[11px] font-bold text-[#12372A]">Mongu</span>
+        </button>
+
+        <button type="button" data-story-branch="lusaka" class="story-btn flex flex-col items-center gap-1 shrink-0 cursor-pointer opacity-75 hover:opacity-100 transition">
+          <div class="p-[2.5px] rounded-full bg-stone-300">
+            <img src="/images/room-double.jpg" alt="Lusaka" class="pointer-events-auto w-14 h-14 rounded-full object-cover border-2 border-white" />
+          </div>
+          <span class="text-[11px] font-medium text-stone-600">Lusaka</span>
+        </button>
+
+        <button type="button" data-story-branch="kalabo" class="story-btn flex flex-col items-center gap-1 shrink-0 cursor-pointer opacity-75 hover:opacity-100 transition">
+          <div class="p-[2.5px] rounded-full bg-stone-300">
+            <img src="/images/room-family.jpg" alt="Kalabo" class="pointer-events-auto w-14 h-14 rounded-full object-cover border-2 border-white" />
+          </div>
+          <span class="text-[11px] font-medium text-stone-600">Kalabo</span>
+        </button>
+
+        <button type="button" data-story-jump="post-map" class="story-jump-btn flex flex-col items-center gap-1 shrink-0 cursor-pointer">
+          <div class="p-[2.5px] rounded-full bg-emerald-500">
+            <div class="pointer-events-auto w-14 h-14 rounded-full bg-emerald-50 text-[#12372A] border-2 border-white flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <span class="text-[11px] font-medium text-stone-700">Directions</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feed Category Filter Pills -->
+    <div class="px-4 py-2.5 flex gap-2 overflow-x-auto no-scrollbar bg-[#FAF8F4] border-b border-stone-200/60">
+      <button type="button" data-feed-filter="all" class="feed-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#12372A] text-white cursor-pointer">For You</button>
+      <button type="button" data-feed-filter="rooms" class="feed-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-700 cursor-pointer">Rooms</button>
+      <button type="button" data-feed-filter="pools" class="feed-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-700 cursor-pointer">Pools &amp; Dining</button>
+      <button type="button" data-feed-filter="events" class="feed-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-700 cursor-pointer">Events</button>
+      <button type="button" data-feed-filter="map" class="feed-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-700 cursor-pointer">Map</button>
+    </div>
+
+    <!-- Main Social Feed Stream -->
+    <main class="divide-y divide-stone-200/80">
+
+      <!-- POST 1: Pinned Branch Hero + Inline Quick Book -->
+      <article class="feed-post bg-white" data-category="all">
+        <!-- Post Header -->
+        <div class="px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-[#12372A] text-amber-300 flex items-center justify-center font-display font-bold text-sm">A</div>
+            <div>
+              <div class="flex items-center gap-1">
+                <span class="text-xs font-bold text-[#12372A]">acamms.lodge</span>
+                <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 font-semibold ml-1">Pinned</span>
+              </div>
+              <p id="m-post-hero-location" class="text-[11px] text-stone-500">Along Limulunga Rd, Mongu</p>
+            </div>
+          </div>
+          <span id="m-post-branch-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-[#C86D3B]">Mongu Branch</span>
+        </div>
+
+        <!-- Post Media -->
+        <div class="relative">
+          <img src="/images/hero.jpg" alt="Acamms Lodge &amp; Gardens" class="w-full h-60 object-cover" />
+          <div class="absolute bottom-3 left-3 right-3 bg-black/55 backdrop-blur-md text-white p-3 rounded-xl">
+            <h1 class="font-display text-lg font-bold leading-snug">Tranquility And Hospitality, Our Promise</h1>
+            <p id="m-post-hero-caption" class="text-[11px] text-stone-200 mt-0.5">Serene gardens, two outdoor pools, and warm Zambian hospitality.</p>
+          </div>
+        </div>
+
+        <!-- Post Social Action Bar -->
+        <div class="px-4 pt-3 pb-2 flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <button type="button" data-like-id="m-hero" class="like-btn flex items-center gap-1 text-stone-700 hover:text-rose-600 cursor-pointer">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+              <span class="like-count text-xs font-semibold">128</span>
+            </button>
+            <button type="button" id="m-scroll-to-book-btn" class="flex items-center gap-1 text-stone-700 hover:text-[#12372A] cursor-pointer">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span class="text-xs font-semibold">Book</span>
+            </button>
+          </div>
+          <button type="button" data-save-id="m-hero" data-save-title="Acamms Lodge &amp; Gardens" data-save-sub="Mongu • Lusaka • Kalabo" class="save-btn text-stone-700 hover:text-[#12372A] cursor-pointer" aria-label="Save post">
+            <i data-lucide="bookmark" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="px-4 pb-3.5">
+          <p class="text-xs text-stone-600"><strong class="text-[#12372A]">acamms.lodge</strong> Tap <strong class="text-[#12372A]">Book</strong> to reserve rooms, day passes, or event packages in seconds.</p>
+        </div>
+      </article>
+
+      <!-- POSTS 2+: Dynamic Room Feed Posts -->
+      <div id="m-rooms-feed" class="divide-y divide-stone-200/80" data-category="rooms"></div>
+
+      <!-- POST: Pools & Day Passes -->
+      <article id="m-post-pools" class="feed-post bg-white" data-category="pools">
+        <div class="px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-[#C86D3B] flex items-center justify-center">
+              <i data-lucide="waves" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-[#12372A] block">Pools, Dining &amp; Day Passes</span>
+              <span class="text-[11px] text-stone-500">Two Main Pools • Kids' Pool • K50 Play Park</span>
+            </div>
+          </div>
+          <span id="m-daypass-total-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#12372A] text-amber-300">K1,500</span>
+        </div>
+
+        <img src="/images/pool.jpg" alt="Acamms Lodge swimming pool and terrace" class="w-full h-52 object-cover" />
+
+        <div class="p-4 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="flex items-center justify-between bg-[#FAF8F4] border border-stone-200 rounded-xl px-2.5 py-2">
+              <div><span class="font-semibold block">Individual</span><span class="text-[10px] text-[#C86D3B] font-bold">K1,500</span></div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-pass="individual" data-delta="-1" class="pass-step-btn w-6 h-6 rounded bg-white border border-stone-200 font-bold cursor-pointer">-</button>
+                <span id="m-pass-qty-individual" class="w-3 text-center font-bold">1</span>
+                <button type="button" data-pass="individual" data-delta="1" class="pass-step-btn w-6 h-6 rounded bg-white border border-stone-200 font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-[#FAF8F4] border border-stone-200 rounded-xl px-2.5 py-2">
+              <div><span class="font-semibold block">Couples</span><span class="text-[10px] text-[#C86D3B] font-bold">K2,750</span></div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-pass="couples" data-delta="-1" class="pass-step-btn w-6 h-6 rounded bg-white border border-stone-200 font-bold cursor-pointer">-</button>
+                <span id="m-pass-qty-couples" class="w-3 text-center font-bold">0</span>
+                <button type="button" data-pass="couples" data-delta="1" class="pass-step-btn w-6 h-6 rounded bg-white border border-stone-200 font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-[#FAF8F4] border border-stone-200 rounded-xl px-2.5 py-2">
+              <div><span class="font-semibold block">Family of 4</span><span class="text-[10px] text-[#C86D3B] font-bold">K5,000</span></div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-pass="family" data-delta="-1" class="pass-step-btn w-6 h-6 rounded bg-white border border-stone-200 font-bold cursor-pointer">-</button>
+                <span id="m-pass-qty-family" class="w-3 text-center font-bold">0</span>
+                <button type="button" data-pass="family" data-delta="1" class="pass-step-btn w-6 h-6 rounded bg-white border border-stone-200 font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-[#FAF8F4] border border-stone-200 rounded-xl px-2.5 py-2">
+              <div><span class="font-semibold block">Play Park</span><span class="text-[10px] text-[#C86D3B] font-bold">K50/child</span></div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-pass="playpark" data-delta="-1" class="pass-step-btn w-6 h-6 rounded bg-white border border-stone-200 font-bold cursor-pointer">-</button>
+                <span id="m-pass-qty-playpark" class="w-3 text-center font-bold">0</span>
+                <button type="button" data-pass="playpark" data-delta="1" class="pass-step-btn w-6 h-6 rounded bg-white border border-stone-200 font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="m-book-daypass-btn" type="button" class="w-full py-2.5 rounded-xl bg-[#12372A] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-300"></i>
+            <span>Reserve Day Passes on WhatsApp</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- POST: Weddings, Conferences & Workshops -->
+      <article id="m-post-events" class="feed-post bg-white p-4 space-y-3" data-category="events">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-emerald-100 text-[#12372A] flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-[#12372A] block">Weddings, Conferences &amp; Workshops</span>
+            <span class="text-[11px] text-[#C86D3B] font-semibold">Complimentary stay when booking wedding venue!</span>
+          </div>
+        </div>
+
+        <form id="m-corporate-quote-form" class="bg-[#FAF8F4] rounded-2xl border border-stone-200 p-3.5 space-y-2.5">
+          <input id="m-event-org" type="text" placeholder="Organization or Couple Name" required class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="m-event-type" class="rounded-xl border border-stone-300 bg-white px-2.5 py-2 text-xs" aria-label="Event Type">
+              <option value="Wedding &amp; Reception">Wedding &amp; Reception</option>
+              <option value="Corporate Conference">Corporate Conference</option>
+              <option value="NGO Workshop">NGO Workshop</option>
+            </select>
+            <input id="m-event-attendees" type="number" min="5" placeholder="Attendees" required class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs" />
+          </div>
+          <input id="m-event-date" type="date" required class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs" aria-label="Event Date" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#12372A] text-white font-bold text-xs cursor-pointer">
+            Request Event Quote via WhatsApp
+          </button>
+        </form>
+      </article>
+
+      <!-- POST: Map & Direct Reception -->
+      <article id="m-post-map" class="feed-post bg-white p-4 space-y-3" data-category="map">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-[#12372A] text-amber-300 flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-[#12372A] block">Our 3 Zambia Branches</span>
+              <span class="text-[11px] text-stone-500">Tap a pin or chat directly</span>
+            </div>
+          </div>
+          <button id="m-fit-all-map-btn" type="button" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 cursor-pointer">View All</button>
+        </div>
+
+        <div id="m-branch-map" class="w-full h-[220px] rounded-2xl overflow-hidden border border-stone-200 bg-emerald-950"></div>
+      </article>
+
+    </main>
+
+    <!-- Smart Floating Bottom-Right Reception Chat Button & Menu -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 w-full max-w-md z-40 px-4 pointer-events-none flex flex-col items-end gap-2.5">
+      <div id="m-fab-chat-menu" class="hidden pointer-events-auto w-64 bg-white rounded-2xl shadow-2xl border border-stone-200 p-3 space-y-2">
+        <div class="flex items-center justify-between px-1 pb-1 border-b border-stone-100">
+          <span class="text-xs font-bold text-[#12372A]">Chat with Reception</span>
+          <button id="m-close-fab-menu" type="button" class="text-stone-400 hover:text-stone-700 cursor-pointer" aria-label="Close chat menu">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <a href="https://wa.me/260770635332" target="_blank" rel="noopener noreferrer" data-fab-branch="mongu" class="fab-branch-link flex items-center justify-between p-2 rounded-xl hover:bg-emerald-50 transition">
+          <div>
+            <strong class="text-xs text-[#12372A] block">Mongu Reception</strong>
+            <span class="text-[11px] text-stone-500">Limulunga Rd • 0770 635 332</span>
+          </div>
+          <span class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Chat</span>
+        </a>
+        <a href="https://wa.me/260979569759" target="_blank" rel="noopener noreferrer" data-fab-branch="lusaka" class="fab-branch-link flex items-center justify-between p-2 rounded-xl hover:bg-emerald-50 transition">
+          <div>
+            <strong class="text-xs text-[#12372A] block">Lusaka Reception</strong>
+            <span class="text-[11px] text-stone-500">Roma, Mutobe Rd • 0979 569 759</span>
+          </div>
+          <span class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Chat</span>
+        </a>
+        <a href="https://wa.me/260973770046" target="_blank" rel="noopener noreferrer" data-fab-branch="kalabo" class="fab-branch-link flex items-center justify-between p-2 rounded-xl hover:bg-emerald-50 transition">
+          <div>
+            <strong class="text-xs text-[#12372A] block">Kalabo Reception</strong>
+            <span class="text-[11px] text-stone-500">Kalabo Town • 0973 770 046</span>
+          </div>
+          <span class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Chat</span>
+        </a>
+      </div>
+
+      <button
+        id="m-fab-chat-btn"
+        type="button"
+        aria-label="Open reception WhatsApp chat"
+        aria-expanded="false"
+        class="pointer-events-auto w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition cursor-pointer ring-4 ring-white/80"
+      >
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Compact Bottom-Sheet Booking Modal -->
+  <div id="m-booking-sheet-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="m-booking-sheet-title">
+    <div id="m-booking-bar" class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 shadow-2xl border-t sm:border border-stone-200 space-y-3.5">
+      <div class="w-10 h-1 bg-stone-300 rounded-full mx-auto sm:hidden"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="m-sheet-branch-label" class="text-[10px] font-bold uppercase tracking-wider text-[#C86D3B]">Mongu Branch</span>
+          <h3 id="m-booking-sheet-title" class="font-bold text-base text-[#12372A] leading-tight">Quick WhatsApp Booking</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
+            Est. <span id="m-booking-total-display">K950</span>
+          </span>
+          <button id="m-close-booking-sheet" type="button" class="p-1.5 rounded-full text-stone-400 hover:bg-stone-100 cursor-pointer" aria-label="Close booking sheet">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <form id="m-whatsapp-booking-form" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="m-checkin-input" class="block text-[11px] font-semibold text-stone-500 mb-1">Check-in</label>
+            <input type="date" id="m-checkin-input" required class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-medium" />
+          </div>
+          <div>
+            <span class="block text-[11px] font-semibold text-stone-500 mb-1">Nights</span>
+            <div class="flex items-center justify-between rounded-xl border border-stone-300 bg-stone-50 px-2 py-1">
+              <button type="button" id="m-nights-dec" class="w-7 h-7 rounded-lg bg-white border border-stone-200 font-bold text-xs cursor-pointer">-</button>
+              <span id="m-nights-display" class="text-xs font-bold text-[#12372A]">1 Night</span>
+              <button type="button" id="m-nights-inc" class="w-7 h-7 rounded-lg bg-white border border-stone-200 font-bold text-xs cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-[11px] font-semibold text-stone-500 mb-1">Guests</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-guest="1 Adult" class="guest-pill py-2 rounded-xl text-xs font-semibold bg-[#12372A] text-white cursor-pointer">1 Adult</button>
+            <button type="button" data-guest="2 Adults" class="guest-pill py-2 rounded-xl text-xs font-semibold bg-stone-50 border border-stone-200 text-stone-700 cursor-pointer">2 Adults</button>
+            <button type="button" data-guest="Family (4)" class="guest-pill py-2 rounded-xl text-xs font-semibold bg-stone-50 border border-stone-200 text-stone-700 cursor-pointer">Family (4)</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="m-package-select" class="block text-[11px] font-semibold text-stone-500 mb-1">Room / Package</label>
+          <select id="m-package-select" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 text-xs font-medium"></select>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#C86D3B] hover:bg-[#B25C2E] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Send Booking to WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Saved Items Modal -->
+  <div id="m-saved-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-sm text-[#12372A]">Saved Stays &amp; Offers</h3>
+        <button id="m-close-saved-modal" type="button" class="p-1.5 rounded-lg text-stone-400 hover:bg-stone-100 cursor-pointer" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="m-saved-list" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Preview Modal -->
+  <div id="m-whatsapp-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-bold text-sm text-[#12372A]">Ready to Send on WhatsApp</h3>
+          <p id="m-wa-modal-recipient" class="text-[11px] text-stone-500">To: Reception</p>
+        </div>
+        <button id="m-close-wa-modal" type="button" class="p-1.5 rounded-lg text-stone-400 hover:bg-stone-100 cursor-pointer" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <pre id="m-wa-modal-preview" class="whitespace-pre-wrap font-sans text-xs bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 text-stone-800 mb-4 max-h-52 overflow-y-auto"></pre>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="m-copy-wa-msg-btn" type="button" class="py-2.5 rounded-xl border border-stone-300 text-stone-700 text-xs font-bold cursor-pointer">Copy Message</button>
+        <a id="m-open-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="m-toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#12372A] text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg">
+    <span id="m-toast-msg">Copied</span>
+  </div>
+
+  
+
+</div>
+<script is:inline>
+
+    (function () {
+      const root = document.getElementById('mobile-experience');
+      if (!root) return;
+      const get = (id) => root.querySelector('#m-' + CSS.escape(id));
+      const IMGS = {
+        double: '/images/room-double.jpg',
+        family: '/images/room-family.jpg'
+      };
+
+      const BRANCHES = {
+        mongu: {
+          name: 'Mongu',
+          address: 'Along Limulunga Rd, Mongu',
+          phone: '260770635332',
+          coords: [-15.2484, 23.1274],
+          caption: 'Peaceful garden retreats along Limulunga Rd with two outdoor pools and event lawns.',
+          rooms: [
+            { id: 'mng-std-double', name: 'Standard Double Room', rate: 950, beds: '1 Double Bed', guests: '2 Adults', size: '26 m²', img: IMGS.double, likes: 42, desc: 'Garden-facing room with AC, rainfall shower, and complimentary English breakfast.' },
+            { id: 'mng-std-twin', name: 'Standard Twin Room', rate: 1050, beds: '2 Single Beds', guests: '2 Adults', size: '28 m²', img: IMGS.double, likes: 31, desc: 'Ideal for colleagues or friends traveling together with poolside access.' },
+            { id: 'mng-fam-chalet', name: 'Garden Family Chalet', rate: 1750, beds: '1 King + 2 Singles', guests: 'Family (4)', size: '48 m²', img: IMGS.family, likes: 64, desc: 'Spacious two-bedroom chalet with private lounge overlooking the Mongu gardens.' }
+          ]
+        },
+        lusaka: {
+          name: 'Lusaka',
+          address: '89 Mutobe Rd, Roma, Lusaka',
+          phone: '260979569759',
+          coords: [-15.3671, 28.3129],
+          caption: '36 serene guestrooms in Roma Township with poolside bar and 84 m² conference space.',
+          rooms: [
+            { id: 'lsk-std-double', name: 'Standard Double Room', rate: 1100, beds: '1 Double Bed', guests: '2 Adults', size: '28 m²', img: IMGS.double, likes: 55, desc: 'Garden-view room with rainfall shower, laptop workspace, and English breakfast.' },
+            { id: 'lsk-exec-double', name: 'Executive Double Suite', rate: 1450, beds: '1 King Bed', guests: '2 Adults', size: '34 m²', img: IMGS.double, likes: 79, desc: 'Upgraded executive suite in Roma with private patio and poolside bar access.' },
+            { id: 'lsk-fam-chalet', name: 'Roma Family Suite', rate: 2100, beds: '1 King + 2 Singles', guests: 'Family (4)', size: '52 m²', img: IMGS.family, likes: 91, desc: 'Generous family accommodation with lounge seating and direct pool access.' }
+          ]
+        },
+        kalabo: {
+          name: 'Kalabo',
+          address: 'Kalabo Town, Western Province',
+          phone: '260973770046',
+          coords: [-14.9911, 22.6789],
+          caption: 'Warm Western Province hospitality in Kalabo Town for fieldwork and relaxed retreats.',
+          rooms: [
+            { id: 'klb-std-double', name: 'Standard Double Room', rate: 850, beds: '1 Double Bed', guests: '2 Adults', size: '24 m²', img: IMGS.double, likes: 27, desc: 'Quiet AC double room with en-suite bathroom, Wi-Fi, and hearty breakfast.' },
+            { id: 'klb-fam-chalet', name: 'Kalabo Family Chalet', rate: 1600, beds: '1 King + 2 Singles', guests: 'Family (4)', size: '44 m²', img: IMGS.family, likes: 38, desc: 'Spacious family chalet with garden terrace in central Kalabo Town.' }
+          ]
+        }
+      };
+
+      const DAY_PASS_PRICES = {
+        individual: { label: 'Individual Pass', price: 1500 },
+        couples: { label: 'Couples Pass', price: 2750 },
+        family: { label: 'Family of 4 Pass', price: 5000 },
+        playpark: { label: "Kids' Play Park Access", price: 50 }
+      };
+
+      const state = {
+        activeBranch: 'mongu',
+        feedFilter: 'all',
+        nights: 1,
+        guests: '1 Adult',
+        dayPasses: { individual: 1, couples: 0, family: 0, playpark: 0 },
+        liked: new Set(),
+        saved: new Map(),
+        map: null
+      };
+
+      const formatZMW = (n) => 'K' + Number(n).toLocaleString('en-US');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = get('toast');
+        get('toast-msg').textContent = msg;
+        t.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard'), () => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Promo Banner
+      let editingPromo = false;
+      const promoText = get('promo-text');
+      const promoInput = get('promo-input');
+      get('edit-promo-btn').addEventListener('click', () => {
+        editingPromo = !editingPromo;
+        if (editingPromo) {
+          promoInput.value = promoText.textContent.trim();
+          promoText.classList.add('hidden');
+          promoInput.classList.remove('hidden');
+          promoInput.focus();
+        } else {
+          if (promoInput.value.trim()) promoText.textContent = promoInput.value.trim();
+          promoInput.classList.add('hidden');
+          promoText.classList.remove('hidden');
+          showToast('Offer updated');
+        }
+      });
+      get('close-promo-btn').addEventListener('click', () => get('promo-banner').classList.add('hidden'));
+
+      // Branch Stories Switcher
+      const packageSelect = get('package-select');
+      function updateBookingTotal() {
+        const opt = packageSelect.options[packageSelect.selectedIndex];
+        const rate = opt ? Number(opt.dataset.rate || 0) : 0;
+        get('booking-total-display').textContent = formatZMW(rate * state.nights);
+      }
+
+      function setActiveBranch(branchKey) {
+        state.activeBranch = branchKey;
+        const b = BRANCHES[branchKey];
+
+        root.querySelectorAll('.story-btn').forEach((btn) => {
+          const active = btn.dataset.storyBranch === branchKey;
+          const ring = btn.querySelector('div');
+          const label = btn.querySelector('span');
+          btn.classList.toggle('opacity-75', !active);
+          if (active) {
+            ring.className = 'story-ring p-[2.5px] rounded-full';
+            label.className = 'text-[11px] font-bold text-[#12372A]';
+          } else {
+            ring.className = 'p-[2.5px] rounded-full bg-stone-300';
+            label.className = 'text-[11px] font-medium text-stone-600';
+          }
+        });
+
+        get('post-hero-location').textContent = b.address;
+        get('post-branch-pill').textContent = `${b.name} Branch`;
+        get('sheet-branch-label').textContent = `${b.name} Branch`;
+        get('post-hero-caption').textContent = b.caption;
+
+        const opts = b.rooms.map((r) => ({ val: `${r.name} (${formatZMW(r.rate)}/night)`, rate: r.rate, label: `${r.name} — ${formatZMW(r.rate)}/night` }));
+        opts.push({ val: 'Conference Package (K650/person)', rate: 650, label: 'Conference Package — K650/person' });
+        packageSelect.innerHTML = opts.map((o) => `<option value="${o.val}" data-rate="${o.rate}">${o.label}</option>`).join('');
+        updateBookingTotal();
+        renderRoomsFeed();
+      }
+
+      root.querySelectorAll('.story-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveBranch(btn.dataset.storyBranch));
+      });
+
+      root.querySelectorAll('.story-jump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFeedFilter('all');
+          const el = get(btn.dataset.storyJump);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Feed Filter Pills
+      function applyFeedFilter(cat) {
+        state.feedFilter = cat;
+        root.querySelectorAll('.feed-filter-btn').forEach((b) => {
+          const active = b.dataset.feedFilter === cat;
+          b.className = active
+            ? 'feed-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#12372A] text-white cursor-pointer'
+            : 'feed-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-700 cursor-pointer';
+        });
+        root.querySelectorAll('.feed-post, #m-rooms-feed').forEach((el) => {
+          if (cat === 'all' || el.dataset.category === cat) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+        if ((cat === 'all' || cat === 'map') && state.map) {
+          setTimeout(() => state.map.invalidateSize(), 60);
+        }
+      }
+
+      root.querySelectorAll('.feed-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyFeedFilter(btn.dataset.feedFilter));
+      });
+
+      // Render Room Feed Posts
+      function renderRoomsFeed() {
+        const b = BRANCHES[state.activeBranch];
+        const container = get('rooms-feed');
+        container.innerHTML = b.rooms.map((room) => {
+          const isLiked = state.liked.has(room.id);
+          const isSaved = state.saved.has(room.id);
+          const count = room.likes + (isLiked ? 1 : 0);
+          return `
+            <article class="bg-white">
+              <div class="px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-[#12372A] text-amber-300 flex items-center justify-center font-display font-bold text-xs">${b.name[0]}</div>
+                  <div>
+                    <span class="text-xs font-bold text-[#12372A] block">${room.name}</span>
+                    <span class="text-[11px] text-stone-500">${b.name} • ${room.size} • ${room.beds}</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-[#12372A] bg-amber-100 px-2.5 py-1 rounded-full">${formatZMW(room.rate)}/nt</span>
+              </div>
+
+              <img src="${room.img}" alt="${room.name}" class="w-full h-56 object-cover" />
+
+              <div class="px-4 pt-3 pb-1.5 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <button type="button" data-like-id="${room.id}" class="like-btn flex items-center gap-1 ${isLiked ? 'text-rose-600' : 'text-stone-700'} cursor-pointer">
+                    <i data-lucide="heart" class="w-5 h-5 ${isLiked ? 'fill-rose-600' : ''}"></i>
+                    <span class="like-count text-xs font-semibold">${count}</span>
+                  </button>
+                  <button type="button" data-book-room="${room.id}" class="book-room-post-btn flex items-center gap-1 text-[#12372A] font-bold text-xs cursor-pointer">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    <span>Select &amp; Book</span>
+                  </button>
+                </div>
+                <button type="button" data-save-id="${room.id}" data-save-title="${room.name}" data-save-sub="${b.name} • ${formatZMW(room.rate)}/night" class="save-btn ${isSaved ? 'text-[#C86D3B]' : 'text-stone-700'} cursor-pointer" aria-label="Save room">
+                  <i data-lucide="bookmark" class="w-5 h-5 ${isSaved ? 'fill-[#C86D3B]' : ''}"></i>
+                </button>
+              </div>
+
+              <div class="px-4 pb-4">
+                <p class="text-xs text-stone-700"><strong class="text-[#12372A]">acamms.${b.name.toLowerCase()}</strong> ${room.desc}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      // Like & Save Delegation
+      function updateSavedBadge() {
+        const badge = get('saved-count-badge');
+        const n = state.saved.size;
+        badge.textContent = String(n);
+        badge.classList.toggle('hidden', n === 0);
+      }
+
+      root.addEventListener('click', (e) => {
+        const likeBtn = e.target.closest('.like-btn');
+        if (likeBtn) {
+          const id = likeBtn.dataset.likeId;
+          const countEl = likeBtn.querySelector('.like-count');
+          const icon = likeBtn.querySelector('svg');
+          let val = Number(countEl.textContent);
+          if (state.liked.has(id)) {
+            state.liked.delete(id);
+            countEl.textContent = String(val - 1);
+            likeBtn.classList.remove('text-rose-600');
+            if (icon) icon.classList.remove('fill-rose-600');
+          } else {
+            state.liked.add(id);
+            countEl.textContent = String(val + 1);
+            likeBtn.classList.add('text-rose-600');
+            if (icon) icon.classList.add('fill-rose-600');
+          }
+          return;
+        }
+
+        const saveBtn = e.target.closest('.save-btn');
+        if (saveBtn) {
+          const id = saveBtn.dataset.saveId;
+          const icon = saveBtn.querySelector('svg');
+          if (state.saved.has(id)) {
+            state.saved.delete(id);
+            saveBtn.classList.remove('text-[#C86D3B]');
+            if (icon) icon.classList.remove('fill-[#C86D3B]');
+            showToast('Removed from saved');
+          } else {
+            state.saved.set(id, { title: saveBtn.dataset.saveTitle, sub: saveBtn.dataset.saveSub });
+            saveBtn.classList.add('text-[#C86D3B]');
+            if (icon) icon.classList.add('fill-[#C86D3B]');
+            showToast('Saved for later');
+          }
+          updateSavedBadge();
+          return;
+        }
+
+        const shareBtn = e.target.closest('.share-btn');
+        if (shareBtn) {
+          copyText(shareBtn.dataset.shareText);
+          return;
+        }
+
+        const bookRoomBtn = e.target.closest('.book-room-post-btn');
+        if (bookRoomBtn) {
+          const b = BRANCHES[state.activeBranch];
+          const room = b.rooms.find((r) => r.id === bookRoomBtn.dataset.bookRoom);
+          if (!room) return;
+          packageSelect.value = `${room.name} (${formatZMW(room.rate)}/night)`;
+          updateBookingTotal();
+          openBookingSheet();
+        }
+      });
+
+      // Saved Modal
+      get('open-saved-btn').addEventListener('click', () => {
+        const list = get('saved-list');
+        if (state.saved.size === 0) {
+          list.innerHTML = '<p class="text-stone-500 text-center py-6">Tap the bookmark icon on any room or offer to save it here.</p>';
+        } else {
+          list.innerHTML = Array.from(state.saved.values())
+            .map((item) => `<div class="p-3 rounded-xl bg-[#FAF8F4] border border-stone-200"><strong class="text-[#12372A] block">${item.title}</strong><span class="text-stone-500">${item.sub}</span></div>`)
+            .join('');
+        }
+        get('saved-modal').classList.remove('hidden');
+      });
+      get('close-saved-modal').addEventListener('click', () => get('saved-modal').classList.add('hidden'));
+
+      // Compact Bottom-Sheet Booking
+      const bookingSheetModal = get('booking-sheet-modal');
+      function openBookingSheet() {
+        bookingSheetModal.classList.remove('hidden');
+      }
+      function closeBookingSheet() {
+        bookingSheetModal.classList.add('hidden');
+      }
+      get('close-booking-sheet').addEventListener('click', closeBookingSheet);
+      bookingSheetModal.addEventListener('click', (e) => {
+        if (e.target === bookingSheetModal) closeBookingSheet();
+      });
+      function scrollToBook() {
+        openBookingSheet();
+      }
+      get('quick-book-trigger').addEventListener('click', scrollToBook);
+      get('scroll-to-book-btn').addEventListener('click', scrollToBook);
+
+      function renderNights() {
+        get('nights-display').textContent = `${state.nights} ${state.nights === 1 ? 'Night' : 'Nights'}`;
+        updateBookingTotal();
+      }
+      get('nights-dec').addEventListener('click', () => { state.nights = Math.max(1, state.nights - 1); renderNights(); });
+      get('nights-inc').addEventListener('click', () => { state.nights = Math.min(14, state.nights + 1); renderNights(); });
+      packageSelect.addEventListener('change', updateBookingTotal);
+
+      root.querySelectorAll('.guest-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.guests = pill.dataset.guest;
+          root.querySelectorAll('.guest-pill').forEach((p) => {
+            const active = p.dataset.guest === state.guests;
+            p.className = active
+              ? 'guest-pill py-1.5 rounded-xl text-[11px] font-semibold bg-[#12372A] text-white cursor-pointer'
+              : 'guest-pill py-1.5 rounded-xl text-[11px] font-semibold bg-white border border-stone-200 text-stone-700 cursor-pointer';
+          });
+        });
+      });
+
+      // WhatsApp Modal
+      function openWhatsAppModal(phone, branchName, msg) {
+        get('wa-modal-recipient').textContent = `To: Acamms Lodge ${branchName} (+${phone})`;
+        get('wa-modal-preview').textContent = msg;
+        get('open-wa-link').href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+        get('whatsapp-modal').classList.remove('hidden');
+      }
+      get('close-wa-modal').addEventListener('click', () => get('whatsapp-modal').classList.add('hidden'));
+      get('copy-wa-msg-btn').addEventListener('click', () => copyText(get('wa-modal-preview').textContent));
+
+      get('whatsapp-booking-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const b = BRANCHES[state.activeBranch];
+        const msg = [
+          `Hello Acamms Lodge & Gardens (${b.name}),`,
+          `• Package: ${packageSelect.value}`,
+          `• Check-in: ${get('checkin-input').value}`,
+          `• Nights: ${state.nights}`,
+          `• Guests: ${state.guests}`,
+          `• Est. Total: ${get('booking-total-display').textContent}`
+        ].join('\n');
+        closeBookingSheet();
+        openWhatsAppModal(b.phone, b.name, msg);
+      });
+
+      // Day Passes
+      function updateDayPassUI() {
+        let total = 0;
+        Object.keys(DAY_PASS_PRICES).forEach((k) => {
+          total += state.dayPasses[k] * DAY_PASS_PRICES[k].price;
+          get(`pass-qty-${k}`).textContent = String(state.dayPasses[k]);
+        });
+        get('daypass-total-badge').textContent = formatZMW(total);
+      }
+      root.querySelectorAll('.pass-step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.pass;
+          state.dayPasses[k] = Math.max(0, Math.min(20, state.dayPasses[k] + Number(btn.dataset.delta)));
+          updateDayPassUI();
+        });
+      });
+      get('book-daypass-btn').addEventListener('click', () => {
+        const b = BRANCHES[state.activeBranch];
+        const lines = [];
+        let total = 0;
+        Object.keys(DAY_PASS_PRICES).forEach((k) => {
+          if (state.dayPasses[k] > 0) {
+            const sub = state.dayPasses[k] * DAY_PASS_PRICES[k].price;
+            total += sub;
+            lines.push(`• ${state.dayPasses[k]}x ${DAY_PASS_PRICES[k].label} (${formatZMW(sub)})`);
+          }
+        });
+        if (!lines.length) return showToast('Select at least 1 pass');
+        openWhatsAppModal(b.phone, b.name, `Hello Acamms Lodge (${b.name}),\nDay Pass Booking:\n${lines.join('\n')}\n• Total: ${formatZMW(total)}`);
+      });
+
+      // Events
+      get('corporate-quote-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const b = BRANCHES[state.activeBranch];
+        const msg = [
+          `Hello Acamms Lodge & Gardens (${b.name}),`,
+          `Event Quote Request:`,
+          `• Name: ${get('event-org').value.trim()}`,
+          `• Type: ${get('event-type').value}`,
+          `• Attendees: ${get('event-attendees').value}`,
+          `• Date: ${get('event-date').value}`
+        ].join('\n');
+        openWhatsAppModal(b.phone, b.name, msg);
+      });
+
+      // Map
+      function initMap() {
+        if (typeof L === 'undefined') return;
+        const map = L.map('m-branch-map', { scrollWheelZoom: false }).setView([-15.25, 25.5], 5);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri'
+        }).addTo(map);
+        const coords = [];
+        Object.keys(BRANCHES).forEach((k) => {
+          const b = BRANCHES[k];
+          L.marker(b.coords).addTo(map).bindPopup(`<strong>${b.name}</strong><br/>${b.address}`).on('click', () => setActiveBranch(k));
+          coords.push(b.coords);
+        });
+        state.map = map;
+        map.fitBounds(coords, { padding: [25, 25] });
+        new ResizeObserver(() => { if (map.getContainer().clientWidth) map.invalidateSize(); }).observe(map.getContainer());
+      }
+      get('fit-all-map-btn').addEventListener('click', () => {
+        if (state.map) state.map.fitBounds(Object.values(BRANCHES).map((b) => b.coords), { padding: [25, 25] });
+      });
+
+      // Init dates
+      const today = new Date();
+      const fmt = (d) => d.toISOString().split('T')[0];
+      get('checkin-input').value = fmt(today);
+      get('checkin-input').min = fmt(today);
+      get('event-date').value = fmt(new Date(today.getTime() + 86400000));
+      get('event-date').min = fmt(today);
+
+
+      // Smart Floating Chat Menu
+      const fabChatBtn = get('fab-chat-btn');
+      const fabChatMenu = get('fab-chat-menu');
+      const closeFabMenu = get('close-fab-menu');
+
+      function toggleFabMenu(forceState) {
+        const isHidden = typeof forceState === 'boolean' ? !forceState : fabChatMenu.classList.contains('hidden');
+        fabChatMenu.classList.toggle('hidden', !isHidden);
+        fabChatBtn.setAttribute('aria-expanded', String(isHidden));
+        root.querySelectorAll('.fab-branch-link').forEach((link) => {
+          link.classList.toggle('bg-emerald-50', link.dataset.fabBranch === state.activeBranch);
+          link.classList.toggle('ring-1', link.dataset.fabBranch === state.activeBranch);
+          link.classList.toggle('ring-emerald-300', link.dataset.fabBranch === state.activeBranch);
+        });
+      }
+
+      fabChatBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleFabMenu();
+      });
+      closeFabMenu.addEventListener('click', () => toggleFabMenu(false));
+      document.addEventListener('click', (e) => {
+        if (!fabChatMenu.classList.contains('hidden') && !fabChatMenu.contains(e.target) && e.target !== fabChatBtn) {
+          toggleFabMenu(false);
+        }
+      });
+
+      setActiveBranch('mongu');
+      updateDayPassUI();
+      initMap();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    })();
+  
+</script>
