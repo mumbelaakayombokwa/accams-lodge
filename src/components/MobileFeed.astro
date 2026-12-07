@@ -28,27 +28,27 @@
     </div>
 
     <!-- Top Social App Header -->
-    <header class="sticky top-0 z-30 bg-[#FAF8F4]/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <span class="w-8 h-8 rounded-full bg-[#12372A] text-amber-300 flex items-center justify-center shadow-sm">
-          <i data-lucide="trees" class="w-4 h-4"></i>
+    <header class="sticky top-0 z-30 relative bg-[#FAF8F4]/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="#m-hero" class="flex shrink-0 items-center gap-3" aria-label="Acamms Lodge &amp; Gardens home">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#12372A] text-amber-300 shadow-sm">
+          <i data-lucide="trees" class="h-5 w-5"></i>
         </span>
-        <div>
-          <span class="font-display font-bold text-base text-[#12372A] leading-none block">Acamms Lodge</span>
-          <span id="m-header-branch-sub" class="text-[11px] text-stone-500 font-medium">Mongu • Lusaka • Kalabo</span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="m-open-saved-btn" type="button" class="relative p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition cursor-pointer" aria-label="View saved items">
-          <i data-lucide="bookmark" class="w-4 h-4"></i>
-          <span id="m-saved-count-badge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#C86D3B] text-white text-[10px] font-bold flex items-center justify-center">0</span>
-        </button>
-        <button id="m-quick-book-trigger" type="button" class="inline-flex items-center gap-1.5 bg-[#12372A] text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition cursor-pointer">
-          <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-300"></i>
-          <span>Book</span>
-        </button>
-      </div>
+        <span>
+          <span class="block font-display text-lg font-bold leading-none text-[#12372A]">Acamms Lodge</span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-stone-500">&amp; Gardens</span>
+        </span>
+      </a>
+      <button id="m-header-menu-btn" type="button" class="flex h-10 w-10 items-center justify-center rounded-xl bg-stone-100 text-stone-700 transition hover:bg-stone-200" aria-label="Open menu" aria-expanded="false" aria-controls="m-header-menu">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+      <nav id="m-header-menu" class="hidden absolute right-3 top-full z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-stone-200 bg-white p-2 shadow-xl" aria-label="App menu">
+        <button id="m-quick-book-trigger" data-menu-action type="button" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#12372A] transition hover:bg-emerald-50"><i data-lucide="message-circle" class="h-4 w-4 text-emerald-700"></i><span>Book a stay</span></button>
+        <button id="m-open-saved-btn" data-menu-action type="button" class="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-stone-700 transition hover:bg-stone-50"><span class="flex items-center gap-3"><i data-lucide="bookmark" class="h-4 w-4"></i><span>Saved stays</span></span><span id="m-saved-count-badge" class="hidden h-5 min-w-5 items-center justify-center rounded-full bg-[#C86D3B] px-1 text-[10px] font-bold text-white">0</span></button>
+        <div class="my-1 border-t border-stone-100"></div>
+        <a href="#m-post-pools" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-stone-50"><i data-lucide="waves" class="h-4 w-4"></i>Pools &amp; Day Passes</a>
+        <a href="#m-post-events" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-stone-50"><i data-lucide="sparkles" class="h-4 w-4"></i>Events &amp; Workshops</a>
+        <a href="#m-post-map" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-stone-50"><i data-lucide="map-pin" class="h-4 w-4"></i>Locations &amp; Map</a>
+      </nav>
     </header>
 
     <!-- Stories / Branch & Highlights Row -->
@@ -470,6 +470,18 @@
         saved: new Map(),
         map: null
       };
+
+      const headerMenuButton = get('header-menu-btn');
+      const headerMenu = get('header-menu');
+      function setHeaderMenu(open) {
+        headerMenu.classList.toggle('hidden', !open);
+        headerMenuButton.setAttribute('aria-expanded', String(open));
+        headerMenuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      headerMenuButton.addEventListener('click', () => setHeaderMenu(headerMenu.classList.contains('hidden')));
+      headerMenu.addEventListener('click', (e) => { if (e.target.closest('[data-menu-action], a')) setHeaderMenu(false); });
+      document.addEventListener('click', (e) => { if (!headerMenu.contains(e.target) && !headerMenuButton.contains(e.target)) setHeaderMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setHeaderMenu(false); });
 
       const formatZMW = (n) => 'K' + Number(n).toLocaleString('en-US');
 
