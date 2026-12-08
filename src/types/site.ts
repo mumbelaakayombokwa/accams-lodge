@@ -1,4 +1,4 @@
-export type SocialPlatform = "facebook" | "instagram" | "twitter" | "x";
+export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "twitter" | "x";
 
 export interface SocialProfile {
   platform: SocialPlatform;
