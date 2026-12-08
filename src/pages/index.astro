@@ -8,13 +8,13 @@ import type { Branch } from "../types/lodging";
 import type { ImageSlide } from "../types/media";
 const branches: Branch[] = Object.values(BRANCHES);
 const heroSlides: ImageSlide[] = [
-  { src: "/images/hero-pool.jpg", alt: "The outdoor pool and gardens at Acamms Lodge" },
+  { src: "/images/hero-pool.jpg", alt: "The outdoor pool and gardens at Acamm's Lodge" },
   { src: "/images/hero-mongu.jpg", alt: "A lodge surrounded by the natural gardens of Mongu" },
-  { src: "/images/hero-room.jpg", alt: "A comfortable Acamms Lodge guest room" },
+  { src: "/images/hero-room.jpg", alt: "A comfortable Acamm's Lodge guest room" },
 ];
 ---
 
-<BaseLayout title="Acamms Lodge & Gardens | A place to return to">
+<BaseLayout title="Acamm's Lodge & Gardens | A place to return to">
   <main>
     <ResortHeader />
     <ResortHero slides={heroSlides} />
@@ -27,7 +27,7 @@ const heroSlides: ImageSlide[] = [
 
     <section id="hotel" class="bg-[#FAF8F4] py-16 sm:py-24 lg:py-32">
       <div class="mx-auto grid max-w-[1500px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
-        <div class="reveal relative lg:col-span-7"><img src="/images/pool.jpg" alt="Relax by the outdoor pool and garden" class="h-[340px] w-full object-cover sm:h-[520px]" loading="lazy"/><span class="image-caption">Acamms Lodge &amp; Gardens · Zambia</span></div>
+        <div class="reveal relative lg:col-span-7"><img src="/images/pool.jpg" alt="Relax by the outdoor pool and garden" class="h-[340px] w-full object-cover sm:h-[520px]" loading="lazy"/><span class="image-caption">Acamm's Lodge &amp; Gardens · Zambia</span></div>
         <div class="reveal lg:col-span-5 lg:pl-4"><p class="eyebrow">A little space to breathe</p><h2 class="mt-4 max-w-xl font-display text-4xl leading-[1.08] text-[#12372A] sm:text-5xl">The stay is in the feeling.</h2><p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">Slow mornings in the garden. An afternoon by the pool. A warm welcome that makes every visit feel familiar. Find your own pace across our three Zambian locations.</p><div class="mt-9 grid grid-cols-2 gap-5 border-t border-stone-300 pt-5"><div><strong class="block font-display text-2xl font-medium text-[#12372A]">03</strong><span class="mt-1 block text-[9px] font-semibold uppercase tracking-[.18em] text-stone-500">Distinct locations</span></div><div><strong class="block font-display text-2xl font-medium text-[#12372A]">Always</strong><span class="mt-1 block text-[9px] font-semibold uppercase tracking-[.18em] text-stone-500">A warm welcome</span></div></div></div>
       </div>
     </section>
@@ -43,7 +43,7 @@ const heroSlides: ImageSlide[] = [
     <section id="wellness" class="overflow-hidden bg-[#12372A] py-16 text-[#FAF8F4] sm:py-24">
       <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12"><div class="section-heading section-heading-light reveal"><span class="section-number">II</span><div><p class="eyebrow">Slow down</p><h2>Find your own rhythm.</h2></div></div>
         <div class="grid gap-5 lg:grid-cols-12"><article class="feature-tile reveal lg:col-span-7"><img src="/images/pool.jpg" alt="Outdoor pool surrounded by greenery" loading="lazy"/><div><p class="eyebrow">Breathe out</p><h3>Poolside afternoons</h3><p>Cool water, green views, and room to let the day unfold.</p><a href="#day-passes" class="light-link">Explore day passes ↗</a></div></article><article class="feature-tile feature-tile-small reveal lg:col-span-5"><img src="/images/room-family.jpg" alt="A welcoming garden retreat" loading="lazy"/><div><p class="eyebrow">Gather together</p><h3>Room for everyone</h3><p>Make an easy day of it with family and friends.</p><a href="#day-passes" class="light-link">Plan a visit ↗</a></div></article></div>
-        <div id="day-passes" class="mt-8 grid gap-6 border-t border-white/20 pt-7 lg:grid-cols-[1fr_auto] lg:items-center"><div><p class="eyebrow text-amber-200">A day at Acamms</p><h3 class="mt-2 font-display text-2xl">Day passes &amp; play park</h3><p class="mt-2 max-w-xl text-sm leading-6 text-white/70">A pool day, a family afternoon, or a little time in the gardens. Ask your preferred branch about availability.</p></div><div class="flex flex-wrap items-center gap-3"><label class="sr-only" for="day-pass-kind">Pass type</label><select id="day-pass-kind" class="editorial-select">{Object.entries({individual:'Individual Pass',couples:'Couples Pass',family:'Family of 4 Pass',playpark:'Kids’ Play Park'}).map(([k,v])=><option value={k}>{v}</option>)}</select><div class="flex items-center rounded-full border border-white/30"><button id="pass-minus" type="button" class="stepper">−</button><span id="pass-count" class="w-8 text-center text-sm">1</span><button id="pass-plus" type="button" class="stepper">+</button></div><button id="pass-book" type="button" class="rounded-full bg-amber-300 px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-[#12372A]">Ask about a pass</button></div></div>
+        <div id="day-passes" class="mt-8 grid gap-6 border-t border-white/20 pt-7 lg:grid-cols-[1fr_auto] lg:items-center"><div><p class="eyebrow text-amber-200">A day at Acamm's</p><h3 class="mt-2 font-display text-2xl">Day passes &amp; play park</h3><p class="mt-2 max-w-xl text-sm leading-6 text-white/70">A pool day, a family afternoon, or a little time in the gardens. Ask your preferred branch about availability.</p></div><div class="day-pass-controls flex flex-wrap items-center gap-3"><label class="sr-only" for="day-pass-kind">Pass type</label><select id="day-pass-kind" class="editorial-select">{Object.entries({individual:'Individual Pass',couples:'Couples Pass',family:'Family of 4 Pass',playpark:'Kids’ Play Park'}).map(([k,v])=><option value={k}>{v}</option>)}</select><div class="flex items-center rounded-full border border-white/30"><button id="pass-minus" type="button" class="stepper">−</button><span id="pass-count" class="w-8 text-center text-sm">1</span><button id="pass-plus" type="button" class="stepper">+</button></div><button id="pass-book" type="button" class="rounded-full bg-amber-300 px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-[#12372A]">Ask about a pass</button></div></div>
       </div>
     </section>
 
@@ -57,7 +57,7 @@ const heroSlides: ImageSlide[] = [
     </EditorialSection>
   </main>
 
-  <footer class="bg-[#12372A] px-5 py-8 text-white sm:px-8 lg:px-12"><div class="mx-auto flex max-w-[1500px] flex-col justify-between gap-4 text-[10px] text-white/70 sm:flex-row sm:items-center"><span>© {new Date().getFullYear()} Acamms Lodge &amp; Gardens</span><span>Mongu · Lusaka · Kalabo</span><a href="#home" class="uppercase tracking-[.16em] text-white">Back to top ↑</a></div></footer>
+  <footer class="bg-[#12372A] px-5 py-8 text-white sm:px-8 lg:px-12"><div class="mx-auto flex max-w-[1500px] flex-col justify-between gap-4 text-[10px] text-white/70 sm:flex-row sm:items-center"><span>© {new Date().getFullYear()} Acamm's Lodge &amp; Gardens</span><span>Mongu · Lusaka · Kalabo</span><a href="#home" class="uppercase tracking-[.16em] text-white">Back to top ↑</a></div></footer>
 
   <div id="booking-modal" class="modal-shell" aria-hidden="true"><div class="booking-panel"><button id="booking-close" class="modal-close" aria-label="Close booking dialog">×</button><p class="eyebrow">Your stay, your way</p><h2 class="mt-2 font-display text-3xl text-[#12372A]">Find your stay.</h2><p id="booking-branch-copy" class="mt-2 text-sm text-stone-600">Choose a lodge and send a request to reception.</p><form id="booking-form" class="mt-6 grid gap-3 sm:grid-cols-2"><label class="field-label">Lodge<select id="booking-branch" class="editorial-input">{branches.map(b=><option value={b.key}>{b.name}</option>)}</select></label><label class="field-label">Check-in<input id="booking-date" required type="date" class="editorial-input"/></label><label class="field-label sm:col-span-2">Stay<select id="booking-room" class="editorial-input">{branches.flatMap(b=>b.rooms.map(room=><option value={room.id} data-branch={b.key} data-rate={room.rate} hidden={b.key!=='mongu'}>{room.name} — K{room.rate.toLocaleString()} / night</option>))}</select></label><button class="mt-2 rounded-full bg-[#12372A] px-6 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white sm:col-span-2">Continue with WhatsApp ↗</button></form></div></div>
 
@@ -68,6 +68,7 @@ const heroSlides: ImageSlide[] = [
 
 <style is:global>
   :root { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  *, *::before, *::after { box-sizing: border-box; }
   body { background: #faf8f4; color: #202722; }
   body.menu-open, body.modal-open { overflow: hidden; }
   ::selection { background: #12372a; color: #fff; }
@@ -96,14 +97,16 @@ const heroSlides: ImageSlide[] = [
   .chapter-link span { color: #c86d3b; font-size: .55rem; }
   .chapter-link:hover, .chapter-link.is-current { color: #12372a; }
   .section-heading { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 2rem; color: #12372a; }
-  .section-heading h2 { margin-top: .25rem; font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.2rem,5vw,4.2rem); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; }
+  .section-heading > div { min-width: 0; }
+  .section-heading h2 { margin-top: .25rem; font-family: "Playfair Display", Georgia, serif; font-size: clamp(2rem,5vw,4.2rem); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
   .section-number { padding-top: .4rem; color: #c86d3b; font-size: .65rem; font-weight: 700; letter-spacing: .17em; }
   .section-heading-light { color: #faf8f4; }
   .eyebrow { color: #c86d3b; font-size: .6rem; font-weight: 700; letter-spacing: .2em; line-height: 1.6; text-transform: uppercase; }
   .section-heading-light .eyebrow { color: #e8c28c; }
   .editorial-section { scroll-margin-top: 6rem; }
   .image-caption { position: absolute; right: 0; bottom: 0; padding: .65rem .85rem; background: #12372acc; color: #fff; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; }
-  .branch-picker { display: flex; max-width: 100%; gap: .2rem; overflow-x: auto; border: 1px solid #d9d5cd; border-radius: 999px; padding: .25rem; }
+  .branch-picker { display: flex; max-width: 100%; gap: .2rem; overflow-x: auto; border: 1px solid #d9d5cd; border-radius: 999px; padding: .25rem; scrollbar-width: none; }
+  .branch-picker::-webkit-scrollbar { display: none; }
   .branch-choice { border-radius: 999px; padding: .6rem .9rem; color: #696a62; font-size: .62rem; font-weight: 700; transition: background .2s ease,color .2s ease; }
   .branch-choice.is-active { background: #12372a; color: #fff; }
   .stay-card { overflow: hidden; border: 1px solid #e2ded7; background: #faf8f4; transition: transform .45s cubic-bezier(.2,.75,.25,1), box-shadow .45s ease; }
@@ -130,7 +133,7 @@ const heroSlides: ImageSlide[] = [
   .feature-tile .light-link { margin-top: 1rem; }
   .feature-tile-small { min-height: 320px; }
   .editorial-select, .editorial-input { width: 100%; border: 1px solid #d9d5cd; border-radius: .65rem; padding: .8rem .9rem; background: #fff; color: #27352d; font-size: .8rem; }
-  .editorial-select { width: auto; min-width: 11rem; border-color: #ffffff55; background: #ffffff12; color: white; }
+  .editorial-select { width: auto; min-width: 11rem; max-width: 100%; border-color: #ffffff55; background: #ffffff12; color: white; }
   .editorial-select option { color: #27352d; }
   .stepper { padding: .35rem .7rem; color: white; font-size: 1.1rem; }
   .event-panel { min-height: 260px; padding: clamp(1.5rem,4vw,3rem); background: #12372a; color: white; }
@@ -142,7 +145,7 @@ const heroSlides: ImageSlide[] = [
   .field-label { display: grid; gap: .45rem; color: #6b6d65; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .modal-shell { position: fixed; inset: 0; z-index: 100; display: grid; place-items: end center; padding: 1rem; background: #101b16a8; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
   .modal-shell.is-open { opacity: 1; pointer-events: auto; }
-  .booking-panel { position: relative; width: min(100%,34rem); max-height: min(90vh,45rem); overflow-y: auto; padding: 2rem; background: #faf8f4; transform: translateY(24px); transition: transform .35s cubic-bezier(.2,.75,.25,1); }
+  .booking-panel { position: relative; width: min(100%,34rem); max-height: min(90vh,45rem); max-height: min(90dvh,45rem); overflow-y: auto; padding: clamp(1.25rem,5vw,2.5rem); background: #faf8f4; transform: translateY(24px); transition: transform .35s cubic-bezier(.2,.75,.25,1); }
   .modal-shell.is-open .booking-panel { transform: translateY(0); }
   .modal-close { position: absolute; top: 1rem; right: 1rem; padding: .25rem .6rem; color: #556057; font-size: 1.5rem; }
   .reveal { opacity: 0; transform: translate3d(0,16px,0); transition: opacity .68s cubic-bezier(.22,.61,.36,1),transform .68s cubic-bezier(.22,.61,.36,1); transition-delay: var(--reveal-delay,0ms); }
@@ -155,5 +158,18 @@ const heroSlides: ImageSlide[] = [
   @keyframes hero-arrive { from { opacity: .7; transform: scale(1.03); } to { opacity: 1; transform: scale(1.01); } }
   @keyframes hero-breathe { from { transform: scale(1.01); } to { transform: scale(1.055); } }
   @media (min-width: 640px) { .modal-shell { place-items: center; } .booking-panel { padding: 2.5rem; } }
+  @media (max-width: 639px) {
+    :root { scroll-padding-top: 4.25rem; }
+    .section-heading { gap: .7rem; margin-bottom: 1.5rem; }
+    .section-heading h2 { font-size: clamp(1.9rem,8vw,2.6rem); }
+    .feature-tile, .feature-tile-small { min-height: 20rem; }
+    .feature-tile > div { padding: 1.15rem; }
+    .day-pass-controls { align-items: stretch; }
+    .day-pass-controls .editorial-select, .day-pass-controls #pass-book { width: 100%; min-width: 0; }
+    .day-pass-controls > div { justify-content: center; }
+    .location-phone { gap: .75rem; overflow-wrap: anywhere; }
+    .chapter-nav nav { justify-content: flex-start; scrollbar-width: none; }
+    .chapter-nav nav::-webkit-scrollbar { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } .section-heading.reveal > .section-number, .section-heading.reveal > div > .eyebrow, .section-heading.reveal > div > h2 { opacity: 1; transform: none; transition: none; } }
 </style>

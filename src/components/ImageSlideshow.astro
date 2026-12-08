@@ -7,7 +7,7 @@ interface Props {
   label?: string;
 }
 
-const { images, interval = 6500, label = "Featured images" } = Astro.props;
+const { images, interval = 5500, label = "Featured images" } = Astro.props;
 ---
 
 <div class="image-slideshow" data-image-slideshow data-interval={interval} role="region" aria-roledescription="carousel" aria-label={label}>
@@ -58,7 +58,7 @@ const { images, interval = 6500, label = "Featured images" } = Astro.props;
     object-position: center;
     opacity: 0;
     transform: translate3d(4%, 0, 0) scale(1.035);
-    transition: opacity 1.05s cubic-bezier(.22,.61,.36,1), transform 1.05s cubic-bezier(.22,.61,.36,1);
+    transition: opacity .82s cubic-bezier(.22,.61,.36,1), transform .82s cubic-bezier(.22,.61,.36,1);
     will-change: opacity, transform;
   }
   .image-slideshow__image.is-active { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -92,6 +92,11 @@ const { images, interval = 6500, label = "Featured images" } = Astro.props;
   .image-slideshow__dot:hover::before,
   .image-slideshow__dot.is-active::before { height: 3px; background: white; }
   .image-slideshow__dot:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+  @media (max-width: 639px) {
+    .image-slideshow__image { object-position: 58% center; }
+    .image-slideshow__pagination { right: 1rem; bottom: 1.5rem; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .image-slideshow__image { transition: none; transform: none; }

@@ -3,7 +3,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 document.querySelectorAll<HTMLDivElement>("[data-image-slideshow]").forEach((carousel) => {
   const slides = Array.from(carousel.querySelectorAll<HTMLImageElement>(".image-slideshow__image"));
   const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>("[data-slide-to]"));
-  const interval = Number.parseInt(carousel.dataset.interval ?? "", 10) || 6500;
+  const interval = Number.parseInt(carousel.dataset.interval ?? "", 10) || 5500;
 
   if (slides.length < 2) return;
 
@@ -41,7 +41,7 @@ document.querySelectorAll<HTMLDivElement>("[data-image-slideshow]").forEach((car
     nextDot?.classList.add("is-active");
     nextDot?.setAttribute("aria-pressed", "true");
 
-    window.setTimeout(() => previousSlide.classList.remove(exitClass), 1100);
+    window.setTimeout(() => previousSlide.classList.remove(exitClass), 850);
     activeIndex = nextIndex;
     exitDirection = exitDirection === "left" ? "right" : "left";
   };

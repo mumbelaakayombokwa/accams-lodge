@@ -18,9 +18,9 @@ export function getStaticPaths() {
 const { branch } = Astro.props;
 ---
 
-<BaseLayout title={`Acamms Lodge ${branch.name} | Rooms & Rates`}>
-  <header class="bg-[#12372A] text-white py-4 px-6">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
+<BaseLayout title={`Acamm's Lodge ${branch.name} | Rooms & Rates`}>
+  <header class="bg-[#12372A] px-4 py-4 text-white sm:px-6">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
       <a href="/" class="font-display text-lg font-bold text-amber-300">
         ← All Branches
       </a>
@@ -28,20 +28,20 @@ const { branch } = Astro.props;
         href={`https://wa.me/${branch.phone}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="px-4 py-2 rounded-xl bg-amber-400 text-[#12372A] text-xs font-bold"
+        class="max-w-full break-words rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-[#12372A]"
       >
         WhatsApp {branch.name}: {branch.displayPhone}
       </a>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-6 py-10 space-y-8">
+  <main class="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
     <div>
       <span class="text-xs font-bold uppercase tracking-widest text-[#C86D3B]">
         {branch.address}
       </span>
-      <h1 class="font-display text-4xl font-bold text-[#12372A] mt-1">
-        Acamms Lodge — {branch.name}
+      <h1 class="mt-1 font-display text-3xl font-bold text-[#12372A] sm:text-4xl">
+        Acamm's Lodge — {branch.name}
       </h1>
       <p class="text-stone-600 mt-2 max-w-2xl">{branch.subtitle}</p>
     </div>

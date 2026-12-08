@@ -111,7 +111,7 @@ getRequiredElement<HTMLFormElement>("booking-form").addEventListener("submit", (
   const room = branch.rooms.find((item) => item.id === roomSelect.value);
   const checkIn = getRequiredElement<HTMLInputElement>("booking-date").value;
   const message = [
-    `Hello Acamms Lodge (${branch.name}),`,
+    `Hello Acamm's Lodge (${branch.name}),`,
     `I would like to enquire about ${room?.name ?? "a stay"}.`,
     `Check-in: ${checkIn}`,
     "Guests: 2",
@@ -139,7 +139,7 @@ getRequiredElement<HTMLFormElement>("event-form").addEventListener("submit", (ev
   const guests = getRequiredElement<HTMLInputElement>("event-guests").value || "Not specified";
   const date = getRequiredElement<HTMLInputElement>("event-date").value || "Flexible";
   const message = [
-    `Hello Acamms Lodge (${branch.name}),`,
+    `Hello Acamm's Lodge (${branch.name}),`,
     `Event enquiry: ${getRequiredElement<HTMLSelectElement>("event-type").value}`,
     `Name: ${getRequiredElement<HTMLInputElement>("event-name").value}`,
     `Guests: ${guests}`,
@@ -169,7 +169,7 @@ getRequiredElement<HTMLButtonElement>("pass-book").addEventListener("click", () 
 
   const pass = DAY_PASSES[selectedPass.value];
   const label = selectedPass.selectedOptions[0]?.text ?? pass.label;
-  const message = `Hello Acamms Lodge (${branch.name}), I would like to enquire about ${passCount} ${label} (K${(pass.price * passCount).toLocaleString()}).`;
+  const message = `Hello Acamm's Lodge (${branch.name}), I would like to enquire about ${passCount} ${label} (K${(pass.price * passCount).toLocaleString()}).`;
   sendWhatsApp(branch.phone, message);
 });
 

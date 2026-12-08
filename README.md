@@ -1,4 +1,4 @@
-# Acamms Lodge & Gardens — Astro + Cloudflare Starter
+# Acamm's Lodge & Gardens — Astro + Cloudflare Starter
 
 ## 1. Run Locally in VS Code
 1. Unzip this folder and open it in VS Code (**File -> Open Folder**).
