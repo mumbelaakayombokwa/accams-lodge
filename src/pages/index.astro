@@ -4,13 +4,18 @@ import ResortHeader from "../components/ResortHeader.astro";
 import EditorialSection from "../components/EditorialSection.astro";
 import { BRANCHES } from "../data/branches";
 const branches = Object.values(BRANCHES);
+const heroSlides = [
+  { src: "/images/hero-pool.jpg", alt: "The outdoor pool and gardens at Acamms Lodge" },
+  { src: "/images/hero-mongu.jpg", alt: "A lodge surrounded by the natural gardens of Mongu" },
+  { src: "/images/hero-room.jpg", alt: "A comfortable Acamms Lodge guest room" },
+];
 ---
 
 <BaseLayout title="Acamms Lodge & Gardens | A place to return to">
-  <ResortHeader />
-  <main>
-    <section id="home" class="hero-scene relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[#12372A] text-white sm:min-h-[86svh] lg:min-h-[calc(100svh-68px)]">
-      <img src="/images/hero.jpg" alt="The gardens and pool at Acamms Lodge" class="hero-image absolute inset-0 -z-20 h-full w-full object-cover" fetchpriority="high" />
+  <main class="relative">
+    <ResortHeader />
+    <section id="home" class="hero-scene relative isolate flex min-h-svh items-end overflow-hidden bg-[#12372A] text-white">
+      {heroSlides.map((slide, index) => <img src={slide.src} alt={slide.alt} class:list={["hero-image absolute inset-0 -z-20 h-full w-full object-cover", index === 0 ? "is-active" : ""]} aria-hidden={index === 0 ? undefined : "true"} fetchpriority={index === 0 ? "high" : "auto"} loading={index === 0 ? "eager" : "lazy"} />)}
       <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#0c241b]/85 via-[#0c241b]/25 to-black/10"></div>
       <div class="mx-auto grid w-full max-w-[1500px] gap-10 px-5 pb-10 pt-24 sm:px-8 sm:pb-14 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12 lg:pb-20">
         <div class="max-w-3xl"><p class="reveal mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.28em] text-amber-200"><span class="h-px w-10 bg-amber-200"></span>Stay a little longer</p><h1 class="reveal font-display text-5xl font-medium leading-[.98] tracking-tight sm:text-7xl lg:text-[6.5rem]">A place you<br class="hidden sm:block"/> like to return to.</h1><p class="reveal mt-6 max-w-xl text-sm leading-7 text-white/80 sm:text-base">Warm Zambian hospitality, lush gardens, and restorative stays in Mongu, Lusaka, and Kalabo.</p></div>
@@ -64,6 +69,23 @@ const branches = Object.values(BRANCHES);
   <script>
     import { BRANCHES, DAY_PASSES } from "../data/branches";
     const $ = (id) => document.getElementById(id);
+    const heroImages = [...document.querySelectorAll(".hero-image")];
+    let heroVisible = true;
+    new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      $("site-header").classList.toggle("is-scrolled", !heroVisible);
+    }).observe($("home"));
+    if (heroImages.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let activeHero = 0;
+      window.setInterval(() => {
+        if (document.hidden || !heroVisible) return;
+        heroImages[activeHero].classList.remove("is-active");
+        heroImages[activeHero].setAttribute("aria-hidden", "true");
+        activeHero = (activeHero + 1) % heroImages.length;
+        heroImages[activeHero].classList.add("is-active");
+        heroImages[activeHero].removeAttribute("aria-hidden");
+      }, 7000);
+    }
     const branchSelect = $("booking-branch");
     const roomSelect = $("booking-room");
     let activeBranch = "mongu";
@@ -109,18 +131,26 @@ const branches = Object.values(BRANCHES);
   .nav-link { position: relative; padding: .55rem 0; transition: color .25s ease; }
   .nav-link::after { position: absolute; right: 0; bottom: .15rem; left: 0; height: 1px; content: ""; background: #c86d3b; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
   .nav-link:hover::after, .nav-link.is-current::after { transform: scaleX(1); }
-  .nav-link.is-current { color: #12372a; }
+  .nav-link.is-current { color: white; }
+  .site-header.is-scrolled .nav-link.is-current { color: #12372a; }
   .menu-glyph { display: grid; gap: 4px; width: 15px; }
   .menu-glyph i { display: block; width: 15px; height: 1px; background: currentColor; transition: transform .25s ease; }
   [aria-expanded="true"] .menu-glyph i:first-child { transform: translateY(2.5px) rotate(45deg); }
   [aria-expanded="true"] .menu-glyph i:last-child { transform: translateY(-2.5px) rotate(-45deg); }
   .site-menu { position: absolute; inset: 100% 0 auto; display: none; border-bottom: 1px solid #d8d3ca; background: #faf8f4; box-shadow: 0 24px 42px #13251b1a; }
+  .site-header.is-scrolled { border-color: #e7e5e4; background: #faf8f4; box-shadow: 0 8px 24px #13251b10; color: #12372a; }
+  .site-header.is-scrolled #brand-name { color: #12372a; }
+  .site-header.is-scrolled #brand-tagline { color: #78786f; }
+  .site-header.is-scrolled .site-nav { color: #57534e; }
+  .site-header.is-scrolled #header-book, .site-header.is-scrolled #menu-toggle { border-color: #d6d3d1; color: #12372a; }
+  .site-header.is-scrolled #header-book:hover, .site-header.is-scrolled #menu-toggle:hover { background: #12372a; color: white; }
   .site-menu.is-open { display: block; animation: menu-enter .28s cubic-bezier(.2,.75,.25,1) both; }
   .menu-item { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid #dedad2; padding: 1rem 0; font-family: Georgia, serif; font-size: clamp(1.55rem, 3vw, 2.25rem); color: #12372a; transition: color .2s ease, padding .25s ease; }
   .menu-item:hover { padding-left: .4rem; color: #c86d3b; }
   .menu-item span { width: 2rem; font-family: Inter, sans-serif; font-size: .6rem; letter-spacing: .15em; color: #8b8a81; }
   .menu-item b { margin-left: auto; font-family: Inter, sans-serif; font-size: 1rem; font-weight: 400; }
-  .hero-image { animation: hero-arrive 1.4s cubic-bezier(.2,.7,.2,1) both, hero-breathe 22s 1.4s ease-in-out infinite alternate; }
+  .hero-image { opacity: 0; transform: scale(1.015); transition: opacity 1.4s ease, transform 7s ease; }
+  .hero-image.is-active { opacity: 1; transform: scale(1.07); }
   .hero-scene::after { position: absolute; inset: 0; z-index: -5; content: ""; background: linear-gradient(90deg,#10251c26,transparent 65%); pointer-events: none; }
   .chapter-link { display: flex; flex: 0 0 auto; align-items: center; gap: .5rem; color: #78786f; font-size: .65rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: color .2s ease; }
   .chapter-link span { color: #c86d3b; font-size: .55rem; }
