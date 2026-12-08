@@ -8,7 +8,7 @@ document.querySelectorAll<HTMLDivElement>("[data-image-slideshow]").forEach((car
   if (slides.length < 2) return;
 
   let activeIndex = 0;
-  let timerId: ReturnType<typeof window.setTimeout> | undefined;
+  let timerId: number | undefined;
   let paused = false;
   let inView = true;
   let exitDirection: "left" | "right" = "left";

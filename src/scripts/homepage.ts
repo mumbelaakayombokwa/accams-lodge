@@ -258,6 +258,25 @@ document.querySelectorAll<HTMLAnchorElement>(".chapter-link,.nav-link").forEach(
 
 observeReveals();
 
+const siteHeader = getRequiredElement<HTMLElement>("site-header");
+const chapterNavSentinel = getRequiredElement<HTMLElement>("chapter-nav-sentinel");
+const desktopHeaderLayout = window.matchMedia("(min-width: 640px)");
+let headerStateObserver: IntersectionObserver | undefined;
+
+function observeHeaderPinnedState(): void {
+  headerStateObserver?.disconnect();
+
+  const stickyOffset = desktopHeaderLayout.matches ? 68 : 64;
+  headerStateObserver = new IntersectionObserver(() => {
+    siteHeader.classList.toggle("is-scrolled", chapterNavSentinel.getBoundingClientRect().top < stickyOffset);
+  }, { rootMargin: `-${stickyOffset}px 0px 0px 0px`, threshold: 0 });
+
+  headerStateObserver.observe(chapterNavSentinel);
+}
+
+observeHeaderPinnedState();
+desktopHeaderLayout.addEventListener("change", observeHeaderPinnedState);
+
 const sectionObserver = new IntersectionObserver((entries: IntersectionObserverEntry[]) => {
   entries.forEach((entry) => {
     const sectionId = entry.target.id;
