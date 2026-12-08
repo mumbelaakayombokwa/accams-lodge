@@ -1,0 +1,14 @@
+---
+interface Props {
+  facilities: readonly string[];
+}
+
+const { facilities } = Astro.props;
+---
+
+<section aria-labelledby="footer-facilities-title">
+  <h2 id="footer-facilities-title" class="font-display text-2xl font-semibold text-[#A65D24]">Facilities</h2>
+  <ul class="mt-4 grid gap-2.5 text-base leading-7 text-[#27352D] sm:grid-cols-2 lg:grid-cols-1">
+    {facilities.map((facility) => <li>{facility}</li>)}
+  </ul>
+</section>

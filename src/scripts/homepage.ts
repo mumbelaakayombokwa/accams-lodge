@@ -1,4 +1,4 @@
-import { BRANCHES } from "../data/branches";
+import { BRANCHES, BRANCH_ORDER } from "../data/branches";
 import { DAY_PASSES } from "../data/dayPasses";
 import type { BranchKey, DayPassKey } from "../types/lodging";
 import { getRequiredElement } from "../lib/dom";
@@ -7,8 +7,30 @@ import { observeReveals } from "./revealOnScroll";
 const branchSelect = getRequiredElement<HTMLSelectElement>("booking-branch");
 const roomSelect = getRequiredElement<HTMLSelectElement>("booking-room");
 const bookingModal = getRequiredElement<HTMLDivElement>("booking-modal");
-let activeBranch: BranchKey = "mongu";
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let activeBranch: BranchKey = BRANCH_ORDER[0];
 let passCount = 1;
+const branchEntryAnimations = new WeakMap<HTMLElement, Animation>();
+
+function animateBranchEntry(element: HTMLElement, delay = 0): void {
+  branchEntryAnimations.get(element)?.cancel();
+
+  const animation = element.animate(
+    [
+      { opacity: 0, transform: "translate3d(0, 10px, 0)" },
+      { opacity: 1, transform: "translate3d(0, 0, 0)" },
+    ],
+    { duration: 320, delay, easing: "cubic-bezier(.22,.61,.36,1)", fill: "both" },
+  );
+
+  branchEntryAnimations.set(element, animation);
+  animation.onfinish = () => {
+    if (branchEntryAnimations.get(element) === animation) {
+      animation.cancel();
+      branchEntryAnimations.delete(element);
+    }
+  };
+}
 
 function isBranchKey(value: string | undefined): value is BranchKey {
   return value !== undefined && Object.hasOwn(BRANCHES, value);
@@ -18,13 +40,26 @@ function isDayPassKey(value: string): value is DayPassKey {
   return Object.hasOwn(DAY_PASSES, value);
 }
 
-function chooseBranch(key: BranchKey): void {
+function chooseBranch(key: BranchKey, animateRoomChange = false): void {
   const branch = BRANCHES[key];
+  const branchChanged = activeBranch !== key;
   activeBranch = key;
+  let visibleCardIndex = 0;
 
   document.querySelectorAll<HTMLElement>("[data-branch]").forEach((element) => {
     if (element.classList.contains("stay-card")) {
-      element.hidden = element.dataset.branch !== key;
+      const isVisible = element.dataset.branch === key;
+      branchEntryAnimations.get(element)?.cancel();
+      branchEntryAnimations.delete(element);
+      element.hidden = !isVisible;
+
+      if (isVisible) {
+        element.classList.add("is-visible");
+        if (animateRoomChange && branchChanged && !prefersReducedMotion.matches) {
+          animateBranchEntry(element, Math.min(visibleCardIndex, 3) * 55);
+        }
+        visibleCardIndex += 1;
+      }
     }
 
     if (element instanceof HTMLButtonElement && element.classList.contains("branch-choice")) {
@@ -34,7 +69,11 @@ function chooseBranch(key: BranchKey): void {
     }
   });
 
-  getRequiredElement<HTMLElement>("branch-description").textContent = branch.subtitle;
+  const description = getRequiredElement<HTMLElement>("branch-description");
+  description.textContent = branch.subtitle;
+  if (animateRoomChange && branchChanged && !prefersReducedMotion.matches) {
+    animateBranchEntry(description);
+  }
   branchSelect.value = key;
   roomSelect.querySelectorAll<HTMLOptionElement>("option").forEach((option) => {
     option.hidden = option.dataset.branch !== key;
@@ -64,12 +103,21 @@ function sendWhatsApp(phone: string, message?: string): void {
   window.open(`https://wa.me/${phone}${query}`, "_blank", "noopener,noreferrer");
 }
 
-document.querySelectorAll<HTMLElement>(".branch-choice,[data-select-branch]").forEach((button) => {
+document.querySelectorAll<HTMLButtonElement>(".branch-choice").forEach((button) => {
   button.addEventListener("click", () => {
-    const branchKey = button.dataset.branch ?? button.dataset.selectBranch;
+    const branchKey = button.dataset.branch;
     if (!isBranchKey(branchKey)) return;
 
-    chooseBranch(branchKey);
+    chooseBranch(branchKey, true);
+  });
+});
+
+document.querySelectorAll<HTMLButtonElement>("[data-select-branch]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const branchKey = button.dataset.selectBranch;
+    if (!isBranchKey(branchKey)) return;
+
+    chooseBranch(branchKey, true);
     document.querySelector<HTMLElement>("#rooms")?.scrollIntoView({ behavior: "smooth" });
   });
 });
@@ -225,4 +273,4 @@ const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60_000
 getRequiredElement<HTMLInputElement>("booking-date").min = localToday;
 getRequiredElement<HTMLInputElement>("booking-date").value = localToday;
 getRequiredElement<HTMLInputElement>("event-date").min = localToday;
-chooseBranch("mongu");
+chooseBranch(BRANCH_ORDER[0]);

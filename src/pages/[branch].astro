@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import RoomCard from "../components/RoomCard.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import { BRANCHES } from "../data/branches";
 import type { Branch } from "../types/lodging";
 
@@ -52,4 +53,5 @@ const { branch } = Astro.props;
       ))}
     </div>
   </main>
+  <SiteFooter />
 </BaseLayout>

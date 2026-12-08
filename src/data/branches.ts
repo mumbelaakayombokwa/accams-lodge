@@ -1,5 +1,7 @@
 import type { Branch, BranchKey } from "../types/lodging";
 
+export const BRANCH_ORDER = ["lusaka", "mongu", "kalabo"] as const satisfies readonly BranchKey[];
+
 export const BRANCHES = {
   mongu: {
     key: 'mongu',
