@@ -2,6 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import RoomCard from "../components/RoomCard.astro";
 import { BRANCHES } from "../data/branches";
+import type { Branch } from "../types/lodging";
+
+interface Props {
+  branch: Branch;
+}
 
 export function getStaticPaths() {
   return Object.values(BRANCHES).map((branch) => ({

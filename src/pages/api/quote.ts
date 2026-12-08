@@ -4,7 +4,7 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const body = await request.json();
+    const body: unknown = await request.json();
     return new Response(
       JSON.stringify({
         ok: true,

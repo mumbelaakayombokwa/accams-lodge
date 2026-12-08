@@ -1,36 +1,6 @@
-export interface Room {
-  id: string;
-  name: string;
-  category: 'double' | 'twin' | 'family';
-  rate: number;
-  beds: string;
-  guests: string;
-  size: string;
-  img: string;
-  desc: string;
-  amenities: string[];
-}
+import type { Branch, BranchKey } from "../types/lodging";
 
-export interface Branch {
-  key: 'mongu' | 'lusaka' | 'kalabo';
-  name: string;
-  address: string;
-  phone: string;
-  displayPhone: string;
-  coords: [number, number];
-  subtitle: string;
-  highlights: string[];
-  rooms: Room[];
-}
-
-export const DAY_PASSES = {
-  individual: { label: 'Individual Pass', price: 1500 },
-  couples: { label: 'Couples Pass', price: 2750 },
-  family: { label: 'Family of 4 Pass', price: 5000 },
-  playpark: { label: "Kids' Play Park Access", price: 50 },
-};
-
-export const BRANCHES: Record<string, Branch> = {
+export const BRANCHES = {
   mongu: {
     key: 'mongu',
     name: 'Mongu',
@@ -77,4 +47,4 @@ export const BRANCHES: Record<string, Branch> = {
       { id: 'klb-fam-chalet', name: 'Kalabo Family Chalet', category: 'family', rate: 1600, beds: '1 King + 2 Singles', guests: 'Family (4)', size: '44 m²', img: '/images/room-family.jpg', desc: 'Spacious family chalet with garden terrace in Kalabo Town.', amenities: ['Sleeps 4', 'Garden Terrace', 'Free Breakfast'] }
     ]
   }
-};
+} satisfies Record<BranchKey, Branch>;

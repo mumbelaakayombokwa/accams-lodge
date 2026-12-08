@@ -1,16 +1,13 @@
 ---
-interface Slide {
-  src: string;
-  alt: string;
-}
+import type { ImageSlide } from "../types/media";
 
 interface Props {
-  images: Slide[];
+  images: ImageSlide[];
   interval?: number;
   label?: string;
 }
 
-const { images, interval = 7500, label = "Featured images" } = Astro.props;
+const { images, interval = 6500, label = "Featured images" } = Astro.props;
 ---
 
 <div class="image-slideshow" data-image-slideshow data-interval={interval} role="region" aria-roledescription="carousel" aria-label={label}>
@@ -28,7 +25,7 @@ const { images, interval = 7500, label = "Featured images" } = Astro.props;
   </div>
   {images.length > 1 && (
     <div class="image-slideshow__pagination" role="group" aria-label="Choose a featured image">
-      {images.map((image, index) => (
+      {images.map((_, index) => (
         <button
           class:list={["image-slideshow__dot", index === 0 && "is-active"]}
           type="button"
@@ -42,60 +39,7 @@ const { images, interval = 7500, label = "Featured images" } = Astro.props;
 </div>
 
 <script>
-  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  document.querySelectorAll("[data-image-slideshow]").forEach((carousel) => {
-    const slides = [...carousel.querySelectorAll(".image-slideshow__image")];
-    const dots = [...carousel.querySelectorAll("[data-slide-to]")];
-    const interval = Number(carousel.dataset.interval) || 7500;
-    if (slides.length < 2) return;
-
-    let activeIndex = 0;
-    let timer;
-    let paused = false;
-    let inView = true;
-
-    const select = (index) => {
-      slides[activeIndex].classList.remove("is-active");
-      slides[activeIndex].setAttribute("aria-hidden", "true");
-      dots[activeIndex]?.classList.remove("is-active");
-      dots[activeIndex]?.setAttribute("aria-pressed", "false");
-
-      activeIndex = (index + slides.length) % slides.length;
-      slides[activeIndex].classList.add("is-active");
-      slides[activeIndex].removeAttribute("aria-hidden");
-      dots[activeIndex]?.classList.add("is-active");
-      dots[activeIndex]?.setAttribute("aria-pressed", "true");
-    };
-
-    const schedule = () => {
-      window.clearTimeout(timer);
-      if (paused || !inView || document.hidden || motionPreference.matches) return;
-      timer = window.setTimeout(() => {
-        select(activeIndex + 1);
-        schedule();
-      }, interval);
-    };
-
-    dots.forEach((dot, index) => dot.addEventListener("click", () => {
-      select(index);
-      schedule();
-    }));
-
-    carousel.addEventListener("mouseenter", () => { paused = true; schedule(); });
-    carousel.addEventListener("mouseleave", () => { paused = false; schedule(); });
-    carousel.addEventListener("focusin", () => { paused = true; schedule(); });
-    carousel.addEventListener("focusout", (event) => {
-      if (!carousel.contains(event.relatedTarget)) { paused = false; schedule(); }
-    });
-    document.addEventListener("visibilitychange", schedule);
-    motionPreference.addEventListener("change", schedule);
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      schedule();
-    }).observe(carousel);
-    schedule();
-  });
+  import "../scripts/imageSlideshow";
 </script>
 
 <style>
@@ -113,11 +57,15 @@ const { images, interval = 7500, label = "Featured images" } = Astro.props;
     object-fit: cover;
     object-position: center;
     opacity: 0;
-    transform: scale(1.045);
-    transition: opacity 1.25s ease, transform 7.5s cubic-bezier(.2,.65,.25,1);
+    transform: translate3d(4%, 0, 0) scale(1.035);
+    transition: opacity 1.05s cubic-bezier(.22,.61,.36,1), transform 1.05s cubic-bezier(.22,.61,.36,1);
     will-change: opacity, transform;
   }
-  .image-slideshow__image.is-active { opacity: 1; transform: scale(1); }
+  .image-slideshow__image.is-active { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  .image-slideshow__image.is-entering-from-left { transform: translate3d(-4%, 0, 0) scale(1.035); }
+  .image-slideshow__image.is-entering-from-right { transform: translate3d(4%, 0, 0) scale(1.035); }
+  .image-slideshow__image.is-leaving-to-left { opacity: 0; transform: translate3d(-4%, 0, 0) scale(1.015); }
+  .image-slideshow__image.is-leaving-to-right { opacity: 0; transform: translate3d(4%, 0, 0) scale(1.015); }
   .image-slideshow__pagination {
     position: absolute;
     z-index: 2;

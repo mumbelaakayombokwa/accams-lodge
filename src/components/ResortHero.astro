@@ -1,13 +1,9 @@
 ---
 import ImageSlideshow from "./ImageSlideshow.astro";
-
-interface Slide {
-  src: string;
-  alt: string;
-}
+import type { ImageSlide } from "../types/media";
 
 interface Props {
-  slides: Slide[];
+  slides: ImageSlide[];
   title?: string;
   description?: string;
   interval?: number;
@@ -17,7 +13,7 @@ const {
   slides,
   title = "A place you like to return to.",
   description = "Warm Zambian hospitality, lush gardens, and restorative stays in Mongu, Lusaka, and Kalabo.",
-  interval = 7500,
+  interval = 6500,
 } = Astro.props;
 ---
 
@@ -26,16 +22,31 @@ const {
   <div class="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-[#0c241b]/85 via-[#0c241b]/20 to-black/25"></div>
   <div class="relative z-10 mx-auto grid w-full max-w-[1500px] gap-10 px-5 pb-24 pt-36 sm:px-8 sm:pb-28 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12">
     <div class="max-w-3xl">
-      <p class="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.28em] text-amber-200"><span class="h-px w-10 bg-amber-200"></span>Stay a little longer</p>
-      <h1 class="font-display text-5xl font-medium leading-[.98] tracking-tight sm:text-7xl lg:text-[6.5rem]">{title}</h1>
-      <p class="mt-6 max-w-xl text-sm leading-7 text-white/85 sm:text-base">{description}</p>
+      <p class="hero-enter hero-enter--eyebrow mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.28em] text-amber-200"><span class="h-px w-10 bg-amber-200"></span>Stay a little longer</p>
+      <h1 class="hero-enter hero-enter--title font-display text-5xl font-medium leading-[.98] tracking-tight sm:text-7xl lg:text-[6.5rem]">{title}</h1>
+      <p class="hero-enter hero-enter--description mt-6 max-w-xl text-sm leading-7 text-white/85 sm:text-base">{description}</p>
     </div>
-    <a href="#rooms" class="group inline-flex w-fit items-center gap-4 border-b border-white/60 pb-3 text-[10px] font-bold uppercase tracking-[.2em] text-white transition hover:border-amber-300 hover:text-amber-200">Discover Acamms <span class="text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
+    <a href="#rooms" class="hero-enter hero-enter--action group inline-flex w-fit items-center gap-4 border-b border-white/60 pb-3 text-[10px] font-bold uppercase tracking-[.2em] text-white transition hover:border-amber-300 hover:text-amber-200">Discover Acamms <span class="text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
   </div>
   <div class="pointer-events-none absolute bottom-7 left-6 z-10 hidden items-center gap-3 text-[9px] uppercase tracking-[.2em] text-white/75 lg:flex"><span>15°15' S</span><span class="h-px w-12 bg-white/50"></span><span>23°08' E</span></div>
 </section>
 
 <style>
   .resort-hero { min-height: max(720px, 100svh); }
+  .hero-enter {
+    opacity: 0;
+    animation: hero-copy-enter 850ms cubic-bezier(.16,1,.3,1) both;
+  }
+  .hero-enter--eyebrow { animation-delay: 100ms; }
+  .hero-enter--title { animation-delay: 220ms; }
+  .hero-enter--description { animation-delay: 360ms; }
+  .hero-enter--action { animation-delay: 500ms; }
+  @keyframes hero-copy-enter {
+    from { opacity: 0; transform: translate3d(-1.5rem, 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
   @media (max-width: 639px) { .resort-hero { min-height: max(680px, 92svh); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-enter { opacity: 1; animation: none; }
+  }
 </style>

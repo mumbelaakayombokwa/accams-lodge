@@ -1,0 +1,228 @@
+import { BRANCHES } from "../data/branches";
+import { DAY_PASSES } from "../data/dayPasses";
+import type { BranchKey, DayPassKey } from "../types/lodging";
+import { getRequiredElement } from "../lib/dom";
+import { observeReveals } from "./revealOnScroll";
+
+const branchSelect = getRequiredElement<HTMLSelectElement>("booking-branch");
+const roomSelect = getRequiredElement<HTMLSelectElement>("booking-room");
+const bookingModal = getRequiredElement<HTMLDivElement>("booking-modal");
+let activeBranch: BranchKey = "mongu";
+let passCount = 1;
+
+function isBranchKey(value: string | undefined): value is BranchKey {
+  return value !== undefined && Object.hasOwn(BRANCHES, value);
+}
+
+function isDayPassKey(value: string): value is DayPassKey {
+  return Object.hasOwn(DAY_PASSES, value);
+}
+
+function chooseBranch(key: BranchKey): void {
+  const branch = BRANCHES[key];
+  activeBranch = key;
+
+  document.querySelectorAll<HTMLElement>("[data-branch]").forEach((element) => {
+    if (element.classList.contains("stay-card")) {
+      element.hidden = element.dataset.branch !== key;
+    }
+
+    if (element instanceof HTMLButtonElement && element.classList.contains("branch-choice")) {
+      const isSelected = element.dataset.branch === key;
+      element.classList.toggle("is-active", isSelected);
+      element.setAttribute("aria-pressed", String(isSelected));
+    }
+  });
+
+  getRequiredElement<HTMLElement>("branch-description").textContent = branch.subtitle;
+  branchSelect.value = key;
+  roomSelect.querySelectorAll<HTMLOptionElement>("option").forEach((option) => {
+    option.hidden = option.dataset.branch !== key;
+  });
+  roomSelect.value = branch.rooms[0]?.id ?? "";
+  getRequiredElement<HTMLElement>("booking-branch-copy").textContent = `${branch.name} · ${branch.address}`;
+
+  document.querySelectorAll<HTMLElement>("[data-location]").forEach((card) => {
+    card.classList.toggle("location-active", card.dataset.location === key);
+  });
+}
+
+function openBooking(): void {
+  bookingModal.classList.add("is-open");
+  bookingModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+}
+
+function closeBooking(): void {
+  bookingModal.classList.remove("is-open");
+  bookingModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+}
+
+function sendWhatsApp(phone: string, message?: string): void {
+  const query = message ? `?text=${encodeURIComponent(message)}` : "";
+  window.open(`https://wa.me/${phone}${query}`, "_blank", "noopener,noreferrer");
+}
+
+document.querySelectorAll<HTMLElement>(".branch-choice,[data-select-branch]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const branchKey = button.dataset.branch ?? button.dataset.selectBranch;
+    if (!isBranchKey(branchKey)) return;
+
+    chooseBranch(branchKey);
+    document.querySelector<HTMLElement>("#rooms")?.scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+branchSelect.addEventListener("change", () => {
+  if (isBranchKey(branchSelect.value)) chooseBranch(branchSelect.value);
+});
+
+document.querySelectorAll<HTMLElement>("[data-book-room]").forEach((button) => {
+  button.addEventListener("click", (event: MouseEvent) => {
+    event.preventDefault();
+    const roomId = button.dataset.bookRoom;
+    if (!roomId) return;
+
+    const owner = Object.values(BRANCHES).find((branch) => branch.rooms.some((room) => room.id === roomId));
+    if (!owner) return;
+
+    chooseBranch(owner.key);
+    roomSelect.value = roomId;
+    openBooking();
+  });
+});
+
+getRequiredElement<HTMLButtonElement>("header-book").addEventListener("click", openBooking);
+getRequiredElement<HTMLButtonElement>("booking-close").addEventListener("click", closeBooking);
+bookingModal.addEventListener("click", (event: MouseEvent) => {
+  if (event.target === bookingModal) closeBooking();
+});
+document.addEventListener("keydown", (event: KeyboardEvent) => {
+  if (event.key === "Escape") closeBooking();
+});
+
+getRequiredElement<HTMLFormElement>("booking-form").addEventListener("submit", (event: SubmitEvent) => {
+  event.preventDefault();
+  const branchKey = branchSelect.value;
+  if (!isBranchKey(branchKey)) return;
+
+  const branch = BRANCHES[branchKey];
+  const room = branch.rooms.find((item) => item.id === roomSelect.value);
+  const checkIn = getRequiredElement<HTMLInputElement>("booking-date").value;
+  const message = [
+    `Hello Acamms Lodge (${branch.name}),`,
+    `I would like to enquire about ${room?.name ?? "a stay"}.`,
+    `Check-in: ${checkIn}`,
+    "Guests: 2",
+  ].join("\n");
+
+  sendWhatsApp(branch.phone, message);
+  closeBooking();
+});
+
+document.querySelectorAll<HTMLButtonElement>("[data-event-type]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const eventType = button.dataset.eventType;
+    if (eventType) getRequiredElement<HTMLSelectElement>("event-type").value = eventType;
+    document.querySelector<HTMLFormElement>("#event-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    getRequiredElement<HTMLInputElement>("event-name").focus({ preventScroll: true });
+  });
+});
+
+getRequiredElement<HTMLFormElement>("event-form").addEventListener("submit", (event: SubmitEvent) => {
+  event.preventDefault();
+  const branchKey = getRequiredElement<HTMLSelectElement>("footer-branch").value;
+  if (!isBranchKey(branchKey)) return;
+
+  const branch = BRANCHES[branchKey];
+  const guests = getRequiredElement<HTMLInputElement>("event-guests").value || "Not specified";
+  const date = getRequiredElement<HTMLInputElement>("event-date").value || "Flexible";
+  const message = [
+    `Hello Acamms Lodge (${branch.name}),`,
+    `Event enquiry: ${getRequiredElement<HTMLSelectElement>("event-type").value}`,
+    `Name: ${getRequiredElement<HTMLInputElement>("event-name").value}`,
+    `Guests: ${guests}`,
+    `Date: ${date}`,
+  ].join("\n");
+
+  sendWhatsApp(branch.phone, message);
+});
+
+getRequiredElement<HTMLButtonElement>("contact-branch").addEventListener("click", () => {
+  const branchKey = getRequiredElement<HTMLSelectElement>("footer-branch").value;
+  if (isBranchKey(branchKey)) sendWhatsApp(BRANCHES[branchKey].phone);
+});
+
+getRequiredElement<HTMLButtonElement>("pass-minus").addEventListener("click", () => {
+  passCount = Math.max(1, passCount - 1);
+  getRequiredElement<HTMLElement>("pass-count").textContent = String(passCount);
+});
+getRequiredElement<HTMLButtonElement>("pass-plus").addEventListener("click", () => {
+  passCount = Math.min(20, passCount + 1);
+  getRequiredElement<HTMLElement>("pass-count").textContent = String(passCount);
+});
+getRequiredElement<HTMLButtonElement>("pass-book").addEventListener("click", () => {
+  const branch = BRANCHES[activeBranch];
+  const selectedPass = getRequiredElement<HTMLSelectElement>("day-pass-kind");
+  if (!isDayPassKey(selectedPass.value)) return;
+
+  const pass = DAY_PASSES[selectedPass.value];
+  const label = selectedPass.selectedOptions[0]?.text ?? pass.label;
+  const message = `Hello Acamms Lodge (${branch.name}), I would like to enquire about ${passCount} ${label} (K${(pass.price * passCount).toLocaleString()}).`;
+  sendWhatsApp(branch.phone, message);
+});
+
+const menuButton = getRequiredElement<HTMLButtonElement>("menu-toggle");
+const menu = getRequiredElement<HTMLElement>("site-menu");
+const menuLabel = getRequiredElement<HTMLSpanElement>("menu-label");
+
+function setMenu(open: boolean): void {
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuLabel.textContent = open ? "Close" : "Menu";
+  menu.inert = !open;
+  menu.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
+}
+
+menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+menu.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+  link.addEventListener("click", () => setMenu(false));
+});
+getRequiredElement<HTMLButtonElement>("menu-book").addEventListener("click", () => {
+  setMenu(false);
+  openBooking();
+});
+document.addEventListener("keydown", (event: KeyboardEvent) => {
+  if (event.key === "Escape") setMenu(false);
+});
+
+document.querySelectorAll<HTMLAnchorElement>(".chapter-link,.nav-link").forEach((link) => {
+  link.addEventListener("click", (event: MouseEvent) => {
+    const target = document.querySelector<HTMLElement>(link.hash);
+    if (!target) return;
+
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", link.hash);
+  });
+});
+
+observeReveals();
+
+const sectionObserver = new IntersectionObserver((entries: IntersectionObserverEntry[]) => {
+  entries.forEach((entry) => {
+    const sectionId = entry.target.id;
+    document.querySelectorAll<HTMLAnchorElement>(`.chapter-link[href="#${sectionId}"],.nav-link[href="#${sectionId}"]`).forEach((link) => {
+      link.classList.toggle("is-current", entry.isIntersecting);
+    });
+  });
+}, { rootMargin: "-25% 0px -65% 0px" });
+document.querySelectorAll<HTMLElement>("main > section[id],.editorial-section[id]").forEach((section) => sectionObserver.observe(section));
+
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+getRequiredElement<HTMLInputElement>("booking-date").min = localToday;
+getRequiredElement<HTMLInputElement>("booking-date").value = localToday;
+getRequiredElement<HTMLInputElement>("event-date").min = localToday;
+chooseBranch("mongu");
