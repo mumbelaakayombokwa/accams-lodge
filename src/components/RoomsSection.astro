@@ -1,0 +1,44 @@
+---
+import type { Branch, BranchKey } from "../types/lodging";
+
+interface Props {
+  branches: Branch[];
+  initialBranch: BranchKey;
+}
+
+const { branches, initialBranch } = Astro.props;
+---
+
+<section id="rooms" class="editorial-section bg-[#F1EEE8] py-16 sm:py-24">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+    {branches.map((branch) => <div class="section-heading reveal" data-branch-content="rooms-heading" data-branch={branch.key} hidden={branch.key !== initialBranch}><span class="section-number">I</span><div><p class="eyebrow">{branch.sections.rooms.eyebrow}</p><h2>{branch.sections.rooms.title}</h2></div></div>)}
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4 reveal">
+      {branches.map((branch) => <p class="max-w-xl text-sm leading-6 text-stone-600" data-branch-content="rooms-intro" data-branch={branch.key} hidden={branch.key !== initialBranch}>{branch.sections.rooms.intro}</p>)}
+      <div class="branch-picker" role="group" aria-label="Choose a lodge location">
+        {branches.map((branch) => <button type="button" data-branch={branch.key} class:list={['branch-choice', branch.key === initialBranch && 'is-active']} aria-pressed={branch.key === initialBranch}>{branch.name}</button>)}
+      </div>
+    </div>
+    {branches.map((branch) => (
+      <div class="branch-room-content" data-branch-content="rooms" data-branch={branch.key} hidden={branch.key !== initialBranch}>
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {branch.sections.rooms.rooms.map((room, index) => (
+            <article class="stay-card reveal" data-branch={branch.key} data-category={room.category}>
+              <a href="#booking" class="stay-image-link" data-book-room={room.id}>
+                <img src={room.image.src} alt={room.image.alt} loading="lazy" />
+                <span class="stay-index">0{index + 1}</span>
+                <span class="stay-price">K{room.rate.toLocaleString()} <small>/ night</small></span>
+              </a>
+              <div class="p-5 sm:p-6">
+                <p class="eyebrow">{room.category} · {room.guests}</p>
+                <h3 class="mt-2 font-display text-2xl text-[#12372A]">{room.name}</h3>
+                <p class="mt-3 text-sm leading-6 text-stone-600">{room.desc}</p>
+                <div class="mt-5 flex flex-wrap gap-2">{room.amenities.slice(0, 3).map((amenity) => <span class="amenity">{amenity}</span>)}</div>
+                <button type="button" data-book-room={room.id} class="text-link mt-6">Find your stay <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

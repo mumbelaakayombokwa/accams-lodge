@@ -46,6 +46,10 @@ function chooseBranch(key: BranchKey, animateRoomChange = false): void {
   activeBranch = key;
   let visibleCardIndex = 0;
 
+  document.querySelectorAll<HTMLElement>("[data-branch-content]").forEach((content) => {
+    content.hidden = content.dataset.branch !== key;
+  });
+
   document.querySelectorAll<HTMLElement>("[data-branch]").forEach((element) => {
     if (element.classList.contains("stay-card")) {
       const isVisible = element.dataset.branch === key;
@@ -69,16 +73,11 @@ function chooseBranch(key: BranchKey, animateRoomChange = false): void {
     }
   });
 
-  const description = getRequiredElement<HTMLElement>("branch-description");
-  description.textContent = branch.subtitle;
-  if (animateRoomChange && branchChanged && !prefersReducedMotion.matches) {
-    animateBranchEntry(description);
-  }
   branchSelect.value = key;
   roomSelect.querySelectorAll<HTMLOptionElement>("option").forEach((option) => {
     option.hidden = option.dataset.branch !== key;
   });
-  roomSelect.value = branch.rooms[0]?.id ?? "";
+  roomSelect.value = branch.sections.rooms.rooms[0]?.id ?? "";
   getRequiredElement<HTMLElement>("booking-branch-copy").textContent = `${branch.name} · ${branch.address}`;
 
   document.querySelectorAll<HTMLElement>("[data-location]").forEach((card) => {
@@ -132,7 +131,7 @@ document.querySelectorAll<HTMLElement>("[data-book-room]").forEach((button) => {
     const roomId = button.dataset.bookRoom;
     if (!roomId) return;
 
-    const owner = Object.values(BRANCHES).find((branch) => branch.rooms.some((room) => room.id === roomId));
+    const owner = Object.values(BRANCHES).find((branch) => branch.sections.rooms.rooms.some((room) => room.id === roomId));
     if (!owner) return;
 
     chooseBranch(owner.key);
@@ -156,7 +155,7 @@ getRequiredElement<HTMLFormElement>("booking-form").addEventListener("submit", (
   if (!isBranchKey(branchKey)) return;
 
   const branch = BRANCHES[branchKey];
-  const room = branch.rooms.find((item) => item.id === roomSelect.value);
+  const room = branch.sections.rooms.rooms.find((item) => item.id === roomSelect.value);
   const checkIn = getRequiredElement<HTMLInputElement>("booking-date").value;
   const message = [
     `Hello Acamm's Lodge (${branch.name}),`,
@@ -227,7 +226,9 @@ const menuLabel = getRequiredElement<HTMLSpanElement>("menu-label");
 
 function setMenu(open: boolean): void {
   menuButton.setAttribute("aria-expanded", String(open));
-  menuLabel.textContent = open ? "Close" : "Menu";
+  menuLabel.textContent = open
+    ? menuLabel.dataset.openLabel ?? "Close"
+    : menuLabel.dataset.defaultLabel ?? "Menu";
   menu.inert = !open;
   menu.classList.toggle("is-open", open);
   document.body.classList.toggle("menu-open", open);

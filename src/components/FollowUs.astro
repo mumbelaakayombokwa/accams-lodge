@@ -3,13 +3,14 @@ import type { SocialProfile } from "../types/site";
 
 interface Props {
   profiles: SocialProfile[];
+  title: string;
 }
 
-const { profiles } = Astro.props;
+const { profiles, title } = Astro.props;
 ---
 
 <section aria-labelledby="footer-social-title">
-  <h2 id="footer-social-title" class="font-display text-2xl font-semibold text-[#A65D24]">Follow Us</h2>
+  <h2 id="footer-social-title" class="font-display text-2xl font-semibold text-[#A65D24]">{title}</h2>
   {profiles.length > 0 && (
     <ul class="mt-4 flex flex-wrap gap-4">
       {profiles.map((profile) => (

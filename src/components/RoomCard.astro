@@ -9,7 +9,7 @@ const { room, branchName } = Astro.props;
 
 <article class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-md transition flex flex-col">
   <div class="relative h-52 overflow-hidden">
-    <img src={room.img} alt={room.name} class="w-full h-full object-cover" />
+    <img src={room.image.src} alt={room.image.alt} class="w-full h-full object-cover" />
     <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-medium">
       {room.size} • {room.guests}
     </span>

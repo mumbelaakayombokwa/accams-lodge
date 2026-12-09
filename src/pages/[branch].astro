@@ -44,14 +44,14 @@ const { branch } = Astro.props;
       <h1 class="mt-1 font-display text-3xl font-bold text-[#12372A] sm:text-4xl">
         Acamm's Lodge — {branch.name}
       </h1>
-      <p class="text-stone-600 mt-2 max-w-2xl">{branch.subtitle}</p>
+      <p class="text-stone-600 mt-2 max-w-2xl">{branch.sections.rooms.intro}</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {branch.rooms.map((room) => (
+      {branch.sections.rooms.rooms.map((room) => (
         <RoomCard room={room} branchName={branch.name} />
       ))}
     </div>
   </main>
-  <SiteFooter />
+  <SiteFooter branches={Object.values(BRANCHES)} />
 </BaseLayout>

@@ -3,72 +3,61 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ResortHeader from "../components/ResortHeader.astro";
 import ResortHero from "../components/ResortHero.astro";
 import EditorialSection from "../components/EditorialSection.astro";
+import RoomsSection from "../components/RoomsSection.astro";
+import SlowDownSection from "../components/SlowDownSection.astro";
+import GatherAroundTheTableSection from "../components/GatherAroundTheTableSection.astro";
+import BringEveryoneTogetherSection from "../components/BringEveryoneTogetherSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { BRANCHES, BRANCH_ORDER } from "../data/branches";
+import { SITE_CONTENT } from "../data/site";
 import type { Branch } from "../types/lodging";
-import type { ImageSlide } from "../types/media";
+
 const branches: Branch[] = BRANCH_ORDER.map((key) => BRANCHES[key]);
-const initialBranch = BRANCHES[BRANCH_ORDER[0]];
-const heroSlides: ImageSlide[] = [
-  { src: "/images/hero-pool.jpg", alt: "The outdoor pool and gardens at Acamm's Lodge" },
-  { src: "/images/hero-mongu.jpg", alt: "A lodge surrounded by the natural gardens of Mongu" },
-  { src: "/images/hero-room.jpg", alt: "A comfortable Acamm's Lodge guest room" },
-];
+const initialBranch = BRANCH_ORDER[0];
+const hotel = SITE_CONTENT.hotel;
 ---
 
 <BaseLayout title="Acamm's Lodge & Gardens | A place to return to">
   <main>
     <ResortHeader />
-    <ResortHero slides={heroSlides} />
+    <ResortHero {...SITE_CONTENT.hero} />
 
     <span id="chapter-nav-sentinel" class="chapter-nav-sentinel" aria-hidden="true"></span>
     <div class="chapter-nav sticky z-30 border-b border-stone-200/70">
       <nav class="mx-auto flex max-w-[1500px] items-center justify-between gap-3 overflow-x-auto px-5 py-3 sm:px-8 lg:px-12" aria-label="Explore the lodge">
-        {[['I','Rooms'],['II','Wellness'],['III','Gastro'],['IV','Hotel'],['V','Events'],['VI','Info']].map(([n,label])=><a href={`#${label==='Gastro'?'gastro':label.toLowerCase()}`} class="chapter-link"><span>{n}</span>{label}</a>)}
+        {SITE_CONTENT.header.chapterNavigation.map((item) => <a href={item.href} class="chapter-link"><span>{item.number}</span>{item.label}</a>)}
       </nav>
     </div>
 
     <section id="hotel" class="bg-[#FAF8F4] py-16 sm:py-24 lg:py-32">
       <div class="mx-auto grid max-w-[1500px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
-        <div class="reveal relative lg:col-span-7"><img src="/images/pool.jpg" alt="Relax by the outdoor pool and garden" class="h-[340px] w-full object-cover sm:h-[520px]" loading="lazy"/><span class="image-caption">Acamm's Lodge &amp; Gardens · Zambia</span></div>
-        <div class="reveal lg:col-span-5 lg:pl-4"><p class="eyebrow">A little space to breathe</p><h2 class="mt-4 max-w-xl font-display text-4xl leading-[1.08] text-[#12372A] sm:text-5xl">The stay is in the feeling.</h2><p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">Slow mornings in the garden. An afternoon by the pool. A warm welcome that makes every visit feel familiar. Find your own pace across our three Zambian locations.</p><div class="mt-9 grid grid-cols-2 gap-5 border-t border-stone-300 pt-5"><div><strong class="block font-display text-2xl font-medium text-[#12372A]">03</strong><span class="mt-1 block text-[9px] font-semibold uppercase tracking-[.18em] text-stone-500">Distinct locations</span></div><div><strong class="block font-display text-2xl font-medium text-[#12372A]">Always</strong><span class="mt-1 block text-[9px] font-semibold uppercase tracking-[.18em] text-stone-500">A warm welcome</span></div></div></div>
+        <div class="reveal relative lg:col-span-7"><img src={hotel.image.src} alt={hotel.image.alt} class="h-[340px] w-full object-cover sm:h-[520px]" loading="lazy"/><span class="image-caption">{hotel.image.caption}</span></div>
+        <div class="reveal lg:col-span-5 lg:pl-4"><p class="eyebrow">{hotel.eyebrow}</p><h2 class="mt-4 max-w-xl font-display text-4xl leading-[1.08] text-[#12372A] sm:text-5xl">{hotel.title}</h2><p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">{hotel.description}</p><div class="mt-9 grid grid-cols-2 gap-5 border-t border-stone-300 pt-5">{hotel.stats.map((stat) => <div><strong class="block font-display text-2xl font-medium text-[#12372A]">{stat.value}</strong><span class="mt-1 block text-[9px] font-semibold uppercase tracking-[.18em] text-stone-500">{stat.label}</span></div>)}</div></div>
       </div>
     </section>
 
-    <EditorialSection id="rooms" number="I" eyebrow="Stay with us" title="Rooms &amp; suites" class="bg-[#F1EEE8] py-16 sm:py-24">
-      <div class="mb-7 flex flex-wrap items-end justify-between gap-4 reveal"><p id="branch-description" class="max-w-xl text-sm leading-6 text-stone-600">{initialBranch.subtitle}</p><div class="branch-picker" role="group" aria-label="Choose a lodge location">{branches.map((b)=><button type="button" data-branch={b.key} class:list={['branch-choice',b.key===initialBranch.key?'is-active':'']} aria-pressed={b.key===initialBranch.key}>{b.name}</button>)}</div></div>
-      <div id="room-list" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{branches.flatMap(b=>b.rooms.map((room,index)=><article class="stay-card reveal" data-branch={b.key} data-category={room.category} hidden={b.key!==initialBranch.key}>
-        <a href="#booking" class="stay-image-link" data-book-room={room.id}><img src={room.img} alt={room.name} loading="lazy"/><span class="stay-index">0{index+1}</span><span class="stay-price">K{room.rate.toLocaleString()} <small>/ night</small></span></a>
-        <div class="p-5 sm:p-6"><p class="eyebrow">{room.category} · {room.guests}</p><h3 class="mt-2 font-display text-2xl text-[#12372A]">{room.name}</h3><p class="mt-3 text-sm leading-6 text-stone-600">{room.desc}</p><div class="mt-5 flex flex-wrap gap-2">{room.amenities.slice(0,3).map(a=><span class="amenity">{a}</span>)}</div><button type="button" data-book-room={room.id} class="text-link mt-6">Find your stay <span>↗</span></button></div>
-      </article>))}</div>
-    </EditorialSection>
-
-    <section id="wellness" class="wellness-section overflow-hidden py-16 text-[#FAF8F4] sm:py-24">
-      <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12"><div class="section-heading section-heading-light reveal"><span class="section-number">II</span><div><p class="eyebrow">Slow down</p><h2>Find your own rhythm.</h2></div></div>
-        <div class="grid gap-5 lg:grid-cols-12"><article class="feature-tile reveal lg:col-span-7"><img src="/images/pool.jpg" alt="Outdoor pool surrounded by greenery" loading="lazy"/><div><p class="eyebrow">Breathe out</p><h3>Poolside afternoons</h3><p>Cool water, green views, and room to let the day unfold.</p><a href="#day-passes" class="light-link">Explore day passes ↗</a></div></article><article class="feature-tile feature-tile-small reveal lg:col-span-5"><img src="/images/room-family.jpg" alt="A welcoming garden retreat" loading="lazy"/><div><p class="eyebrow">Gather together</p><h3>Room for everyone</h3><p>Make an easy day of it with family and friends.</p><a href="#day-passes" class="light-link">Plan a visit ↗</a></div></article></div>
-        <div id="day-passes" class="mt-8 grid gap-6 border-t border-white/20 pt-7 lg:grid-cols-[1fr_auto] lg:items-center"><div><p class="eyebrow text-amber-200">A day at Acamm's</p><h3 class="mt-2 font-display text-2xl">Day passes &amp; play park</h3><p class="mt-2 max-w-xl text-sm leading-6 text-white/70">A pool day, a family afternoon, or a little time in the gardens. Ask your preferred branch about availability.</p></div><div class="day-pass-controls flex flex-wrap items-center gap-3"><label class="sr-only" for="day-pass-kind">Pass type</label><select id="day-pass-kind" class="editorial-select">{Object.entries({individual:'Individual Pass',couples:'Couples Pass',family:'Family of 4 Pass',playpark:'Kids’ Play Park'}).map(([k,v])=><option value={k}>{v}</option>)}</select><div class="flex items-center rounded-full border border-white/30"><button id="pass-minus" type="button" class="stepper">−</button><span id="pass-count" class="w-8 text-center text-sm">1</span><button id="pass-plus" type="button" class="stepper">+</button></div><button id="pass-book" type="button" class="rounded-full bg-amber-300 px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-[#12372A]">Ask about a pass</button></div></div>
-      </div>
-    </section>
-
-    <section id="gastro" class="bg-[#FAF8F4] py-16 sm:py-24"><div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12"><div class="section-heading reveal"><span class="section-number">III</span><div><p class="eyebrow">Gather around the table</p><h2>Good food, easy company.</h2></div></div><div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-14"><div class="reveal lg:col-span-7"><img src="/images/room-family.jpg" alt="A place to gather and share a meal" loading="lazy" class="h-[320px] w-full object-cover sm:h-[480px]"/></div><div class="reveal lg:col-span-5"><p class="font-display text-3xl leading-snug text-[#12372A]">“A good meal is part of feeling at home.”</p><p class="mt-5 text-sm leading-7 text-stone-600">Enjoy relaxed dining, local warmth, and thoughtful hospitality at each lodge. Contact your branch for menus, group dining, and current opening times.</p><a href="#info" class="text-link mt-7">Ask your lodge <span>↗</span></a></div></div></div></section>
-
-    <section id="events" class="bg-[#E7E2D8] py-16 sm:py-24"><div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12"><div class="section-heading reveal"><span class="section-number">V</span><div><p class="eyebrow">Bring everyone together</p><h2>Make room for a moment.</h2></div></div><div class="grid gap-5 md:grid-cols-2"><article class="event-panel reveal"><p class="eyebrow">For teams</p><h3>Meetings &amp; workshops</h3><p>Comfortable spaces, accommodation, and warm service for your next gathering.</p><button type="button" data-event-type="Corporate Conference" class="text-link">Plan a gathering <span>↗</span></button></article><article class="event-panel reveal"><p class="eyebrow">For celebrations</p><h3>Weddings &amp; celebrations</h3><p>Celebrate with family and friends in a garden setting made for sharing.</p><button type="button" data-event-type="Wedding & Reception" class="text-link">Tell us your plans <span>↗</span></button></article></div></div></section>
+    <RoomsSection branches={branches} initialBranch={initialBranch} />
+    <SlowDownSection branches={branches} initialBranch={initialBranch} />
+    <GatherAroundTheTableSection branches={branches} initialBranch={initialBranch} />
+    <BringEveryoneTogetherSection branches={branches} initialBranch={initialBranch} />
 
     <EditorialSection id="info" number="VI" eyebrow="Find us in Zambia" title="Three places to arrive." class="bg-[#FAF8F4] py-16 sm:py-24">
-      <div class="grid gap-4 md:grid-cols-3">{branches.map((b,i)=><article class="location-card reveal" data-location={b.key}><span class="eyebrow">0{i+1} / Western Province</span><h3 class="mt-3 font-display text-3xl text-[#12372A]">{b.name}</h3><p class="mt-3 min-h-12 text-sm leading-6 text-stone-600">{b.address}</p><a class="location-phone" href={`https://wa.me/${b.phone}`} target="_blank" rel="noopener noreferrer">{b.displayPhone} <span>↗</span></a><button type="button" data-select-branch={b.key} class="text-link mt-5">Explore this lodge <span>→</span></button></article>)}</div>
-      <div class="mt-8 grid gap-6 border-t border-stone-300 pt-8 lg:grid-cols-2"><form id="event-form" class="grid gap-3 sm:grid-cols-2"><h3 class="font-display text-2xl text-[#12372A] sm:col-span-2">Plan an occasion</h3><label class="field-label">Your name<input id="event-name" required class="editorial-input" placeholder="Name or organization"/></label><label class="field-label">Event type<select id="event-type" class="editorial-input"><option>Wedding &amp; Reception</option><option>Corporate Conference</option><option>NGO Workshop</option></select></label><label class="field-label">Guests<input id="event-guests" type="number" min="5" class="editorial-input" placeholder="Number of guests"/></label><label class="field-label">Preferred date<input id="event-date" type="date" class="editorial-input"/></label><button class="rounded-full bg-[#12372A] px-6 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white sm:col-span-2">Request a conversation ↗</button></form><div class="flex flex-col justify-between bg-[#12372A] p-6 text-white sm:p-9"><div><p class="eyebrow text-amber-200">A warm welcome awaits</p><p class="mt-4 max-w-sm font-display text-3xl leading-snug">Tell us what would make your stay special.</p></div><div class="mt-8"><label for="footer-branch" class="eyebrow">Choose a lodge</label><select id="footer-branch" class="editorial-select mt-3">{branches.map(b=><option value={b.key}>{b.name}</option>)}</select><button id="contact-branch" class="light-link mt-4">Contact reception ↗</button></div></div></div>
+      <div class="grid gap-4 md:grid-cols-3">{branches.map((branch, index) => <article class="location-card reveal" data-location={branch.key}><span class="eyebrow">0{index + 1} / Western Province</span><h3 class="mt-3 font-display text-3xl text-[#12372A]">{branch.name}</h3><p class="mt-3 min-h-12 text-sm leading-6 text-stone-600">{branch.address}</p><a class="location-phone" href={`https://wa.me/${branch.phone}`} target="_blank" rel="noopener noreferrer">{branch.displayPhone} <span aria-hidden="true">↗</span></a><button type="button" data-select-branch={branch.key} class="text-link mt-5">Explore this lodge <span aria-hidden="true">→</span></button></article>)}</div>
+      <div class="mt-8 grid gap-6 border-t border-stone-300 pt-8 lg:grid-cols-2">
+        <form id="event-form" class="grid gap-3 sm:grid-cols-2"><h3 class="font-display text-2xl text-[#12372A] sm:col-span-2">Plan an occasion</h3><label class="field-label">Your name<input id="event-name" required class="editorial-input" placeholder="Name or organization"/></label><label class="field-label">Event type<select id="event-type" class="editorial-input">{SITE_CONTENT.eventTypes.map((eventType) => <option>{eventType}</option>)}</select></label><label class="field-label">Guests<input id="event-guests" type="number" min="5" class="editorial-input" placeholder="Number of guests"/></label><label class="field-label">Preferred date<input id="event-date" type="date" class="editorial-input"/></label><button class="rounded-full bg-[#12372A] px-6 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white sm:col-span-2">Request a conversation ↗</button></form>
+        <div class="flex flex-col justify-between bg-[#12372A] p-6 text-white sm:p-9"><div><p class="eyebrow text-amber-200">A warm welcome awaits</p><p class="mt-4 max-w-sm font-display text-3xl leading-snug">Tell us what would make your stay special.</p></div><div class="mt-8"><label for="footer-branch" class="eyebrow">Choose a lodge</label><select id="footer-branch" class="editorial-select mt-3">{branches.map((branch) => <option value={branch.key}>{branch.name}</option>)}</select><button id="contact-branch" class="light-link mt-4">Contact reception ↗</button></div></div>
+      </div>
     </EditorialSection>
   </main>
 
-  <SiteFooter />
+  <SiteFooter branches={branches} />
 
-  <div id="booking-modal" class="modal-shell" aria-hidden="true"><div class="booking-panel"><button id="booking-close" class="modal-close" aria-label="Close booking dialog">×</button><p class="eyebrow">Your stay, your way</p><h2 class="mt-2 font-display text-3xl text-[#12372A]">Find your stay.</h2><p id="booking-branch-copy" class="mt-2 text-sm text-stone-600">Choose a lodge and send a request to reception.</p><form id="booking-form" class="mt-6 grid gap-3 sm:grid-cols-2"><label class="field-label">Lodge<select id="booking-branch" class="editorial-input">{branches.map(b=><option value={b.key}>{b.name}</option>)}</select></label><label class="field-label">Check-in<input id="booking-date" required type="date" class="editorial-input"/></label><label class="field-label sm:col-span-2">Stay<select id="booking-room" class="editorial-input">{branches.flatMap(b=>b.rooms.map(room=><option value={room.id} data-branch={b.key} data-rate={room.rate} hidden={b.key!==initialBranch.key}>{room.name} — K{room.rate.toLocaleString()} / night</option>))}</select></label><button class="mt-2 rounded-full bg-[#12372A] px-6 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white sm:col-span-2">Continue with WhatsApp ↗</button></form></div></div>
+  <div id="booking-modal" class="modal-shell" aria-hidden="true"><div class="booking-panel"><button id="booking-close" class="modal-close" aria-label="Close booking dialog">×</button><p class="eyebrow">Your stay, your way</p><h2 class="mt-2 font-display text-3xl text-[#12372A]">Find your stay.</h2><p id="booking-branch-copy" class="mt-2 text-sm text-stone-600">Choose a lodge and send a request to reception.</p><form id="booking-form" class="mt-6 grid gap-3 sm:grid-cols-2"><label class="field-label">Lodge<select id="booking-branch" class="editorial-input">{branches.map((branch) => <option value={branch.key}>{branch.name}</option>)}</select></label><label class="field-label">Check-in<input id="booking-date" required type="date" class="editorial-input"/></label><label class="field-label sm:col-span-2">Stay<select id="booking-room" class="editorial-input">{branches.flatMap((branch) => branch.sections.rooms.rooms.map((room) => <option value={room.id} data-branch={branch.key}>{room.name} — K{room.rate.toLocaleString()} / night</option>))}</select></label><button class="mt-2 rounded-full bg-[#12372A] px-6 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white sm:col-span-2">Continue with WhatsApp ↗</button></form></div></div>
 
   <script>
     import "../scripts/homepage";
   </script>
 </BaseLayout>
-
 <style is:global>
   :root { --sticky-seam-overlap: 1px; --chapter-nav-height: 2.5rem; scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-height) + var(--chapter-nav-height)); }
   *, *::before, *::after { box-sizing: border-box; }

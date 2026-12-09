@@ -1,0 +1,25 @@
+---
+import type { Branch, BranchKey } from "../types/lodging";
+
+interface Props {
+  branches: Branch[];
+  initialBranch: BranchKey;
+}
+
+const { branches, initialBranch } = Astro.props;
+---
+
+<section id="events" class="bg-[#E7E2D8] py-16 sm:py-24">
+  <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+    {branches.map((branch) => (
+      <div data-branch-content="bringEveryoneTogether" data-branch={branch.key} hidden={branch.key !== initialBranch}>
+        <div class="section-heading reveal"><span class="section-number">V</span><div><p class="eyebrow">{branch.sections.bringEveryoneTogether.eyebrow}</p><h2>{branch.sections.bringEveryoneTogether.title}</h2></div></div>
+        <div class="grid gap-5 md:grid-cols-2">
+          {branch.sections.bringEveryoneTogether.offerings.map((offering) => (
+            <article class="event-panel reveal"><p class="eyebrow">{offering.eyebrow}</p><h3>{offering.title}</h3><p>{offering.description}</p><button type="button" data-event-type={offering.type} class="text-link">{offering.actionLabel} <span aria-hidden="true">↗</span></button></article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

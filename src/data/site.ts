@@ -1,4 +1,87 @@
-import type { SocialProfile } from "../types/site";
+import type { SiteContent, SocialProfile } from "../types/site";
+
+export const SITE_CONTENT = {
+  eventTypes: ["Wedding & Reception", "Corporate Conference", "NGO Workshop"],
+  brand: {
+    name: "Acamm's Lodge",
+    tagline: "& Gardens",
+    accessibleName: "Acamm's Lodge and Gardens home",
+    logo: "/images/acamm-logo.png",
+  },
+  header: {
+    bookingLabel: "Booking",
+    menuLabel: "Menu",
+    closeMenuLabel: "Close",
+    bookingMenuLabel: "Booking",
+    primaryNavigation: [
+      { label: "Rooms", href: "#rooms" },
+      { label: "Wellness", href: "#wellness" },
+      { label: "Gastronomy", href: "#gastro" },
+      { label: "Hotel", href: "#hotel" },
+      { label: "Events", href: "#events" },
+      { label: "Info", href: "#info" },
+    ],
+    chapterNavigation: [
+      { number: "I", label: "Rooms", href: "#rooms" },
+      { number: "II", label: "Wellness", href: "#wellness" },
+      { number: "III", label: "Gastro", href: "#gastro" },
+      { number: "IV", label: "Hotel", href: "#hotel" },
+      { number: "V", label: "Events", href: "#events" },
+      { number: "VI", label: "Info", href: "#info" },
+    ],
+    expandedNavigation: [
+      { number: "I", label: "Rooms", href: "#rooms" },
+      { number: "II", label: "Wellness", href: "#wellness" },
+      { number: "III", label: "Gastronomy", href: "#gastro" },
+      { number: "IV", label: "Hotel", href: "#hotel" },
+      { number: "V", label: "Events", href: "#events" },
+      { number: "VI", label: "Information", href: "#info" },
+    ],
+  },
+  hero: {
+    eyebrow: "Stay a little longer",
+    title: "A place you like to return to.",
+    description:
+      "Warm Zambian hospitality, lush gardens, and restorative stays in Mongu, Lusaka, and Kalabo.",
+    actionLabel: "Book your stay",
+    slidesLabel: "Acamm's Lodge highlights",
+    slides: [
+      {
+        src: "/images/hero-pool.jpg",
+        alt: "The outdoor pool and gardens at Acamm's Lodge",
+      },
+      {
+        src: "/images/hero-mongu.jpg",
+        alt: "A lodge surrounded by the natural gardens of Mongu",
+      },
+      {
+        src: "/images/hero-room.jpg",
+        alt: "A comfortable Acamm's Lodge guest room",
+      },
+    ],
+    coordinates: ["15°15' S", "23°08' E"],
+  },
+  hotel: {
+    eyebrow: "A little space to breathe",
+    title: "The stay is in the feeling.",
+    description:
+      "Slow mornings in the garden. An afternoon by the pool. A warm welcome that makes every visit feel familiar. Find your own pace across our three Zambian locations.",
+    stats: [
+      { value: "03", label: "Distinct locations" },
+      { value: "Always", label: "A warm welcome" },
+    ],
+    image: {
+      src: "/images/pool.jpg",
+      alt: "Relax by the outdoor pool and garden",
+      caption: "Acamm's Lodge & Gardens · Zambia",
+    },
+  },
+  footer: {
+    socialTitle: "Follow Us",
+    facilitiesTitle: "Facilities",
+    backToTopLabel: "Back to top",
+  },
+} satisfies SiteContent;
 
 export const FACILITIES = [
   "Outside Catering",
