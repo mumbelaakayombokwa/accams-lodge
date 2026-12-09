@@ -274,8 +274,8 @@ function observeHeaderPinnedState(): void {
   headerStateObserver = new IntersectionObserver((entries: IntersectionObserverEntry[]) => {
     entries.forEach((entry) => {
       if (entry.target === chapterNavSentinel) {
-        const currentHeaderHeight = siteHeader.getBoundingClientRect().height;
-        siteHeader.classList.toggle("is-scrolled", entry.boundingClientRect.top < currentHeaderHeight);
+        const pinBoundary = entry.rootBounds?.top ?? siteHeader.getBoundingClientRect().height;
+        siteHeader.classList.toggle("is-scrolled", entry.boundingClientRect.top < pinBoundary);
       }
     });
   }, { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: 0 });
