@@ -6,7 +6,7 @@ import { observeReveals } from "./revealOnScroll";
 
 const branchSelect = getRequiredElement<HTMLSelectElement>("booking-branch");
 const roomSelect = getRequiredElement<HTMLSelectElement>("booking-room");
-const bookingModal = getRequiredElement<HTMLDivElement>("booking-modal");
+const bookingModal = getRequiredElement<HTMLDivElement>("booking");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let activeBranch: BranchKey = BRANCH_ORDER[0];
 let passCount = 1;
@@ -86,15 +86,11 @@ function chooseBranch(key: BranchKey, animateRoomChange = false): void {
 }
 
 function openBooking(): void {
-  bookingModal.classList.add("is-open");
-  bookingModal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("modal-open");
+  navigateToOverlay("booking", window.location.hash === "#menu");
 }
 
 function closeBooking(): void {
-  bookingModal.classList.remove("is-open");
-  bookingModal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("modal-open");
+  closeCurrentOverlay();
 }
 
 function sendWhatsApp(phone: string, message?: string): void {
@@ -144,9 +140,6 @@ getRequiredElement<HTMLButtonElement>("header-book").addEventListener("click", o
 getRequiredElement<HTMLButtonElement>("booking-close").addEventListener("click", closeBooking);
 bookingModal.addEventListener("click", (event: MouseEvent) => {
   if (event.target === bookingModal) closeBooking();
-});
-document.addEventListener("keydown", (event: KeyboardEvent) => {
-  if (event.key === "Escape") closeBooking();
 });
 
 getRequiredElement<HTMLFormElement>("booking-form").addEventListener("submit", (event: SubmitEvent) => {
@@ -221,8 +214,23 @@ getRequiredElement<HTMLButtonElement>("pass-book").addEventListener("click", () 
 });
 
 const menuButton = getRequiredElement<HTMLButtonElement>("menu-toggle");
-const menu = getRequiredElement<HTMLElement>("site-menu");
+const menu = getRequiredElement<HTMLElement>("menu");
 const menuLabel = getRequiredElement<HTMLSpanElement>("menu-label");
+const overlayHistoryKey = "acammsOverlay";
+type OverlayName = "menu" | "booking";
+
+function getCurrentOverlay(): OverlayName | null {
+  if (window.location.hash === "#menu") return "menu";
+  if (window.location.hash === "#booking") return "booking";
+  return null;
+}
+
+function getHistoryState(): Record<string, unknown> {
+  const state: unknown = window.history.state;
+  return state !== null && typeof state === "object" && !Array.isArray(state)
+    ? { ...(state as Record<string, unknown>) }
+    : {};
+}
 
 function setMenu(open: boolean): void {
   menuButton.setAttribute("aria-expanded", String(open));
@@ -234,17 +242,84 @@ function setMenu(open: boolean): void {
   document.body.classList.toggle("menu-open", open);
 }
 
-menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+function setBooking(open: boolean): void {
+  bookingModal.classList.toggle("is-open", open);
+  bookingModal.setAttribute("aria-hidden", String(!open));
+  document.body.classList.toggle("modal-open", open);
+}
+
+function syncOverlayFromLocation(): void {
+  const overlay = getCurrentOverlay();
+  setMenu(overlay === "menu");
+  setBooking(overlay === "booking");
+}
+
+function navigateToOverlay(overlay: OverlayName, replaceCurrentOverlay = false): void {
+  if (getCurrentOverlay() === overlay) return;
+
+  const state = getHistoryState();
+  state[overlayHistoryKey] = overlay;
+  const url = `${window.location.pathname}${window.location.search}#${overlay}`;
+
+  if (replaceCurrentOverlay && getCurrentOverlay() !== null) {
+    window.history.replaceState(state, "", url);
+  } else {
+    window.history.pushState(state, "", url);
+  }
+
+  syncOverlayFromLocation();
+}
+
+function closeCurrentOverlay(): void {
+  const overlay = getCurrentOverlay();
+  if (!overlay) {
+    syncOverlayFromLocation();
+    return;
+  }
+
+  const state = getHistoryState();
+  if (state[overlayHistoryKey] === overlay) {
+    window.history.back();
+    return;
+  }
+
+  delete state[overlayHistoryKey];
+  window.history.replaceState(state, "", `${window.location.pathname}${window.location.search}`);
+  syncOverlayFromLocation();
+}
+
+function navigateFromMenu(link: HTMLAnchorElement, event: MouseEvent): void {
+  const target = document.querySelector<HTMLElement>(link.hash);
+  if (!target) return;
+
+  event.preventDefault();
+  const state = getHistoryState();
+  delete state[overlayHistoryKey];
+  window.history.replaceState(
+    state,
+    "",
+    `${window.location.pathname}${window.location.search}${link.hash}`,
+  );
+  syncOverlayFromLocation();
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+menuButton.addEventListener("click", () => {
+  if (getCurrentOverlay() === "menu") closeCurrentOverlay();
+  else navigateToOverlay("menu");
+});
 menu.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
-  link.addEventListener("click", () => setMenu(false));
+  link.addEventListener("click", (event: MouseEvent) => navigateFromMenu(link, event));
 });
 getRequiredElement<HTMLButtonElement>("menu-book").addEventListener("click", () => {
-  setMenu(false);
   openBooking();
 });
 document.addEventListener("keydown", (event: KeyboardEvent) => {
-  if (event.key === "Escape") setMenu(false);
+  if (event.key === "Escape" && getCurrentOverlay()) closeCurrentOverlay();
 });
+window.addEventListener("popstate", syncOverlayFromLocation);
+window.addEventListener("hashchange", syncOverlayFromLocation);
+syncOverlayFromLocation();
 
 document.querySelectorAll<HTMLAnchorElement>(".chapter-link,.nav-link").forEach((link) => {
   link.addEventListener("click", (event: MouseEvent) => {
@@ -252,8 +327,11 @@ document.querySelectorAll<HTMLAnchorElement>(".chapter-link,.nav-link").forEach(
     if (!target) return;
 
     event.preventDefault();
+    const state = getHistoryState();
+    delete state[overlayHistoryKey];
+    history.replaceState(state, "", link.hash);
+    syncOverlayFromLocation();
     target.scrollIntoView({ behavior: "smooth", block: "start" });
-    history.replaceState(null, "", link.hash);
   });
 });
 

@@ -15,10 +15,10 @@ const { brand, header } = SITE_CONTENT;
     </nav>
     <div class="flex shrink-0 items-center gap-1.5 sm:gap-4">
       <button id="header-book" class="hidden rounded-full border border-white/65 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[.14em] text-white transition hover:bg-white hover:text-[#12372A] sm:block">{header.bookingLabel} <span aria-hidden="true">↗</span></button>
-      <button id="menu-toggle" type="button" class="group flex shrink-0 items-center gap-2 rounded-full border border-white/65 px-3 py-2.5 text-[10px] font-bold uppercase tracking-[.16em] text-white transition hover:bg-white hover:text-[#12372A] sm:px-3.5" aria-expanded="false" aria-controls="site-menu"><span id="menu-label" data-default-label={header.menuLabel} data-open-label={header.closeMenuLabel}>{header.menuLabel}</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button>
+      <button id="menu-toggle" type="button" class="group flex shrink-0 items-center gap-2 rounded-full border border-white/65 px-3 py-2.5 text-[10px] font-bold uppercase tracking-[.16em] text-white transition hover:bg-white hover:text-[#12372A] sm:px-3.5" aria-expanded="false" aria-controls="menu"><span id="menu-label" data-default-label={header.menuLabel} data-open-label={header.closeMenuLabel}>{header.menuLabel}</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </div>
-  <nav id="site-menu" class="site-menu" aria-label="Expanded navigation" inert>
+  <nav id="menu" class="site-menu" aria-label="Expanded navigation" inert>
     <div class="mx-auto grid max-w-[1500px] gap-8 px-6 py-8 sm:grid-cols-2 sm:px-12 lg:grid-cols-3 lg:py-12">
       <button id="menu-book" type="button" class="menu-item text-left"><span>↗</span>{header.bookingMenuLabel}<b aria-hidden="true">↗</b></button>
       {header.expandedNavigation.map((item) => <a href={item.href} class="menu-item"><span>{item.number}</span>{item.label}<b aria-hidden="true">↗</b></a>)}
