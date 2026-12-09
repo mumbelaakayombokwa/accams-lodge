@@ -93,7 +93,8 @@ const heroSlides: ImageSlide[] = [
   .menu-glyph i { display: block; width: 15px; height: 1px; background: currentColor; transition: transform .25s ease; }
   [aria-expanded="true"] .menu-glyph i:first-child { transform: translateY(2.5px) rotate(45deg); }
   [aria-expanded="true"] .menu-glyph i:last-child { transform: translateY(-2.5px) rotate(-45deg); }
-  .site-menu { position: absolute; inset: 100% 0 auto; display: none; border-bottom: 1px solid #d8d3ca; background: #faf8f4; box-shadow: 0 24px 42px #13251b1a; }
+  .site-menu { position: absolute; inset: 100% 0 auto; display: none; max-height: calc(100vh - var(--site-header-height)); max-height: calc(100dvh - var(--site-header-height)); overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-behavior: smooth; border-bottom: 1px solid #d8d3ca; background: #faf8f4; box-shadow: 0 24px 42px #13251b1a; }
+  .site-menu::-webkit-scrollbar { display: none; }
   .site-header.is-scrolled { box-shadow: 0 8px 24px #13251b24; color: white; }
   .site-header .site-menu { z-index: 2; }
   .site-header.is-scrolled #brand-name { color: white; }
