@@ -1,7 +1,31 @@
 import type { SiteContent, SocialProfile } from "../types/site";
 
 export const SITE_CONTENT = {
-  eventTypes: ["Wedding & Reception", "Corporate Conference", "NGO Workshop"],
+  eventTypes: [
+    "Wedding",
+    "Wedding Reception",
+    "Graduation Ceremony",
+    "Graduation Party",
+    "Birthday Celebration",
+    "Anniversary Celebration",
+    "Bridal Shower",
+    "Baby Shower",
+    "Engagement Party",
+    "Corporate Event",
+    "Conference or Workshop",
+    "Team Building",
+    "Private Party",
+    "Stage Show or Live Entertainment",
+    "Cultural Event",
+    "Garden Event",
+    "Family Reunion",
+    "Church or Religious Gathering",
+    "Funeral or Memorial Gathering",
+    "School or Institution Event",
+    "Product Launch",
+    "Award Ceremony",
+    "Other",
+  ],
   brand: {
     name: "Acamm's Lodge",
     tagline: "& Gardens",

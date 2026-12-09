@@ -13,7 +13,7 @@ export interface SiteNavigationItem {
 }
 
 export interface SiteContent {
-  eventTypes: string[];
+  eventTypes: readonly string[];
   brand: {
     name: string;
     tagline: string;
