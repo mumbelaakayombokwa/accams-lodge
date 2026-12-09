@@ -81,10 +81,10 @@ const heroSlides: ImageSlide[] = [
   .nav-link.is-current { color: white; }
   .chapter-nav-sentinel { display: block; height: 1px; margin-bottom: -1px; pointer-events: none; }
   .wellness-section { background-color: var(--color-lodge-green); }
-  .site-header { isolation: isolate; height: var(--site-header-height); margin-bottom: calc(0px - var(--site-header-height)); background: transparent; transition: box-shadow .22s ease; }
-  .site-header::before, .site-header::after { position: absolute; inset: 0; z-index: 0; border-bottom: 1px solid transparent; content: ""; pointer-events: none; transition: opacity .22s ease; }
-  .site-header::before { border-bottom-color: rgb(255 255 255 / 25%); background: linear-gradient(to bottom, rgb(0 0 0 / 45%), transparent); opacity: 1; }
-  .site-header::after { border-bottom-color: rgb(255 255 255 / 18%); background: var(--color-lodge-green); opacity: 0; }
+  .site-header { isolation: isolate; height: var(--site-header-height); margin-bottom: calc(0px - var(--site-header-height)); border-bottom: 1px solid var(--color-header-rule); background: transparent; transition: box-shadow .22s ease; }
+  .site-header::before, .site-header::after { position: absolute; inset: 0 0 1px; z-index: 0; content: ""; pointer-events: none; transition: opacity .22s ease; }
+  .site-header::before { background: linear-gradient(to bottom, rgb(0 0 0 / 45%), transparent); opacity: 1; }
+  .site-header::after { background: var(--color-lodge-green); opacity: 0; }
   .site-header.is-scrolled::before { opacity: 0; }
   .site-header.is-scrolled::after { opacity: 1; }
   .site-header__content { position: relative; z-index: 1; }
