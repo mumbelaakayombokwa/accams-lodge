@@ -22,7 +22,7 @@ const heroSlides: ImageSlide[] = [
     <ResortHero slides={heroSlides} />
 
     <span id="chapter-nav-sentinel" class="chapter-nav-sentinel" aria-hidden="true"></span>
-    <div class="chapter-nav sticky z-30 border-b border-stone-200/70 bg-[#FAF8F4]/95 backdrop-blur-xl">
+    <div class="chapter-nav sticky z-30 border-b border-stone-200/70">
       <nav class="mx-auto flex max-w-[1500px] items-center justify-between gap-3 overflow-x-auto px-5 py-3 sm:px-8 lg:px-12" aria-label="Explore the lodge">
         {[['I','Rooms'],['II','Wellness'],['III','Gastro'],['IV','Hotel'],['V','Events'],['VI','Info']].map(([n,label])=><a href={`#${label==='Gastro'?'gastro':label.toLowerCase()}`} class="chapter-link"><span>{n}</span>{label}</a>)}
       </nav>
@@ -72,7 +72,7 @@ const heroSlides: ImageSlide[] = [
 <style is:global>
   :root { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   *, *::before, *::after { box-sizing: border-box; }
-  body { background: #faf8f4; color: #202722; }
+  body { background: var(--color-page-surface); color: #202722; }
   body.menu-open, body.modal-open { overflow: hidden; }
   ::selection { background: #12372a; color: #fff; }
   .nav-link { position: relative; padding: .55rem 0; transition: color .25s ease; }
@@ -88,7 +88,7 @@ const heroSlides: ImageSlide[] = [
   .site-header.is-scrolled::before { opacity: 0; }
   .site-header.is-scrolled::after { opacity: 1; }
   .site-header__content { position: relative; z-index: 1; }
-  .chapter-nav { top: var(--site-header-height); }
+  .chapter-nav { top: var(--site-header-height); background-color: var(--color-page-surface); }
   .menu-glyph { display: grid; gap: 4px; width: 15px; }
   .menu-glyph i { display: block; width: 15px; height: 1px; background: currentColor; transition: transform .25s ease; }
   [aria-expanded="true"] .menu-glyph i:first-child { transform: translateY(2.5px) rotate(45deg); }
