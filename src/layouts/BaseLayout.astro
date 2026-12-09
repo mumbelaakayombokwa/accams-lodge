@@ -27,7 +27,13 @@ const {
     <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
-      :root { --color-lodge-green: #12372a; }
+      :root {
+        --color-lodge-green: #12372a;
+        --site-header-height: 3.75rem;
+      }
+      @media (min-width: 640px) {
+        :root { --site-header-height: 4.25rem; }
+      }
       body {
         font-family: "Inter", system-ui, sans-serif;
         background: #efece6;

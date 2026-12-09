@@ -260,22 +260,31 @@ observeReveals();
 
 const siteHeader = getRequiredElement<HTMLElement>("site-header");
 const chapterNavSentinel = getRequiredElement<HTMLElement>("chapter-nav-sentinel");
-const desktopHeaderLayout = window.matchMedia("(min-width: 640px)");
 let headerStateObserver: IntersectionObserver | undefined;
+let observedHeaderHeight = 0;
 
 function observeHeaderPinnedState(): void {
-  headerStateObserver?.disconnect();
+  const headerHeight = siteHeader.getBoundingClientRect().height;
+  if (headerHeight <= 0 || Math.abs(headerHeight - observedHeaderHeight) < 0.1) return;
 
-  const stickyOffset = desktopHeaderLayout.matches ? 68 : 64;
-  headerStateObserver = new IntersectionObserver(() => {
-    siteHeader.classList.toggle("is-scrolled", chapterNavSentinel.getBoundingClientRect().top < stickyOffset);
-  }, { rootMargin: `-${stickyOffset}px 0px 0px 0px`, threshold: 0 });
+  observedHeaderHeight = headerHeight;
+  headerStateObserver?.disconnect();
+  siteHeader.classList.toggle("is-scrolled", chapterNavSentinel.getBoundingClientRect().top < headerHeight);
+
+  headerStateObserver = new IntersectionObserver((entries: IntersectionObserverEntry[]) => {
+    entries.forEach((entry) => {
+      if (entry.target === chapterNavSentinel) {
+        const currentHeaderHeight = siteHeader.getBoundingClientRect().height;
+        siteHeader.classList.toggle("is-scrolled", entry.boundingClientRect.top < currentHeaderHeight);
+      }
+    });
+  }, { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: 0 });
 
   headerStateObserver.observe(chapterNavSentinel);
 }
 
 observeHeaderPinnedState();
-desktopHeaderLayout.addEventListener("change", observeHeaderPinnedState);
+window.addEventListener("resize", observeHeaderPinnedState, { passive: true });
 
 const sectionObserver = new IntersectionObserver((entries: IntersectionObserverEntry[]) => {
   entries.forEach((entry) => {

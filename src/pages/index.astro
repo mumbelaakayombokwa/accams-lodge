@@ -22,7 +22,7 @@ const heroSlides: ImageSlide[] = [
     <ResortHero slides={heroSlides} />
 
     <span id="chapter-nav-sentinel" class="chapter-nav-sentinel" aria-hidden="true"></span>
-    <div class="chapter-nav sticky top-16 z-30 border-b border-stone-200/70 bg-[#FAF8F4]/95 backdrop-blur-xl sm:top-[68px]">
+    <div class="chapter-nav sticky z-30 border-b border-stone-200/70 bg-[#FAF8F4]/95 backdrop-blur-xl">
       <nav class="mx-auto flex max-w-[1500px] items-center justify-between gap-3 overflow-x-auto px-5 py-3 sm:px-8 lg:px-12" aria-label="Explore the lodge">
         {[['I','Rooms'],['II','Wellness'],['III','Gastro'],['IV','Hotel'],['V','Events'],['VI','Info']].map(([n,label])=><a href={`#${label==='Gastro'?'gastro':label.toLowerCase()}`} class="chapter-link"><span>{n}</span>{label}</a>)}
       </nav>
@@ -81,13 +81,14 @@ const heroSlides: ImageSlide[] = [
   .nav-link.is-current { color: white; }
   .chapter-nav-sentinel { display: block; height: 1px; margin-bottom: -1px; pointer-events: none; }
   .wellness-section { background-color: var(--color-lodge-green); }
-  .site-header { transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease, color .3s ease; }
+  .site-header { height: var(--site-header-height); margin-bottom: calc(0px - var(--site-header-height)); box-shadow: inset 0 -1px rgb(255 255 255 / 25%); transition: background-color .22s ease, box-shadow .22s ease, color .22s ease; }
+  .chapter-nav { top: var(--site-header-height); }
   .menu-glyph { display: grid; gap: 4px; width: 15px; }
   .menu-glyph i { display: block; width: 15px; height: 1px; background: currentColor; transition: transform .25s ease; }
   [aria-expanded="true"] .menu-glyph i:first-child { transform: translateY(2.5px) rotate(45deg); }
   [aria-expanded="true"] .menu-glyph i:last-child { transform: translateY(-2.5px) rotate(-45deg); }
   .site-menu { position: absolute; inset: 100% 0 auto; display: none; border-bottom: 1px solid #d8d3ca; background: #faf8f4; box-shadow: 0 24px 42px #13251b1a; }
-  .site-header.is-scrolled { border-color: rgb(255 255 255 / 18%); background: var(--color-lodge-green); box-shadow: 0 8px 24px #13251b24; color: white; }
+  .site-header.is-scrolled { background: var(--color-lodge-green); box-shadow: inset 0 -1px rgb(255 255 255 / 18%), 0 8px 24px #13251b24; color: white; }
   .site-header.is-scrolled #brand-name { color: white; }
   .site-header.is-scrolled #brand-tagline { color: rgb(255 255 255 / 72%); }
   .site-header.is-scrolled .site-nav { color: rgb(255 255 255 / 86%); }
