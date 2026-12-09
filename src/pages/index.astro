@@ -70,7 +70,7 @@ const heroSlides: ImageSlide[] = [
 </BaseLayout>
 
 <style is:global>
-  :root { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  :root { --sticky-seam-overlap: 1px; --chapter-nav-height: 2.5rem; scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-height) + var(--chapter-nav-height)); }
   *, *::before, *::after { box-sizing: border-box; }
   body { background: var(--color-page-surface); color: #202722; }
   body.menu-open, body.modal-open { overflow: hidden; }
@@ -82,13 +82,13 @@ const heroSlides: ImageSlide[] = [
   .chapter-nav-sentinel { display: block; height: 1px; margin-bottom: -1px; pointer-events: none; }
   .wellness-section { background-color: var(--color-lodge-green); }
   .site-header { isolation: isolate; height: var(--site-header-height); margin-bottom: calc(0px - var(--site-header-height)); border-bottom: 1px solid var(--color-header-rule); background: transparent; transition: box-shadow .22s ease; }
-  .site-header::before, .site-header::after { position: absolute; inset: 0 0 1px; z-index: 0; content: ""; pointer-events: none; transition: opacity .22s ease; }
+  .site-header::before, .site-header::after { position: absolute; inset: 0; z-index: 0; content: ""; pointer-events: none; transition: opacity .22s ease; }
   .site-header::before { background: linear-gradient(to bottom, rgb(0 0 0 / 45%), transparent); opacity: 1; }
   .site-header::after { background: var(--color-lodge-green); opacity: 0; }
   .site-header.is-scrolled::before { opacity: 0; }
   .site-header.is-scrolled::after { opacity: 1; }
   .site-header__content { position: relative; z-index: 1; }
-  .chapter-nav { top: var(--site-header-height); background-color: var(--color-page-surface); }
+  .chapter-nav { top: calc(var(--site-header-height) - var(--sticky-seam-overlap)); background-color: var(--color-page-surface); }
   .menu-glyph { display: grid; gap: 4px; width: 15px; }
   .menu-glyph i { display: block; width: 15px; height: 1px; background: currentColor; transition: transform .25s ease; }
   [aria-expanded="true"] .menu-glyph i:first-child { transform: translateY(2.5px) rotate(45deg); }
@@ -173,7 +173,7 @@ const heroSlides: ImageSlide[] = [
   @keyframes hero-breathe { from { transform: scale(1.01); } to { transform: scale(1.055); } }
   @media (min-width: 640px) { .modal-shell { place-items: center; } .booking-panel { padding: 2.5rem; } }
   @media (max-width: 639px) {
-    :root { scroll-padding-top: 4.25rem; }
+    :root { scroll-padding-top: calc(var(--site-header-height) + var(--chapter-nav-height)); }
     .section-heading { gap: .7rem; margin-bottom: 1.5rem; }
     .section-heading h2 { font-size: clamp(1.9rem,8vw,2.6rem); }
     .feature-tile, .feature-tile-small { min-height: 20rem; }
