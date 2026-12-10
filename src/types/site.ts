@@ -38,7 +38,7 @@ export interface SiteContent {
     slides: { src: string; alt: string }[];
     coordinates: [string, string];
   };
-  hotel: {
+  lodge: {
     eyebrow: string;
     title: string;
     description: string;

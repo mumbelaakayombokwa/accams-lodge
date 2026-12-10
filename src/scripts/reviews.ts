@@ -37,6 +37,10 @@ const visitorPanel = requireElement<HTMLDivElement>("#review-visitor");
 const memberPanel = requireElement<HTMLDivElement>("#review-member");
 const memberName = requireElement<HTMLSpanElement>("#review-member-name");
 const memberNote = requireElement<HTMLParagraphElement>("#review-member-note");
+const authDialogTitle = requireElement<HTMLHeadingElement>("#auth-dialog-title");
+const authDialogDescription = requireElement<HTMLParagraphElement>("#auth-dialog-description");
+const authSwitchCopy = requireElement<HTMLSpanElement>("#auth-switch-copy");
+const authModeSwitch = requireElement<HTMLButtonElement>("#auth-mode-switch");
 const authMessage = requireElement<HTMLParagraphElement>("#auth-message");
 const signupForm = requireElement<HTMLFormElement>("#signup-form");
 const loginForm = requireElement<HTMLFormElement>("#login-form");
@@ -108,15 +112,13 @@ function setAuthMode(mode: "signup" | "login"): void {
   signupForm.hidden = mode !== "signup";
   loginForm.hidden = mode !== "login";
   authMessage.textContent = "";
-  document.querySelectorAll<HTMLButtonElement>(".auth-mode-button").forEach((button) => {
-    const selected = button.dataset.authMode === mode;
-    button.setAttribute("aria-pressed", String(selected));
-    button.classList.toggle("bg-[#12372A]", selected);
-    button.classList.toggle("text-white", selected);
-    button.classList.toggle("border", !selected);
-    button.classList.toggle("border-stone-300", !selected);
-    button.classList.toggle("text-[#27352D]", !selected);
-  });
+  authDialogTitle.textContent = mode === "signup" ? "Create your account." : "Welcome back.";
+  authDialogDescription.textContent = mode === "signup"
+    ? "Join us to share your experience with other guests."
+    : "Sign in to share your experience with other guests.";
+  authSwitchCopy.textContent = mode === "signup" ? "Already signed up?" : "Don't have an account?";
+  authModeSwitch.dataset.authMode = mode === "signup" ? "login" : "signup";
+  authModeSwitch.textContent = mode === "signup" ? "Sign in" : "Sign up";
 }
 
 function showAuthPanel(mode: "signup" | "login"): void {
@@ -157,15 +159,14 @@ document.querySelectorAll<HTMLButtonElement>("[data-auth-open]").forEach((button
   });
 });
 
-document.querySelectorAll<HTMLButtonElement>(".auth-mode-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    setAuthMode(button.dataset.authMode === "login" ? "login" : "signup");
-  });
+authModeSwitch.addEventListener("click", () => {
+  setAuthMode(authModeSwitch.dataset.authMode === "login" ? "login" : "signup");
 });
 
 async function submitAuth(form: HTMLFormElement, endpoint: string): Promise<void> {
   const submitButton = form.querySelector<HTMLButtonElement>("button[type='submit'], button:not([type])");
   if (submitButton) submitButton.disabled = true;
+  authModeSwitch.disabled = true;
   authMessage.textContent = "";
 
   try {
@@ -181,6 +182,7 @@ async function submitAuth(form: HTMLFormElement, endpoint: string): Promise<void
     authMessage.textContent = error instanceof Error ? error.message : "Unable to sign in.";
   } finally {
     if (submitButton) submitButton.disabled = false;
+    authModeSwitch.disabled = false;
   }
 }
 

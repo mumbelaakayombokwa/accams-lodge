@@ -11,7 +11,7 @@ const { branches, initialBranch } = Astro.props;
 
 <section id="rooms" class="editorial-section bg-[#F1EEE8] py-16 sm:py-24">
   <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-    {branches.map((branch) => <div class="section-heading reveal" data-branch-content="rooms-heading" data-branch={branch.key} hidden={branch.key !== initialBranch}><span class="section-number">I</span><div><p class="eyebrow">{branch.sections.rooms.eyebrow}</p><h2>{branch.sections.rooms.title}</h2></div></div>)}
+    {branches.map((branch) => <div class="section-heading reveal" data-branch-content="rooms-heading" data-branch={branch.key} hidden={branch.key !== initialBranch}><span class="section-number">II</span><div><p class="eyebrow">{branch.sections.rooms.eyebrow}</p><h2>{branch.sections.rooms.title}</h2></div></div>)}
     <div class="mb-7 flex flex-wrap items-end justify-between gap-4 reveal">
       {branches.map((branch) => <p class="max-w-xl text-sm leading-6 text-stone-600" data-branch-content="rooms-intro" data-branch={branch.key} hidden={branch.key !== initialBranch}>{branch.sections.rooms.intro}</p>)}
       <div class="branch-picker" role="group" aria-label="Choose a lodge location">

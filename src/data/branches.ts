@@ -80,7 +80,7 @@ export const BRANCHES = {
       "Free English Breakfast",
     ],
     sections: {
-      // I. Rooms & suites
+      // II. Rooms & suites
       rooms: {
         eyebrow: "Stay with us",
         title: "Rooms & suites",
@@ -180,7 +180,7 @@ export const BRANCHES = {
       "Free Wi-Fi & Parking",
     ],
     sections: {
-      // I. Rooms & suites
+      // II. Rooms & suites
       rooms: {
         eyebrow: "Stay with us",
         title: "Rooms & suites",
@@ -268,7 +268,7 @@ export const BRANCHES = {
       "Group Friendly",
     ],
     sections: {
-      // I. Rooms & suites
+      // II. Rooms & suites
       rooms: {
         eyebrow: "Stay with us",
         title: "Rooms & suites",
