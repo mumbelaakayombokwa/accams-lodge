@@ -31,6 +31,10 @@ const hotel = SITE_CONTENT.hotel;
       </nav>
     </div>
 
+    <RoomsSection branches={branches} initialBranch={initialBranch} />
+    <SlowDownSection branches={branches} initialBranch={initialBranch} />
+    <GatherAroundTheTableSection branches={branches} initialBranch={initialBranch} />
+
     <section id="hotel" class="bg-[#FAF8F4] py-16 sm:py-24 lg:py-32">
       <div class="mx-auto grid max-w-[1500px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
         <div class="reveal relative lg:col-span-7"><img src={hotel.image.src} alt={hotel.image.alt} class="h-[340px] w-full object-cover sm:h-[520px]" loading="lazy"/><span class="image-caption">{hotel.image.caption}</span></div>
@@ -38,9 +42,6 @@ const hotel = SITE_CONTENT.hotel;
       </div>
     </section>
 
-    <RoomsSection branches={branches} initialBranch={initialBranch} />
-    <SlowDownSection branches={branches} initialBranch={initialBranch} />
-    <GatherAroundTheTableSection branches={branches} initialBranch={initialBranch} />
     <BringEveryoneTogetherSection branches={branches} initialBranch={initialBranch} />
 
     <EditorialSection id="info" number="VI" eyebrow="Find us in Zambia" title="Three places to arrive." class="bg-[#FAF8F4] py-16 sm:py-24">
@@ -108,11 +109,10 @@ const hotel = SITE_CONTENT.hotel;
   .nav-link.is-current { color: white; }
   .chapter-nav-sentinel { display: block; height: 1px; margin-bottom: -1px; pointer-events: none; }
   .wellness-section { background-color: var(--color-lodge-green); }
-  .site-header { isolation: isolate; height: var(--site-header-height); margin-bottom: calc(0px - var(--site-header-height)); border-bottom: 1px solid var(--color-header-rule); background: transparent; transition: box-shadow .22s ease; }
-  .site-header::before, .site-header::after { position: absolute; inset: 0; z-index: 0; content: ""; pointer-events: none; transition: opacity .22s ease; }
+  .site-header { isolation: isolate; height: var(--site-header-height); margin-bottom: calc(0px - var(--site-header-height)); border-bottom: 1px solid var(--color-header-rule); background: transparent; transition: box-shadow .24s ease; }
+  .site-header::before, .site-header::after { position: absolute; inset: 0; z-index: 0; content: ""; pointer-events: none; transition: opacity .28s cubic-bezier(.22,.61,.36,1); }
   .site-header::before { background: linear-gradient(to bottom, rgb(0 0 0 / 45%), transparent); opacity: 1; }
   .site-header::after { background: var(--color-lodge-green); opacity: 0; }
-  .site-header.is-scrolled::before { opacity: 0; }
   .site-header.is-scrolled::after { opacity: 1; }
   .site-header__content { position: relative; z-index: 1; }
   .chapter-nav { top: calc(var(--site-header-height) - var(--sticky-seam-overlap)); background-color: var(--color-page-surface); }
@@ -145,7 +145,6 @@ const hotel = SITE_CONTENT.hotel;
   .section-heading-light { color: #faf8f4; }
   .eyebrow { color: #c86d3b; font-size: .6rem; font-weight: 700; letter-spacing: .2em; line-height: 1.6; text-transform: uppercase; }
   .section-heading-light .eyebrow { color: #e8c28c; }
-  .editorial-section { scroll-margin-top: 6rem; }
   .image-caption { position: absolute; right: 0; bottom: 0; padding: .65rem .85rem; background: #12372acc; color: #fff; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; }
   .branch-picker { display: flex; max-width: 100%; gap: .2rem; overflow-x: auto; border: 1px solid #d9d5cd; border-radius: 999px; padding: .25rem; scrollbar-width: none; }
   .branch-picker::-webkit-scrollbar { display: none; }

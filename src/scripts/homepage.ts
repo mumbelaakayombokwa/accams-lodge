@@ -14,6 +14,13 @@ let activeBranch: BranchKey = BRANCH_ORDER[0];
 let passCount = 1;
 const branchEntryAnimations = new WeakMap<HTMLElement, Animation>();
 
+function scrollToElement(target: HTMLElement, block: ScrollLogicalPosition = "start"): void {
+  target.scrollIntoView({
+    behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+    block,
+  });
+}
+
 function animateBranchEntry(element: HTMLElement, delay = 0): void {
   branchEntryAnimations.get(element)?.cancel();
 
@@ -115,7 +122,8 @@ document.querySelectorAll<HTMLButtonElement>("[data-select-branch]").forEach((bu
     if (!isBranchKey(branchKey)) return;
 
     chooseBranch(branchKey, true);
-    document.querySelector<HTMLElement>("#rooms")?.scrollIntoView({ behavior: "smooth" });
+    const rooms = document.querySelector<HTMLElement>("#rooms");
+    if (rooms) scrollToElement(rooms);
   });
 });
 
@@ -169,7 +177,8 @@ document.querySelectorAll<HTMLButtonElement>("[data-event-type]").forEach((butto
   button.addEventListener("click", () => {
     const eventType = button.dataset.eventType;
     if (eventType) getRequiredElement<HTMLSelectElement>("event-type").value = eventType;
-    document.querySelector<HTMLFormElement>("#event-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const eventForm = document.querySelector<HTMLFormElement>("#event-form");
+    if (eventForm) scrollToElement(eventForm, "center");
     getRequiredElement<HTMLInputElement>("event-name").focus({ preventScroll: true });
   });
 });
@@ -318,7 +327,7 @@ function navigateFromMenu(link: HTMLAnchorElement, event: MouseEvent): void {
     `${window.location.pathname}${window.location.search}${link.hash}`,
   );
   syncOverlayFromLocation();
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollToElement(target);
 }
 
 menuButton.addEventListener("click", () => {
@@ -355,7 +364,7 @@ document.querySelectorAll<HTMLAnchorElement>(".chapter-link,.nav-link").forEach(
     delete state[overlayHistoryKey];
     history.replaceState(state, "", link.hash);
     syncOverlayFromLocation();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToElement(target);
   });
 });
 
@@ -363,41 +372,52 @@ observeReveals();
 
 const siteHeader = getRequiredElement<HTMLElement>("site-header");
 const chapterNavSentinel = getRequiredElement<HTMLElement>("chapter-nav-sentinel");
-let headerStateObserver: IntersectionObserver | undefined;
-let observedHeaderHeight = 0;
+const chapterNav = document.querySelector<HTMLElement>(".chapter-nav");
+const scrollLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".chapter-link[href^='#'],.nav-link[href^='#']"));
+const navigableSectionIds = new Set(scrollLinks.map((link) => link.hash.slice(1)));
+const navigableSections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id],.editorial-section[id]"))
+  .filter((section) => navigableSectionIds.has(section.id));
+const seamOverlap = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sticky-seam-overlap")) || 0;
+let activeSectionId: string | undefined;
+let scrollStateFrame: number | null = null;
 
-function observeHeaderPinnedState(): void {
-  const headerHeight = siteHeader.getBoundingClientRect().height;
-  if (headerHeight <= 0 || Math.abs(headerHeight - observedHeaderHeight) < 0.1) return;
+function syncScrollState(): void {
+  scrollStateFrame = null;
 
-  observedHeaderHeight = headerHeight;
-  headerStateObserver?.disconnect();
-  siteHeader.classList.toggle("is-scrolled", chapterNavSentinel.getBoundingClientRect().top < headerHeight);
+  const headerRect = siteHeader.getBoundingClientRect();
+  const sentinelTop = chapterNavSentinel.getBoundingClientRect().top;
+  siteHeader.classList.toggle("is-scrolled", sentinelTop <= headerRect.bottom - seamOverlap);
 
-  headerStateObserver = new IntersectionObserver((entries: IntersectionObserverEntry[]) => {
-    entries.forEach((entry) => {
-      if (entry.target === chapterNavSentinel) {
-        const pinBoundary = entry.rootBounds?.top ?? siteHeader.getBoundingClientRect().height;
-        siteHeader.classList.toggle("is-scrolled", entry.boundingClientRect.top < pinBoundary);
-      }
-    });
-  }, { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: 0 });
+  const focusLine = headerRect.bottom - seamOverlap + (chapterNav?.getBoundingClientRect().height ?? 0);
+  let nextSectionId: string | undefined;
+  for (const section of navigableSections) {
+    if (section.getBoundingClientRect().top > focusLine) break;
+    nextSectionId = section.id;
+  }
 
-  headerStateObserver.observe(chapterNavSentinel);
+  if (nextSectionId === activeSectionId) return;
+  activeSectionId = nextSectionId;
+  scrollLinks.forEach((link) => link.classList.toggle("is-current", link.hash.slice(1) === activeSectionId));
 }
 
-observeHeaderPinnedState();
-window.addEventListener("resize", observeHeaderPinnedState, { passive: true });
+function scheduleScrollStateSync(): void {
+  if (scrollStateFrame !== null) return;
+  scrollStateFrame = window.requestAnimationFrame(syncScrollState);
+}
 
-const sectionObserver = new IntersectionObserver((entries: IntersectionObserverEntry[]) => {
-  entries.forEach((entry) => {
-    const sectionId = entry.target.id;
-    document.querySelectorAll<HTMLAnchorElement>(`.chapter-link[href="#${sectionId}"],.nav-link[href="#${sectionId}"]`).forEach((link) => {
-      link.classList.toggle("is-current", entry.isIntersecting);
-    });
-  });
-}, { rootMargin: "-25% 0px -65% 0px" });
-document.querySelectorAll<HTMLElement>("main > section[id],.editorial-section[id]").forEach((section) => sectionObserver.observe(section));
+scheduleScrollStateSync();
+window.addEventListener("scroll", scheduleScrollStateSync, { passive: true });
+window.addEventListener("resize", scheduleScrollStateSync, { passive: true });
+window.addEventListener("pageshow", scheduleScrollStateSync);
+window.addEventListener("load", scheduleScrollStateSync, { once: true });
+
+if ("ResizeObserver" in window) {
+  const scrollLayoutObserver = new ResizeObserver(scheduleScrollStateSync);
+  scrollLayoutObserver.observe(siteHeader);
+  if (chapterNav) scrollLayoutObserver.observe(chapterNav);
+  const hero = document.querySelector<HTMLElement>("#home");
+  if (hero) scrollLayoutObserver.observe(hero);
+}
 
 const today = new Date();
 const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
