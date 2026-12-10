@@ -38,7 +38,6 @@ const memberPanel = requireElement<HTMLDivElement>("#review-member");
 const memberName = requireElement<HTMLSpanElement>("#review-member-name");
 const memberNote = requireElement<HTMLParagraphElement>("#review-member-note");
 const authDialogTitle = requireElement<HTMLHeadingElement>("#auth-dialog-title");
-const authDialogDescription = requireElement<HTMLParagraphElement>("#auth-dialog-description");
 const authSwitchCopy = requireElement<HTMLSpanElement>("#auth-switch-copy");
 const authModeSwitch = requireElement<HTMLButtonElement>("#auth-mode-switch");
 const authMessage = requireElement<HTMLParagraphElement>("#auth-message");
@@ -109,25 +108,23 @@ function renderReviews(reviews: GuestReview[]): void {
 }
 
 function setAuthMode(mode: "signup" | "login"): void {
-  signupForm.hidden = mode !== "signup";
-  loginForm.hidden = mode !== "login";
+  const showSignup = mode === "signup";
+  signupForm.hidden = !showSignup;
+  signupForm.classList.toggle("grid", showSignup);
+  signupForm.classList.toggle("hidden", !showSignup);
+  loginForm.hidden = showSignup;
+  loginForm.classList.toggle("grid", !showSignup);
+  loginForm.classList.toggle("hidden", showSignup);
   authMessage.textContent = "";
-  authDialogTitle.textContent = mode === "signup" ? "Create your account." : "Welcome back.";
-  authDialogDescription.textContent = mode === "signup"
-    ? "Join us to share your experience with other guests."
-    : "Sign in to share your experience with other guests.";
-  authSwitchCopy.textContent = mode === "signup" ? "Already signed up?" : "Don't have an account?";
+  authDialogTitle.textContent = showSignup ? "Create account" : "Sign in";
+  authSwitchCopy.textContent = showSignup ? "Already have an account?" : "Need an account?";
   authModeSwitch.dataset.authMode = mode === "signup" ? "login" : "signup";
-  authModeSwitch.textContent = mode === "signup" ? "Sign in" : "Sign up";
+  authModeSwitch.textContent = showSignup ? "Sign in" : "Sign up";
 }
 
 function showAuthPanel(mode: "signup" | "login"): void {
   setAuthMode(mode);
   window.dispatchEvent(new Event("lodge:open-auth-dialog"));
-  const firstInput = mode === "signup" ? "#signup-name" : "#login-email";
-  window.requestAnimationFrame(() => {
-    document.querySelector<HTMLInputElement>(firstInput)?.focus({ preventScroll: true });
-  });
 }
 
 function showCurrentUser(user: GuestUser | null): void {

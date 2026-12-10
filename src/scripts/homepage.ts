@@ -269,7 +269,7 @@ function setDialog(panel: DialogPanelName): void {
 
   if (panel === "account" && !wasOpen) {
     window.requestAnimationFrame(() => {
-      accountDialogPanel.querySelector<HTMLInputElement>("#signup-name")?.focus({ preventScroll: true });
+      accountDialogPanel.querySelector<HTMLButtonElement>("[data-dialog-close]")?.focus({ preventScroll: true });
     });
   }
 }
