@@ -46,27 +46,6 @@
           <button class="w-fit rounded-full bg-[#12372A] px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white">Submit review</button>
         </form>
       </div>
-
-      <div id="review-auth-panel" class="max-w-xl border border-stone-300 bg-[#FAF8F4] p-5 sm:p-6" hidden>
-        <div class="mb-4 flex gap-2">
-          <button type="button" data-auth-mode="signup" class="auth-mode-button rounded-full bg-[#12372A] px-4 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-white" aria-pressed="true">Sign up</button>
-          <button type="button" data-auth-mode="login" class="auth-mode-button rounded-full border border-stone-300 px-4 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#27352D]" aria-pressed="false">Log in</button>
-        </div>
-
-        <form id="signup-form" class="grid gap-3">
-          <label class="field-label" for="signup-name">Your name<input id="signup-name" name="displayName" autocomplete="name" required minlength="2" maxlength="80" class="editorial-input"/></label>
-          <label class="field-label" for="signup-email">Email<input id="signup-email" name="email" type="email" autocomplete="email" required maxlength="254" class="editorial-input"/></label>
-          <label class="field-label" for="signup-password">Password<input id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128" class="editorial-input"/><span class="font-normal normal-case tracking-normal">Use at least 10 characters.</span></label>
-          <button class="w-fit rounded-full bg-[#12372A] px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white">Create account</button>
-        </form>
-
-        <form id="login-form" class="grid gap-3" hidden>
-          <label class="field-label" for="login-email">Email<input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254" class="editorial-input"/></label>
-          <label class="field-label" for="login-password">Password<input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128" class="editorial-input"/></label>
-          <button class="w-fit rounded-full bg-[#12372A] px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white">Log in</button>
-        </form>
-        <p id="auth-message" class="mt-3 text-sm text-stone-600" role="status" aria-live="polite"></p>
-      </div>
     </div>
   </div>
 </section>

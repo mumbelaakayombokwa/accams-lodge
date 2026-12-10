@@ -6,7 +6,9 @@ import { observeReveals } from "./revealOnScroll";
 
 const branchSelect = getRequiredElement<HTMLSelectElement>("booking-branch");
 const roomSelect = getRequiredElement<HTMLSelectElement>("booking-room");
-const bookingModal = getRequiredElement<HTMLDivElement>("booking");
+const siteDialog = getRequiredElement<HTMLDivElement>("site-dialog");
+const bookingDialogPanel = getRequiredElement<HTMLDivElement>("booking-dialog-panel");
+const accountDialogPanel = getRequiredElement<HTMLDivElement>("signup-or-signin");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let activeBranch: BranchKey = BRANCH_ORDER[0];
 let passCount = 1;
@@ -89,7 +91,7 @@ function openBooking(): void {
   navigateToOverlay("booking", window.location.hash === "#menu");
 }
 
-function closeBooking(): void {
+function closeDialog(): void {
   closeCurrentOverlay();
 }
 
@@ -137,9 +139,11 @@ document.querySelectorAll<HTMLElement>("[data-book-room]").forEach((button) => {
 });
 
 getRequiredElement<HTMLButtonElement>("header-book").addEventListener("click", openBooking);
-getRequiredElement<HTMLButtonElement>("booking-close").addEventListener("click", closeBooking);
-bookingModal.addEventListener("click", (event: MouseEvent) => {
-  if (event.target === bookingModal) closeBooking();
+document.querySelectorAll<HTMLButtonElement>("[data-dialog-close]").forEach((button) => {
+  button.addEventListener("click", closeDialog);
+});
+siteDialog.addEventListener("click", (event: MouseEvent) => {
+  if (event.target === siteDialog) closeDialog();
 });
 
 getRequiredElement<HTMLFormElement>("booking-form").addEventListener("submit", (event: SubmitEvent) => {
@@ -158,7 +162,7 @@ getRequiredElement<HTMLFormElement>("booking-form").addEventListener("submit", (
   ].join("\n");
 
   sendWhatsApp(branch.phone, message);
-  closeBooking();
+  closeDialog();
 });
 
 document.querySelectorAll<HTMLButtonElement>("[data-event-type]").forEach((button) => {
@@ -217,11 +221,13 @@ const menuButton = getRequiredElement<HTMLButtonElement>("menu-toggle");
 const menu = getRequiredElement<HTMLElement>("menu");
 const menuLabel = getRequiredElement<HTMLSpanElement>("menu-label");
 const overlayHistoryKey = "acammsOverlay";
-type OverlayName = "menu" | "booking";
+type OverlayName = "menu" | "booking" | "signup-or-signin";
+type DialogPanelName = "booking" | "account" | null;
 
 function getCurrentOverlay(): OverlayName | null {
   if (window.location.hash === "#menu") return "menu";
   if (window.location.hash === "#booking") return "booking";
+  if (window.location.hash === "#signup-or-signin") return "signup-or-signin";
   return null;
 }
 
@@ -242,16 +248,27 @@ function setMenu(open: boolean): void {
   document.body.classList.toggle("menu-open", open);
 }
 
-function setBooking(open: boolean): void {
-  bookingModal.classList.toggle("is-open", open);
-  bookingModal.setAttribute("aria-hidden", String(!open));
+function setDialog(panel: DialogPanelName): void {
+  const open = panel !== null;
+  const wasOpen = siteDialog.classList.contains("is-open");
+  siteDialog.classList.toggle("is-open", open);
+  siteDialog.setAttribute("aria-hidden", String(!open));
+  siteDialog.inert = !open;
+  bookingDialogPanel.hidden = panel !== "booking";
+  accountDialogPanel.hidden = panel !== "account";
   document.body.classList.toggle("modal-open", open);
+
+  if (panel === "account" && !wasOpen) {
+    window.requestAnimationFrame(() => {
+      accountDialogPanel.querySelector<HTMLInputElement>("#signup-name")?.focus({ preventScroll: true });
+    });
+  }
 }
 
 function syncOverlayFromLocation(): void {
   const overlay = getCurrentOverlay();
   setMenu(overlay === "menu");
-  setBooking(overlay === "booking");
+  setDialog(overlay === "booking" ? "booking" : overlay === "signup-or-signin" ? "account" : null);
 }
 
 function navigateToOverlay(overlay: OverlayName, replaceCurrentOverlay = false): void {
@@ -321,6 +338,13 @@ window.addEventListener("popstate", syncOverlayFromLocation);
 window.addEventListener("hashchange", syncOverlayFromLocation);
 syncOverlayFromLocation();
 
+window.addEventListener("lodge:open-auth-dialog", () => {
+  navigateToOverlay("signup-or-signin");
+});
+window.addEventListener("lodge:auth-complete", () => {
+  if (getCurrentOverlay() === "signup-or-signin") closeCurrentOverlay();
+});
+
 document.querySelectorAll<HTMLAnchorElement>(".chapter-link,.nav-link").forEach((link) => {
   link.addEventListener("click", (event: MouseEvent) => {
     const target = document.querySelector<HTMLElement>(link.hash);
@@ -381,3 +405,4 @@ getRequiredElement<HTMLInputElement>("booking-date").min = localToday;
 getRequiredElement<HTMLInputElement>("booking-date").value = localToday;
 getRequiredElement<HTMLInputElement>("event-date").min = localToday;
 chooseBranch(BRANCH_ORDER[0]);
+

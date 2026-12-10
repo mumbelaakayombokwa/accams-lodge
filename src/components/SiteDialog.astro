@@ -1,0 +1,12 @@
+---
+import DialogPanel from "./DialogPanel.astro";
+---
+
+<div id="site-dialog" class="modal-shell" aria-hidden="true" inert>
+  <DialogPanel id="booking-dialog-panel" labelledBy="booking-dialog-title">
+    <slot name="booking" />
+  </DialogPanel>
+  <DialogPanel id="signup-or-signin" labelledBy="auth-dialog-title">
+    <slot name="account" />
+  </DialogPanel>
+</div>

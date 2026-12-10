@@ -61,6 +61,7 @@ export const SITE_CONTENT = {
       { number: "V", label: "Events", href: "#events" },
       { number: "VI", label: "Information", href: "#info" },
       { number: "VII", label: "Guest reviews", href: "#reviews" },
+      { number: "VIII", label: "Sign up / sign in", href: "#signup-or-signin" },
     ],
   },
   hero: {

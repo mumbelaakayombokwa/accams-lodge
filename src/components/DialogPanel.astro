@@ -1,0 +1,13 @@
+---
+interface Props {
+  id: string;
+  labelledBy: string;
+}
+
+const { id, labelledBy } = Astro.props;
+---
+
+<section id={id} class="dialog-panel" role="dialog" aria-modal="true" aria-labelledby={labelledBy} hidden>
+  <button type="button" data-dialog-close class="modal-close" aria-label="Close dialog">&times;</button>
+  <slot />
+</section>

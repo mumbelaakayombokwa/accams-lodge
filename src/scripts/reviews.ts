@@ -37,7 +37,6 @@ const visitorPanel = requireElement<HTMLDivElement>("#review-visitor");
 const memberPanel = requireElement<HTMLDivElement>("#review-member");
 const memberName = requireElement<HTMLSpanElement>("#review-member-name");
 const memberNote = requireElement<HTMLParagraphElement>("#review-member-note");
-const authPanel = requireElement<HTMLDivElement>("#review-auth-panel");
 const authMessage = requireElement<HTMLParagraphElement>("#auth-message");
 const signupForm = requireElement<HTMLFormElement>("#signup-form");
 const loginForm = requireElement<HTMLFormElement>("#login-form");
@@ -121,17 +120,17 @@ function setAuthMode(mode: "signup" | "login"): void {
 }
 
 function showAuthPanel(mode: "signup" | "login"): void {
-  authPanel.hidden = false;
   setAuthMode(mode);
-  authPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+  window.dispatchEvent(new Event("lodge:open-auth-dialog"));
   const firstInput = mode === "signup" ? "#signup-name" : "#login-email";
-  document.querySelector<HTMLInputElement>(firstInput)?.focus({ preventScroll: true });
+  window.requestAnimationFrame(() => {
+    document.querySelector<HTMLInputElement>(firstInput)?.focus({ preventScroll: true });
+  });
 }
 
 function showCurrentUser(user: GuestUser | null): void {
   visitorPanel.hidden = user !== null;
   memberPanel.hidden = user === null;
-  authPanel.hidden = user !== null;
   if (!user) return;
 
   memberName.textContent = user.displayName;
@@ -177,6 +176,7 @@ async function submitAuth(form: HTMLFormElement, endpoint: string): Promise<void
     });
     form.reset();
     await loadReviewsAndSession();
+    window.dispatchEvent(new Event("lodge:auth-complete"));
   } catch (error) {
     authMessage.textContent = error instanceof Error ? error.message : "Unable to sign in.";
   } finally {
