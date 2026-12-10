@@ -377,15 +377,34 @@ const scrollLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".ch
 const navigableSectionIds = new Set(scrollLinks.map((link) => link.hash.slice(1)));
 const navigableSections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id],.editorial-section[id]"))
   .filter((section) => navigableSectionIds.has(section.id));
+const headerFillDistance = Math.max(
+  1,
+  Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-fill-distance")) || 180,
+);
 let activeSectionId: string | undefined;
 let scrollStateFrame: number | null = null;
+let headerFillProgress = Number.NaN;
+
+function syncHeaderFill(): DOMRect {
+  const headerRect = siteHeader.getBoundingClientRect();
+  const sentinelTop = chapterNavSentinel.getBoundingClientRect().top;
+  const stickyBarReachedHeader = sentinelTop <= headerRect.bottom;
+  const linearProgress = Math.min(1, Math.max(0, (headerRect.bottom + headerFillDistance - sentinelTop) / headerFillDistance));
+  const nextHeaderFillProgress = prefersReducedMotion.matches
+    ? Number(stickyBarReachedHeader)
+    : linearProgress * linearProgress * (3 - 2 * linearProgress);
+
+  if (!Number.isFinite(headerFillProgress) || Math.abs(nextHeaderFillProgress - headerFillProgress) >= 0.001) {
+    siteHeader.style.setProperty("--header-fill-progress", nextHeaderFillProgress.toFixed(3));
+    headerFillProgress = nextHeaderFillProgress;
+  }
+  siteHeader.classList.toggle("is-scrolled", stickyBarReachedHeader);
+  return headerRect;
+}
 
 function syncScrollState(): void {
   scrollStateFrame = null;
-
-  const headerRect = siteHeader.getBoundingClientRect();
-  const sentinelTop = chapterNavSentinel.getBoundingClientRect().top;
-  siteHeader.classList.toggle("is-scrolled", sentinelTop <= headerRect.bottom);
+  const headerRect = syncHeaderFill();
 
   const focusLine = headerRect.bottom + (chapterNav?.getBoundingClientRect().height ?? 0);
   let nextSectionId: string | undefined;
@@ -404,11 +423,18 @@ function scheduleScrollStateSync(): void {
   scrollStateFrame = window.requestAnimationFrame(syncScrollState);
 }
 
-scheduleScrollStateSync();
-window.addEventListener("scroll", scheduleScrollStateSync, { passive: true });
+function handlePageScroll(): void {
+  // Keep the header fill in the same frame as the moving hero/page boundary.
+  syncHeaderFill();
+  scheduleScrollStateSync();
+}
+
+syncScrollState();
+window.addEventListener("scroll", handlePageScroll, { passive: true });
 window.addEventListener("resize", scheduleScrollStateSync, { passive: true });
 window.addEventListener("pageshow", scheduleScrollStateSync);
 window.addEventListener("load", scheduleScrollStateSync, { once: true });
+prefersReducedMotion.addEventListener("change", scheduleScrollStateSync);
 
 if ("ResizeObserver" in window) {
   const scrollLayoutObserver = new ResizeObserver(scheduleScrollStateSync);
