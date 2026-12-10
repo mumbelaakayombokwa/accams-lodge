@@ -38,6 +38,8 @@ const memberPanel = requireElement<HTMLDivElement>("#review-member");
 const memberName = requireElement<HTMLSpanElement>("#review-member-name");
 const memberNote = requireElement<HTMLParagraphElement>("#review-member-note");
 const authDialogTitle = requireElement<HTMLHeadingElement>("#auth-dialog-title");
+const authDialogDescription = requireElement<HTMLParagraphElement>("#auth-dialog-description");
+const authDialogPanel = requireElement<HTMLElement>("#signup-or-signin");
 const authSwitchCopy = requireElement<HTMLSpanElement>("#auth-switch-copy");
 const authModeSwitch = requireElement<HTMLButtonElement>("#auth-mode-switch");
 const authMessage = requireElement<HTMLParagraphElement>("#auth-message");
@@ -48,6 +50,7 @@ const reviewContent = requireElement<HTMLTextAreaElement>("#review-content");
 const logoutButton = requireElement<HTMLButtonElement>("#logout-button");
 
 let hasReviewed = false;
+let authDialogContext: "default" | "review" = "default";
 
 async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
@@ -116,7 +119,12 @@ function setAuthMode(mode: "signup" | "login"): void {
   loginForm.classList.toggle("grid", !showSignup);
   loginForm.classList.toggle("hidden", showSignup);
   authMessage.textContent = "";
-  authDialogTitle.textContent = showSignup ? "Create account" : "Sign in";
+  const reviewSignup = showSignup && authDialogContext === "review";
+  authDialogTitle.textContent = reviewSignup ? "Share your stay" : showSignup ? "Create account" : "Sign in";
+  authDialogDescription.textContent = reviewSignup ? "Create an account to publish your review." : "";
+  authDialogDescription.hidden = !reviewSignup;
+  if (reviewSignup) authDialogPanel.setAttribute("aria-describedby", authDialogDescription.id);
+  else authDialogPanel.removeAttribute("aria-describedby");
   authSwitchCopy.textContent = showSignup ? "Already have an account?" : "Need an account?";
   authModeSwitch.dataset.authMode = mode === "signup" ? "login" : "signup";
   authModeSwitch.textContent = showSignup ? "Sign in" : "Sign up";
@@ -152,12 +160,18 @@ async function loadReviewsAndSession(): Promise<void> {
 document.querySelectorAll<HTMLButtonElement>("[data-auth-open]").forEach((button) => {
   button.addEventListener("click", () => {
     const mode = button.dataset.authOpen === "login" ? "login" : "signup";
+    authDialogContext = button.dataset.authContext === "review" ? "review" : "default";
     showAuthPanel(mode);
   });
 });
 
 authModeSwitch.addEventListener("click", () => {
   setAuthMode(authModeSwitch.dataset.authMode === "login" ? "login" : "signup");
+});
+
+window.addEventListener("lodge:auth-dialog-closed", () => {
+  authDialogContext = "default";
+  setAuthMode("signup");
 });
 
 async function submitAuth(form: HTMLFormElement, endpoint: string): Promise<void> {

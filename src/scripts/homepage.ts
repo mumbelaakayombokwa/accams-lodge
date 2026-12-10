@@ -260,12 +260,17 @@ function setMenu(open: boolean): void {
 function setDialog(panel: DialogPanelName): void {
   const open = panel !== null;
   const wasOpen = siteDialog.classList.contains("is-open");
+  const accountWasOpen = !accountDialogPanel.hidden;
   siteDialog.classList.toggle("is-open", open);
   siteDialog.setAttribute("aria-hidden", String(!open));
   siteDialog.inert = !open;
   bookingDialogPanel.hidden = panel !== "booking";
   accountDialogPanel.hidden = panel !== "account";
   document.body.classList.toggle("modal-open", open);
+
+  if (accountWasOpen && panel !== "account") {
+    window.dispatchEvent(new Event("lodge:auth-dialog-closed"));
+  }
 
   if (panel === "account" && !wasOpen) {
     window.requestAnimationFrame(() => {
