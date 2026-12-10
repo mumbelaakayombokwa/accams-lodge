@@ -95,7 +95,7 @@ const lodge = SITE_CONTENT.lodge;
   </script>
 </BaseLayout>
 <style is:global>
-  :root { --sticky-seam-overlap: 1px; --chapter-nav-height: 2.5rem; scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-height) + var(--chapter-nav-height)); }
+  :root { --chapter-nav-height: 2.5rem; scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-height) + var(--chapter-nav-height)); }
   *, *::before, *::after { box-sizing: border-box; }
   body { background: var(--color-page-surface); color: #202722; }
   body.menu-open, body.modal-open { overflow: hidden; }
@@ -106,13 +106,13 @@ const lodge = SITE_CONTENT.lodge;
   .nav-link.is-current { color: white; }
   .chapter-nav-sentinel { display: block; height: 1px; margin-bottom: -1px; pointer-events: none; }
   .wellness-section { background-color: var(--color-lodge-green); }
-  .site-header { isolation: isolate; height: var(--site-header-height); margin-bottom: calc(0px - var(--site-header-height)); border-bottom: 1px solid var(--color-header-rule); background: transparent; transition: box-shadow .24s ease; }
+  .site-header { isolation: isolate; height: var(--site-header-height); margin-bottom: calc(0px - var(--site-header-height)); background: transparent; transition: box-shadow .24s ease; }
   .site-header::before, .site-header::after { position: absolute; inset: 0; z-index: 0; content: ""; pointer-events: none; transition: opacity .28s cubic-bezier(.22,.61,.36,1); }
   .site-header::before { background: linear-gradient(to bottom, rgb(0 0 0 / 45%), transparent); opacity: 1; }
   .site-header::after { background: var(--color-lodge-green); opacity: 0; }
   .site-header.is-scrolled::after { opacity: 1; }
   .site-header__content { position: relative; z-index: 1; }
-  .chapter-nav { top: calc(var(--site-header-height) - var(--sticky-seam-overlap)); background-color: var(--color-page-surface); }
+  .chapter-nav { top: var(--site-header-height); background-color: var(--color-page-surface); }
   .menu-glyph { display: grid; gap: 4px; width: 15px; }
   .menu-glyph i { display: block; width: 15px; height: 1px; background: currentColor; transition: transform .25s ease; }
   [aria-expanded="true"] .menu-glyph i:first-child { transform: translateY(2.5px) rotate(45deg); }

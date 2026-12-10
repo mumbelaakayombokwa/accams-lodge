@@ -377,7 +377,6 @@ const scrollLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".ch
 const navigableSectionIds = new Set(scrollLinks.map((link) => link.hash.slice(1)));
 const navigableSections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id],.editorial-section[id]"))
   .filter((section) => navigableSectionIds.has(section.id));
-const seamOverlap = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sticky-seam-overlap")) || 0;
 let activeSectionId: string | undefined;
 let scrollStateFrame: number | null = null;
 
@@ -386,9 +385,9 @@ function syncScrollState(): void {
 
   const headerRect = siteHeader.getBoundingClientRect();
   const sentinelTop = chapterNavSentinel.getBoundingClientRect().top;
-  siteHeader.classList.toggle("is-scrolled", sentinelTop <= headerRect.bottom - seamOverlap);
+  siteHeader.classList.toggle("is-scrolled", sentinelTop <= headerRect.bottom);
 
-  const focusLine = headerRect.bottom - seamOverlap + (chapterNav?.getBoundingClientRect().height ?? 0);
+  const focusLine = headerRect.bottom + (chapterNav?.getBoundingClientRect().height ?? 0);
   let nextSectionId: string | undefined;
   for (const section of navigableSections) {
     if (section.getBoundingClientRect().top > focusLine) break;
