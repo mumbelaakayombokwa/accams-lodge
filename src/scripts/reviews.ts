@@ -1,0 +1,233 @@
+interface GuestUser {
+  id: string;
+  email: string;
+  displayName: string;
+}
+
+interface GuestReview {
+  id: string;
+  rating: number;
+  content: string;
+  createdAt: string;
+  user: { displayName: string };
+}
+
+interface ReviewListResponse {
+  reviews: GuestReview[];
+  hasReviewed: boolean;
+}
+
+interface SessionResponse {
+  user: GuestUser | null;
+}
+
+interface ApiMessage {
+  message?: string;
+}
+
+function requireElement<T extends HTMLElement>(selector: string): T {
+  const element = document.querySelector<T>(selector);
+  if (!element) throw new Error(`Required reviews element is missing: ${selector}`);
+  return element;
+}
+
+const reviewList = requireElement<HTMLDivElement>("#reviews-list");
+const reviewsStatus = requireElement<HTMLParagraphElement>("#reviews-status");
+const visitorPanel = requireElement<HTMLDivElement>("#review-visitor");
+const memberPanel = requireElement<HTMLDivElement>("#review-member");
+const memberName = requireElement<HTMLSpanElement>("#review-member-name");
+const memberNote = requireElement<HTMLParagraphElement>("#review-member-note");
+const authPanel = requireElement<HTMLDivElement>("#review-auth-panel");
+const authMessage = requireElement<HTMLParagraphElement>("#auth-message");
+const signupForm = requireElement<HTMLFormElement>("#signup-form");
+const loginForm = requireElement<HTMLFormElement>("#login-form");
+const reviewForm = requireElement<HTMLFormElement>("#review-form");
+const reviewContent = requireElement<HTMLTextAreaElement>("#review-content");
+const logoutButton = requireElement<HTMLButtonElement>("#logout-button");
+
+let hasReviewed = false;
+
+async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers);
+  headers.set("Accept", "application/json");
+  if (init.body) headers.set("Content-Type", "application/json");
+
+  const response = await fetch(path, { ...init, headers, credentials: "same-origin" });
+  let payload: unknown = {};
+  try {
+    payload = await response.json();
+  } catch {
+    // The API can return an empty response for network and proxy errors.
+  }
+
+  if (!response.ok) {
+    const message = typeof payload === "object" && payload !== null && "message" in payload
+      ? String((payload as ApiMessage).message)
+      : "The request could not be completed. Please try again.";
+    throw new Error(message);
+  }
+  return payload as T;
+}
+
+function renderReviews(reviews: GuestReview[]): void {
+  reviewList.replaceChildren();
+
+  for (const review of reviews) {
+    const card = document.createElement("article");
+    card.className = "border border-stone-300 bg-[#FAF8F4] p-5 sm:p-6";
+
+    const rating = document.createElement("p");
+    rating.className = "text-sm tracking-[.12em] text-[#A65D24]";
+    rating.setAttribute("aria-label", `${review.rating} out of 5 stars`);
+    rating.textContent = `${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}`;
+
+    const content = document.createElement("p");
+    content.className = "mt-3 whitespace-pre-wrap text-sm leading-6 text-stone-700";
+    content.textContent = review.content;
+
+    const author = document.createElement("p");
+    author.className = "mt-5 text-[10px] font-bold uppercase tracking-[.14em] text-[#12372A]";
+    author.textContent = review.user.displayName;
+
+    const date = document.createElement("p");
+    date.className = "mt-1 text-xs text-stone-500";
+    const parsedDate = new Date(review.createdAt);
+    date.textContent = Number.isNaN(parsedDate.getTime())
+      ? "Guest review"
+      : new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(parsedDate);
+
+    card.append(rating, content, author, date);
+    reviewList.append(card);
+  }
+
+  reviewsStatus.textContent = reviews.length === 0
+    ? "No guest reviews yet. Be the first to share your stay."
+    : `${reviews.length} guest ${reviews.length === 1 ? "review" : "reviews"}`;
+}
+
+function setAuthMode(mode: "signup" | "login"): void {
+  signupForm.hidden = mode !== "signup";
+  loginForm.hidden = mode !== "login";
+  authMessage.textContent = "";
+  document.querySelectorAll<HTMLButtonElement>(".auth-mode-button").forEach((button) => {
+    const selected = button.dataset.authMode === mode;
+    button.setAttribute("aria-pressed", String(selected));
+    button.classList.toggle("bg-[#12372A]", selected);
+    button.classList.toggle("text-white", selected);
+    button.classList.toggle("border", !selected);
+    button.classList.toggle("border-stone-300", !selected);
+    button.classList.toggle("text-[#27352D]", !selected);
+  });
+}
+
+function showAuthPanel(mode: "signup" | "login"): void {
+  authPanel.hidden = false;
+  setAuthMode(mode);
+  authPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+  const firstInput = mode === "signup" ? "#signup-name" : "#login-email";
+  document.querySelector<HTMLInputElement>(firstInput)?.focus({ preventScroll: true });
+}
+
+function showCurrentUser(user: GuestUser | null): void {
+  visitorPanel.hidden = user !== null;
+  memberPanel.hidden = user === null;
+  authPanel.hidden = user !== null;
+  if (!user) return;
+
+  memberName.textContent = user.displayName;
+  memberNote.textContent = hasReviewed
+    ? "Thanks for sharing your experience. We allow one review per account."
+    : "You can leave one review for other guests to read.";
+  reviewForm.hidden = hasReviewed;
+}
+
+async function loadReviewsAndSession(): Promise<void> {
+  const [reviewResult, sessionResult] = await Promise.all([
+    requestJson<ReviewListResponse>("/api/reviews"),
+    requestJson<SessionResponse>("/api/auth/session"),
+  ]);
+  hasReviewed = reviewResult.hasReviewed;
+  renderReviews(reviewResult.reviews);
+  showCurrentUser(sessionResult.user);
+}
+
+document.querySelectorAll<HTMLButtonElement>("[data-auth-open]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const mode = button.dataset.authOpen === "login" ? "login" : "signup";
+    showAuthPanel(mode);
+  });
+});
+
+document.querySelectorAll<HTMLButtonElement>(".auth-mode-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    setAuthMode(button.dataset.authMode === "login" ? "login" : "signup");
+  });
+});
+
+async function submitAuth(form: HTMLFormElement, endpoint: string): Promise<void> {
+  const submitButton = form.querySelector<HTMLButtonElement>("button[type='submit'], button:not([type])");
+  if (submitButton) submitButton.disabled = true;
+  authMessage.textContent = "";
+
+  try {
+    const values = Object.fromEntries(new FormData(form).entries());
+    await requestJson<{ user: GuestUser }>(endpoint, {
+      method: "POST",
+      body: JSON.stringify(values),
+    });
+    form.reset();
+    await loadReviewsAndSession();
+  } catch (error) {
+    authMessage.textContent = error instanceof Error ? error.message : "Unable to sign in.";
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
+}
+
+signupForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void submitAuth(signupForm, "/api/auth/signup");
+});
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void submitAuth(loginForm, "/api/auth/login");
+});
+
+reviewForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const submitButton = reviewForm.querySelector<HTMLButtonElement>("button");
+  if (submitButton) submitButton.disabled = true;
+  memberNote.textContent = "Submitting your review...";
+
+  try {
+    const rating = Number(new FormData(reviewForm).get("rating"));
+    await requestJson("/api/reviews", {
+      method: "POST",
+      body: JSON.stringify({ rating, content: reviewContent.value }),
+    });
+    reviewForm.reset();
+    await loadReviewsAndSession();
+    memberNote.textContent = "Thank you. Your review is now visible to other guests.";
+  } catch (error) {
+    memberNote.textContent = error instanceof Error ? error.message : "Unable to submit your review.";
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
+});
+
+logoutButton.addEventListener("click", async () => {
+  logoutButton.disabled = true;
+  try {
+    await requestJson("/api/auth/logout", { method: "POST", body: "{}" });
+    showCurrentUser(null);
+  } catch (error) {
+    memberNote.textContent = error instanceof Error ? error.message : "Unable to log out.";
+  } finally {
+    logoutButton.disabled = false;
+  }
+});
+
+void loadReviewsAndSession().catch(() => {
+  reviewsStatus.textContent = "Guest reviews are temporarily unavailable. Please try again later.";
+  visitorPanel.hidden = false;
+});

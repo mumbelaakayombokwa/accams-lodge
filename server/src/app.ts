@@ -1,15 +1,12 @@
-import cors from "cors";
 import express, { type ErrorRequestHandler } from "express";
-
-const allowedOrigins = (process.env.FRONTEND_ORIGINS ?? "http://localhost:4321")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter((origin) => origin.length > 0);
+import authRouter from "./routes/auth.js";
+import reviewsRouter from "./routes/reviews.js";
+import { requireTrustedProxy } from "./middleware/proxy.js";
 
 export const app = express();
 
 app.disable("x-powered-by");
-app.use(cors({ origin: allowedOrigins }));
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "1mb" }));
 
 app.get(["/", "/health", "/api/health"], (_request, response) => {
@@ -19,6 +16,10 @@ app.get(["/", "/health", "/api/health"], (_request, response) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.use("/api", requireTrustedProxy);
+app.use("/api/auth", authRouter);
+app.use("/api/reviews", reviewsRouter);
 
 app.use((_request, response) => {
   response.status(404).json({

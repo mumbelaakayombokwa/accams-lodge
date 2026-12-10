@@ -60,6 +60,7 @@ export const SITE_CONTENT = {
       { number: "IV", label: "Hotel", href: "#hotel" },
       { number: "V", label: "Events", href: "#events" },
       { number: "VI", label: "Information", href: "#info" },
+      { number: "VII", label: "Guest reviews", href: "#reviews" },
     ],
   },
   hero: {

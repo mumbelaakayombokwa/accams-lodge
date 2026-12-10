@@ -1,0 +1,2 @@
+RENDER_API_URL=http://localhost:3000
+API_PROXY_SECRET=replace-with-a-long-random-shared-secret

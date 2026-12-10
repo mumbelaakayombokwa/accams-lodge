@@ -7,6 +7,7 @@ import RoomsSection from "../components/RoomsSection.astro";
 import SlowDownSection from "../components/SlowDownSection.astro";
 import GatherAroundTheTableSection from "../components/GatherAroundTheTableSection.astro";
 import BringEveryoneTogetherSection from "../components/BringEveryoneTogetherSection.astro";
+import ReviewsSection from "../components/ReviewsSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { BRANCHES, BRANCH_ORDER } from "../data/branches";
 import { SITE_CONTENT } from "../data/site";
@@ -48,6 +49,8 @@ const hotel = SITE_CONTENT.hotel;
         <div class="flex flex-col justify-between bg-[#12372A] p-6 text-white sm:p-9"><div><p class="eyebrow text-amber-200">A warm welcome awaits</p><p class="mt-4 max-w-sm font-display text-3xl leading-snug">Tell us what would make your stay special.</p></div><div class="mt-8"><label for="footer-branch" class="eyebrow">Choose a lodge</label><select id="footer-branch" class="editorial-select mt-3">{branches.map((branch) => <option value={branch.key}>{branch.name}</option>)}</select><button id="contact-branch" class="light-link mt-4">Contact reception ↗</button></div></div>
       </div>
     </EditorialSection>
+
+    <ReviewsSection />
   </main>
 
   <SiteFooter branches={branches} />
@@ -56,6 +59,7 @@ const hotel = SITE_CONTENT.hotel;
 
   <script>
     import "../scripts/homepage";
+    import "../scripts/reviews";
   </script>
 </BaseLayout>
 <style is:global>

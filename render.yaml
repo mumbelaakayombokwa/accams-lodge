@@ -1,0 +1,17 @@
+﻿services:
+  - type: web
+    name: accams-lodge
+    runtime: node
+    rootDir: server
+    buildCommand: "npm ci --include=dev && npm run build && npm run db:deploy"
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: API_PROXY_SECRET
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false
