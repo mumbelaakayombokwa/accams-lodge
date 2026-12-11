@@ -2,7 +2,7 @@ import { BRANCHES, BRANCH_ORDER } from "../data/branches";
 import { DAY_PASSES } from "../data/dayPasses";
 import type { BranchKey, DayPassKey } from "../types/lodging";
 import { getRequiredElement } from "../lib/dom";
-import { observeReveals } from "./revealOnScroll";
+import { observeReveals, updateScrollImageMotion } from "./revealOnScroll";
 
 const branchSelect = getRequiredElement<HTMLSelectElement>("booking-branch");
 const roomSelect = getRequiredElement<HTMLSelectElement>("booking-room");
@@ -425,6 +425,7 @@ function syncHeaderFill(): DOMRect {
 
 function syncScrollState(): void {
   scrollStateFrame = null;
+  updateScrollImageMotion();
   const headerRect = syncHeaderFill();
 
   const focusLine = headerRect.bottom + (chapterNav?.getBoundingClientRect().height ?? 0);

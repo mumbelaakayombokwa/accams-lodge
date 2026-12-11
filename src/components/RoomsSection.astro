@@ -28,8 +28,8 @@ const initialBranchIndex = Math.max(branches.findIndex((branch) => branch.key ==
         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {branch.sections.rooms.rooms.map((room, index) => (
             <article class="stay-card reveal" data-branch={branch.key} data-category={room.category}>
-              <a href="#booking" class="stay-image-link" data-book-room={room.id}>
-                <img src={room.image.src} alt={room.image.alt} loading="lazy" />
+              <a href="#booking" class="stay-image-link" data-book-room={room.id} data-scroll-frame>
+                <img data-image-reveal data-scroll-image src={room.image.src} alt={room.image.alt} loading="lazy" />
                 <span class="stay-index">0{index + 1}</span>
                 <span class="stay-price">K{room.rate.toLocaleString()} <small>/ night</small></span>
               </a>

@@ -58,7 +58,7 @@ const { images, interval = 5500, label = "Featured images" } = Astro.props;
     object-position: center;
     opacity: 0;
     transform: translate3d(4%, 0, 0) scale(1.035);
-    transition: opacity .82s cubic-bezier(.22,.61,.36,1), transform .82s cubic-bezier(.22,.61,.36,1);
+    transition: opacity var(--motion-image-duration,.82s) var(--motion-ease,cubic-bezier(.22,.61,.36,1)), transform var(--motion-image-duration,.82s) var(--motion-ease,cubic-bezier(.22,.61,.36,1));
     will-change: opacity, transform;
   }
   .image-slideshow__image.is-active { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
