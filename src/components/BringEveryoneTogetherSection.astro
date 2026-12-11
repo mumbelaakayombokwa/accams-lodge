@@ -4,19 +4,23 @@ import { SITE_CONTENT } from "../data/site";
 const events = SITE_CONTENT.events;
 ---
 
-<section id="events" class="bg-[#E7E2D8] py-16 sm:py-24">
+<section id="events" class="events-section py-16 sm:py-24 lg:py-32">
   <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
     <div class="section-heading reveal">
       <span class="section-number">V</span>
       <div><p class="eyebrow">{events.eyebrow}</p><h2>{events.title}</h2></div>
     </div>
-    <div class="grid gap-5 md:grid-cols-2">
+    <div class="grid gap-5 lg:grid-cols-2">
       {events.offerings.map((offering) => (
-        <article class="event-panel reveal">
-          <p class="eyebrow">{offering.eyebrow}</p>
-          <h3>{offering.title}</h3>
-          <p>{offering.description}</p>
-          <button type="button" data-event-type={offering.type} class="text-link">{offering.actionLabel} <span aria-hidden="true">↗</span></button>
+        <article class="event-panel reveal" data-scroll-frame data-scroll-motion="standard">
+          <img class="event-panel__image" data-image-reveal data-scroll-image src={offering.image.src} alt={offering.image.alt} loading="lazy" />
+          <span class="event-panel__shade" aria-hidden="true"></span>
+          <div class="event-panel__content">
+            <p class="eyebrow">{offering.eyebrow}</p>
+            <h3>{offering.title}</h3>
+            <p>{offering.description}</p>
+            <button type="button" data-event-type={offering.type} class="light-link mt-6">{offering.actionLabel}<span aria-hidden="true">&rarr;</span></button>
+          </div>
         </article>
       ))}
     </div>

@@ -10,18 +10,58 @@ interface Props {
 
 const { branches } = Astro.props;
 const year = new Date().getFullYear();
+const contact = SITE_CONTENT.contact;
+const phoneHref = `tel:${contact.receptionPhone.replace(/\s/g, "")}`;
 ---
 
-<footer class="bg-[#F8F5F0] text-[#27352D]">
-  <div class="mx-auto grid max-w-[1500px] gap-6 px-5 py-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start sm:gap-8 sm:px-8 sm:py-8 lg:px-12">
-    <FollowUs profiles={SOCIAL_PROFILES} title={SITE_CONTENT.footer.socialTitle} />
-    <FacilitiesList facilities={FACILITIES} title={SITE_CONTENT.footer.facilitiesTitle} />
+<footer class="site-footer">
+  <div class="site-footer__main mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+    <div class="site-footer__brand-column">
+      <a href="/#home" class="site-footer__brand" aria-label={SITE_CONTENT.brand.accessibleName}>
+        <img src={SITE_CONTENT.brand.logo} alt="" loading="lazy" />
+        <span>
+          <span class="site-footer__brand-name block">{SITE_CONTENT.brand.name}</span>
+          <span class="site-footer__brand-tagline block">{SITE_CONTENT.brand.tagline}</span>
+        </span>
+      </a>
+      <p class="site-footer__summary">A family-owned lodge with locations in Lusaka, Mongu, and Kalabo. Contact reception for accommodation, dining, and event enquiries.</p>
+      <div class="site-footer__contact">
+        <a href={phoneHref}>{contact.receptionPhone}</a>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <span>{contact.receptionHours}</span>
+      </div>
+    </div>
+
+    <nav aria-label="Footer navigation">
+      <h2 class="site-footer__heading">Explore</h2>
+      <ul class="site-footer__links">
+        {SITE_CONTENT.header.primaryNavigation.map((item) => <li><a href={`/${item.href}`}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <section aria-labelledby="footer-locations-title">
+      <h2 id="footer-locations-title" class="site-footer__heading">Our locations</h2>
+      <ul class="site-footer__links">
+        {branches.map((branch) => (
+          <li class="site-footer__location">
+            <a href="/#info">{branch.name}</a>
+            <small>{branch.address ?? branch.locationNote}</small>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="site-footer__info-column">
+      <FacilitiesList facilities={FACILITIES} title={SITE_CONTENT.footer.facilitiesTitle} />
+      <div class="mt-7"><FollowUs profiles={SOCIAL_PROFILES} title={SITE_CONTENT.footer.socialTitle} /></div>
+    </div>
   </div>
-  <div class="bg-[#12372A] px-5 py-6 text-white sm:px-8 lg:px-12">
-    <div class="mx-auto flex max-w-[1500px] flex-col justify-between gap-3 text-[10px] text-white/70 sm:flex-row sm:items-center">
-      <span>© {year} {SITE_CONTENT.brand.name} {SITE_CONTENT.brand.tagline}</span>
-      <span>{branches.map((branch) => branch.name).join(" · ")}</span>
-      <a href="#home" class="uppercase tracking-[.16em] text-white">{SITE_CONTENT.footer.backToTopLabel} ↑</a>
+
+  <div class="site-footer__bottom">
+    <div class="site-footer__bottom-inner mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+      <span>&copy; {year} {SITE_CONTENT.brand.name} {SITE_CONTENT.brand.tagline}</span>
+      <span>{branches.map((branch) => branch.name).join(" / ")}</span>
+      <a href="/#home" class="site-footer__top-link">{SITE_CONTENT.footer.backToTopLabel} &uarr;</a>
     </div>
   </div>
 </footer>

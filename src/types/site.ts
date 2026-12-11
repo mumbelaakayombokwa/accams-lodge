@@ -1,3 +1,5 @@
+import type { ImageSlide } from "./media";
+
 export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "twitter" | "x";
 
 export interface SocialProfile {
@@ -44,7 +46,7 @@ export interface SiteContent {
     description: string;
     actionLabel: string;
     slidesLabel: string;
-    slides: { src: string; alt: string }[];
+    slides: ImageSlide[];
     locationLabel: string;
   };
   lodge: {
@@ -68,6 +70,7 @@ export interface SiteContent {
     benefits: readonly { name: string; description: string }[];
     additionalAmenities: readonly string[];
     availabilityNote: string;
+    image: { src: string; alt: string; caption: string };
   };
   dining: {
     eyebrow: string;
@@ -75,6 +78,7 @@ export interface SiteContent {
     description: string;
     services: readonly string[];
     contactLabel: string;
+    image: { src: string; alt: string; caption: string };
   };
   events: {
     eyebrow: string;
@@ -85,6 +89,7 @@ export interface SiteContent {
       title: string;
       description: string;
       actionLabel: string;
+      image: { src: string; alt: string };
     }[];
   };
   services: readonly string[];

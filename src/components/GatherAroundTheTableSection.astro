@@ -4,19 +4,23 @@ import { SITE_CONTENT } from "../data/site";
 const dining = SITE_CONTENT.dining;
 ---
 
-<section id="gastro" class="bg-[#FAF8F4] py-16 sm:py-24">
+<section id="gastro" class="dining-section py-16 sm:py-24 lg:py-32">
   <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
     <div class="section-heading reveal">
       <span class="section-number">IV</span>
       <div><p class="eyebrow">{dining.eyebrow}</p><h2>{dining.title}</h2></div>
     </div>
-    <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-      <p class="reveal max-w-xl font-display text-2xl leading-snug text-[#12372A] sm:text-3xl">{dining.description}</p>
-      <div class="reveal">
-        <ul class="grid gap-3 sm:grid-cols-3">
-          {dining.services.map((service) => <li class="border-t border-stone-300 pt-4 text-[10px] font-semibold uppercase tracking-[.16em] text-[#12372A]">{service}</li>)}
+    <div class="dining-layout grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <figure class="dining-image motion-image-frame reveal lg:col-span-7" data-scroll-frame data-scroll-motion="featured">
+        <img data-image-reveal data-scroll-image src={dining.image.src} alt={dining.image.alt} loading="lazy" />
+        <figcaption>{dining.image.caption}</figcaption>
+      </figure>
+      <div class="reveal lg:col-span-5">
+        <p class="font-display text-3xl leading-snug text-[#1A1917] sm:text-4xl">{dining.description}</p>
+        <ul class="dining-services mt-8">
+          {dining.services.map((service, index) => <li><span>0{index + 1}</span>{service}</li>)}
         </ul>
-        <a href="#info" class="text-link mt-7">{dining.contactLabel} <span aria-hidden="true">↗</span></a>
+        <a href="#info" class="text-link mt-8">{dining.contactLabel}<span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>

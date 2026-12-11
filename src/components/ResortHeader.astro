@@ -1,27 +1,55 @@
----
 import { SITE_CONTENT } from "../data/site";
 
-const { brand, header } = SITE_CONTENT;
+const { brand, header, contact } = SITE_CONTENT;
 ---
 
-<header id="site-header" class="site-header sticky top-0 z-50 text-white">
-  <div class="site-header__content mx-auto flex max-w-[1500px] items-center justify-between gap-2 px-3 py-3 sm:gap-5 sm:px-8 lg:px-12">
-    <a href="#home" class="flex min-w-0 shrink items-center gap-2 sm:gap-3" aria-label={brand.accessibleName}>
-      <img src={brand.logo} alt="" class="h-9 w-9 shrink-0 object-contain sm:h-11 sm:w-11" />
-      <span class="min-w-0 leading-none"><span id="brand-name" class="block truncate font-display text-base font-semibold tracking-tight text-white sm:text-xl">{brand.name}</span><span id="brand-tagline" class="mt-1 block text-[8px] font-semibold uppercase tracking-[.22em] text-white/75 sm:text-[9px] sm:tracking-[.28em]">{brand.tagline}</span></span>
+<header id="site-header" class="site-header">
+  <div class="site-header__content">
+    <button id="menu-toggle" type="button" class="site-header__menu-toggle" aria-expanded="false" aria-controls="menu">
+      <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
+      <span id="menu-label" data-default-label={header.menuLabel} data-open-label={header.closeMenuLabel}>{header.menuLabel}</span>
+    </button>
+
+    <a href="#home" class="site-header__brand" aria-label={brand.accessibleName}>
+      <img src={brand.logo} alt="" />
+      <span class="site-header__brand-copy">
+        <span id="brand-name" class="site-header__brand-name">{brand.name}</span>
+        <span id="brand-tagline" class="site-header__brand-tagline">{brand.tagline}</span>
+      </span>
     </a>
-    <nav class="site-nav hidden items-center gap-6 text-[11px] font-semibold uppercase tracking-[.12em] text-white/90 xl:flex" aria-label="Main navigation">
-      {header.primaryNavigation.map((item) => <a href={item.href} class="nav-link">{item.label}</a>)}
-    </nav>
-    <div class="flex shrink-0 items-center gap-1.5 sm:gap-4">
-      <button id="header-book" class="hidden rounded-full border border-white/65 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[.14em] text-white transition hover:bg-white hover:text-[#12372A] sm:block">{header.bookingLabel} <span aria-hidden="true">↗</span></button>
-      <button id="menu-toggle" type="button" class="group flex shrink-0 items-center gap-2 rounded-full border border-white/65 px-3 py-2.5 text-[10px] font-bold uppercase tracking-[.16em] text-white transition hover:bg-white hover:text-[#12372A] sm:px-3.5" aria-expanded="false" aria-controls="menu"><span id="menu-label" data-default-label={header.menuLabel} data-open-label={header.closeMenuLabel}>{header.menuLabel}</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button>
-    </div>
+
+    <button id="header-book" data-open-booking type="button" class="site-header__action">
+      {header.bookingLabel}<span class="site-header__action-mark" aria-hidden="true">↗</span>
+    </button>
   </div>
+
   <nav id="menu" class="site-menu" aria-label="Expanded navigation" inert>
-    <div class="mx-auto grid max-w-[1500px] gap-8 px-6 py-8 sm:grid-cols-2 sm:px-12 lg:grid-cols-3 lg:py-12">
-      <button id="menu-book" type="button" class="menu-item text-left"><span>↗</span>{header.bookingMenuLabel}<b aria-hidden="true">↗</b></button>
-      {header.expandedNavigation.map((item) => <a href={item.href} class="menu-item"><span>{item.number}</span>{item.label}<b aria-hidden="true">↗</b></a>)}
+    <div class="site-menu__inner">
+      <div class="site-menu__links">
+        <button id="menu-book" type="button" class="menu-item text-left">
+          <span>↗</span>{header.bookingMenuLabel}<b aria-hidden="true">↗</b>
+        </button>
+        {header.expandedNavigation.map((item) => (
+          <a href={item.href} class="menu-item"><span>{item.number}</span>{item.label}<b aria-hidden="true">↗</b></a>
+        ))}
+      </div>
+
+      <aside class="site-menu__contact">
+        <div class="site-menu__contact-image">
+          <img src="/images/acamms-reception.jpg" alt="Acamms Lodge reception in Roma, Lusaka" loading="lazy" />
+        </div>
+        <div class="site-menu__contact-copy">
+          <p class="site-menu__contact-label">{contact.receptionHours}</p>
+          <p class="font-display text-2xl">A warm welcome, wherever you arrive.</p>
+          <a href={`tel:${contact.receptionPhone.replace(/\s/g, "")}`}>{contact.receptionPhone}</a>
+          <a class="block" href={`mailto:${contact.email}`}>{contact.email}</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="site-menu__foot">
+      <span>Acamms Lodge Limited</span>
+      <span>Lusaka · Mongu · Kalabo</span>
     </div>
   </nav>
 </header>

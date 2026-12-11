@@ -69,19 +69,55 @@ export const SITE_CONTENT = {
     description:
       "Discover Acamms Lodge in Lusaka, Mongu, and Kalabo. Contact reception for accommodation, dining, and event enquiries.",
     actionLabel: "Ask about a stay",
-    slidesLabel: "Acamms Lodge facilities",
+    slidesLabel: "Acamms Lodge photo gallery",
     slides: [
+      {
+        src: "/images/reference/accommodation-room.jpg",
+        alt: "Comfortably furnished guest room",
+        label: "Accommodation",
+        description: "Air-conditioned accommodation. Ask reception about availability at your chosen location.",
+      },
+      {
+        src: "/images/reference/accommodation-suite.jpg",
+        alt: "Guest room with a separate sitting area",
+        label: "A place to settle in",
+        description: "Contact reception to confirm room availability and current rates.",
+      },
+      {
+        src: "/images/reference/outdoor-pool.jpg",
+        alt: "Outdoor swimming pool bordered by a garden",
+        label: "Swimming",
+        description: "Swimming is complimentary for residents. Confirm availability at your chosen location.",
+      },
+      {
+        src: "/images/reference/restaurant-table.jpg",
+        alt: "Restaurant table prepared for dining",
+        label: "Restaurant and bar",
+        description: "Ask reception about menus, service times, and outside catering.",
+      },
       {
         src: "/images/acamms-conference.jpg",
         alt: "Conference room at Acamms Lodge in Roma, Lusaka",
+        label: "Meetings",
+        description: "The Roma lodge has an executive conference room.",
       },
       {
-        src: "/images/acamms-reception.jpg",
-        alt: "Reception at Acamms Lodge in Roma, Lusaka",
+        src: "/images/reference/celebration-venue.jpg",
+        alt: "Banquet tables arranged in an event venue",
+        label: "Events and functions",
+        description: "Contact reception to discuss venue availability and arrangements.",
       },
       {
-        src: "/images/acamms-entrance.jpg",
-        alt: "Entrance and parking at Acamms Lodge in Roma, Lusaka",
+        src: "/images/reference/garden-villa.jpg",
+        alt: "A garden framed by tropical greenery",
+        label: "Garden setting",
+        description: "A quiet garden setting for a pause between plans.",
+      },
+      {
+        src: "/images/reference/lodge-exterior.jpg",
+        alt: "A lodge building set among palm trees",
+        label: "A warm welcome",
+        description: "Contact reception for directions to your chosen Acamms location.",
       },
     ],
     locationLabel: "Lusaka · Mongu · Kalabo",
@@ -128,6 +164,11 @@ export const SITE_CONTENT = {
       "24-hour airport shuttle on request; fees may apply",
     ],
     availabilityNote: "Amenities can vary by location. Contact reception to confirm what is available at your chosen lodge.",
+    image: {
+      src: "/images/reference/outdoor-pool.jpg",
+      alt: "Outdoor swimming pool bordered by a garden",
+      caption: "Swimming is complimentary for lodge residents.",
+    },
   },
   dining: {
     eyebrow: "Food & hospitality",
@@ -136,6 +177,11 @@ export const SITE_CONTENT = {
       "Acamms Lodge offers restaurant and bar service, along with outside catering. Contact reception for menus, quotations, and availability at your chosen location.",
     services: ["Restaurant", "Bar", "Outside catering"],
     contactLabel: "Ask reception",
+    image: {
+      src: "/images/reference/restaurant-table.jpg",
+      alt: "Restaurant table prepared for dining",
+      caption: "Ask reception about dining and outside catering.",
+    },
   },
   events: {
     eyebrow: "Bring everyone together",
@@ -148,6 +194,10 @@ export const SITE_CONTENT = {
         description:
           "Conference and boardroom facilities and workshops are offered. The Roma lodge has an executive conference room. Contact reception to confirm availability at your chosen location.",
         actionLabel: "Enquire about a meeting",
+        image: {
+          src: "/images/acamms-conference.jpg",
+          alt: "Conference room at Acamms Lodge in Roma, Lusaka",
+        },
       },
       {
         type: "Other",
@@ -156,6 +206,10 @@ export const SITE_CONTENT = {
         description:
           "Venue is offered free for birthday parties, tea parties, weddings, bridal parties, and cooperative functions. Contact reception to confirm availability and arrangements.",
         actionLabel: "Plan an occasion",
+        image: {
+          src: "/images/reference/celebration-venue.jpg",
+          alt: "Banquet tables arranged in an event venue",
+        },
       },
     ],
   },

@@ -1,0 +1,23 @@
+---
+import type { Branch } from "../types/lodging";
+
+interface Props {
+  branches: Branch[];
+}
+
+const { branches } = Astro.props;
+const accessibleLocations = branches.map((branch) => branch.name).join(", ");
+---
+
+<aside class="location-marquee" aria-label="Acamms Lodge locations">
+  <span class="sr-only">Our locations: {accessibleLocations}.</span>
+  <div class="location-marquee__track" aria-hidden="true">
+    {[0, 1].map((copy) => (
+      <div class:list={["location-marquee__group", copy === 1 && "location-marquee__duplicate"]}>
+        {branches.map((branch, index) => (
+          <span class="location-marquee__item">{branch.name}<span class="location-marquee__dot">{index < branches.length - 1 ? " / " : "  /  "}</span></span>
+        ))}
+      </div>
+    ))}
+  </div>
+</aside>

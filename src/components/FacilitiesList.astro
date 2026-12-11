@@ -8,8 +8,8 @@ const { facilities, title } = Astro.props;
 ---
 
 <section aria-labelledby="footer-facilities-title">
-  <h2 id="footer-facilities-title" class="font-display text-xl font-semibold text-[#A65D24]">{title}</h2>
-  <ul class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm leading-5 text-[#27352D] sm:grid-cols-3 lg:grid-cols-4">
+  <h2 id="footer-facilities-title" class="facilities-list-title">{title}</h2>
+  <ul class="facilities-list-items mt-3 grid gap-y-2 text-xs leading-5">
     {facilities.map((facility) => <li>{facility}</li>)}
   </ul>
 </section>

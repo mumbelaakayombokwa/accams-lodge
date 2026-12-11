@@ -1,104 +1,66 @@
----
 import type { ImageSlide } from "../types/media";
 
 interface Props {
   images: ImageSlide[];
-  interval?: number;
   label?: string;
 }
 
-const { images, interval = 5500, label = "Featured images" } = Astro.props;
+const { images, label = "Photo gallery" } = Astro.props;
+const firstImage = images[0];
 ---
 
-<div class="image-slideshow" data-image-slideshow data-interval={interval} role="region" aria-roledescription="carousel" aria-label={label}>
-  <div class="image-slideshow__slides">
+<div class="image-gallery" data-image-slideshow role="region" aria-label={label}>
+  <div class="image-gallery__track no-scrollbar" data-gallery-track tabindex="0" aria-label="Scroll through lodge photos">
     {images.map((image, index) => (
-      <img
-        class:list={["image-slideshow__image", index === 0 && "is-active"]}
-        src={image.src}
-        alt={image.alt}
-        aria-hidden={index === 0 ? undefined : "true"}
-        fetchpriority={index === 0 ? "high" : "auto"}
-        loading="eager"
-      />
+      <figure class="gallery-card reveal" data-gallery-card data-scroll-frame data-scroll-motion="subtle">
+        <button type="button" class="gallery-card__open" data-gallery-open={index} aria-label={`View photo: ${image.label ?? image.alt}`}>
+          <img
+            data-image-reveal
+            data-scroll-image
+            src={image.src}
+            alt={image.alt}
+            data-description={image.description ?? ""}
+            fetchpriority={index === 0 ? "high" : "auto"}
+            loading={index === 0 ? "eager" : "lazy"}
+          />
+          <span class="gallery-card__shade" aria-hidden="true"></span>
+        </button>
+        <figcaption class="gallery-card__caption">
+          <span class="gallery-card__index">{String(index + 1).padStart(2, "0")}</span>
+          <span>{image.label ?? image.alt}</span>
+          <span class="gallery-card__open-mark" aria-hidden="true">&nearr;</span>
+        </figcaption>
+      </figure>
     ))}
   </div>
-  {images.length > 1 && (
-    <div class="image-slideshow__pagination" role="group" aria-label="Choose a featured image">
-      {images.map((_, index) => (
-        <button
-          class:list={["image-slideshow__dot", index === 0 && "is-active"]}
-          type="button"
-          data-slide-to={index}
-          aria-label={`Show image ${index + 1} of ${images.length}`}
-          aria-pressed={index === 0 ? "true" : "false"}
-        ></button>
-      ))}
+
+  <div class="image-gallery__controls">
+    <div class="image-gallery__status">
+      <span class="image-gallery__counter" data-gallery-counter aria-live="polite">01 / {String(images.length).padStart(2, "0")}</span>
+      <span class="image-gallery__progress" aria-hidden="true"><span data-gallery-progress style={`width: ${images.length ? 100 / images.length : 0}%`}></span></span>
+      <span class="image-gallery__hint">Select a photograph to view it.</span>
     </div>
-  )}
+    <div class="image-gallery__arrows">
+      <button type="button" data-gallery-prev aria-label="Previous photograph" class="gallery-arrow">←</button>
+      <button type="button" data-gallery-next aria-label="Next photograph" class="gallery-arrow">→</button>
+    </div>
+  </div>
+
+  <dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Lodge photo">
+    <button type="button" class="gallery-lightbox__close" data-gallery-close aria-label="Close photo">×</button>
+    <img class="gallery-lightbox__image" data-gallery-lightbox-image src={firstImage?.src} alt={firstImage?.alt ?? "Lodge photo"} />
+    <div class="gallery-lightbox__controls">
+      <button type="button" class="gallery-lightbox__step" data-gallery-lightbox-prev>← Previous</button>
+      <div class="text-center">
+        <p class="eyebrow" data-gallery-lightbox-count>01 / {String(images.length).padStart(2, "0")}</p>
+        <p class="mt-1 font-display text-2xl" data-gallery-lightbox-title>{firstImage?.label}</p>
+        <p class="mt-1 max-w-xl text-xs leading-5 text-stone-600" data-gallery-lightbox-description>{firstImage?.description}</p>
+      </div>
+      <button type="button" class="gallery-lightbox__step" data-gallery-lightbox-next>Next →</button>
+    </div>
+  </dialog>
 </div>
 
 <script>
   import "../scripts/imageSlideshow";
 </script>
-
-<style>
-  .image-slideshow,
-  .image-slideshow__slides,
-  .image-slideshow__image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .image-slideshow { overflow: hidden; }
-  .image-slideshow__image {
-    object-fit: cover;
-    object-position: center;
-    opacity: 0;
-    transform: translate3d(4%, 0, 0) scale(1.035);
-    transition: opacity var(--motion-image-duration,.82s) var(--motion-ease,cubic-bezier(.22,.61,.36,1)), transform var(--motion-image-duration,.82s) var(--motion-ease,cubic-bezier(.22,.61,.36,1));
-    will-change: opacity, transform;
-  }
-  .image-slideshow__image.is-active { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  .image-slideshow__image.is-entering-from-left { transform: translate3d(-4%, 0, 0) scale(1.035); }
-  .image-slideshow__image.is-entering-from-right { transform: translate3d(4%, 0, 0) scale(1.035); }
-  .image-slideshow__image.is-leaving-to-left { opacity: 0; transform: translate3d(-4%, 0, 0) scale(1.015); }
-  .image-slideshow__image.is-leaving-to-right { opacity: 0; transform: translate3d(4%, 0, 0) scale(1.015); }
-  .image-slideshow__pagination {
-    position: absolute;
-    z-index: 2;
-    right: max(1.25rem, calc((100vw - 1400px) / 2));
-    bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-  }
-  .image-slideshow__dot {
-    width: 1.8rem;
-    height: 2rem;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-  }
-  .image-slideshow__dot::before {
-    width: 100%;
-    height: 2px;
-    content: "";
-    background: #ffffff80;
-    transition: background .25s ease, height .25s ease;
-  }
-  .image-slideshow__dot:hover::before,
-  .image-slideshow__dot.is-active::before { height: 3px; background: white; }
-  .image-slideshow__dot:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-
-  @media (max-width: 639px) {
-    .image-slideshow__image { object-position: 58% center; }
-    .image-slideshow__pagination { right: 1rem; bottom: 1.5rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .image-slideshow__image { transition: none; transform: none; }
-  }
-</style>

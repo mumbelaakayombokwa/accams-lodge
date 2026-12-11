@@ -1,4 +1,5 @@
 ---
+import "../styles/site.css";
 import "../styles/motion.css";
 
 interface Props {
@@ -27,30 +28,6 @@ const {
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     />
     <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
-      :root {
-        --color-lodge-green: #12372a;
-        --color-page-surface: #faf8f4;
-        --color-header-rule: rgb(255 255 255 / 60%);
-        --site-header-height: 3.75rem;
-      }
-      @media (min-width: 640px) {
-        :root { --site-header-height: 4.25rem; }
-      }
-      body {
-        font-family: "Inter", system-ui, sans-serif;
-        background: #efece6;
-        color: #1c2420;
-      }
-      .font-display {
-        font-family: "Playfair Display", Georgia, serif;
-      }
-      .no-scrollbar::-webkit-scrollbar { display: none; }
-      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      .story-ring { background: linear-gradient(135deg, #C86D3B 0%, #D99B52 50%, #12372A 100%); }
-      .leaflet-container { font-family: "Inter", system-ui, sans-serif; z-index: 10; }
-    </style>
   </head>
   <body class="antialiased selection:bg-emerald-900 selection:text-white">
     <slot />

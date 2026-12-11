@@ -1,84 +1,137 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-document.querySelectorAll<HTMLDivElement>("[data-image-slideshow]").forEach((carousel) => {
-  const slides = Array.from(carousel.querySelectorAll<HTMLImageElement>(".image-slideshow__image"));
-  const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>("[data-slide-to]"));
-  const interval = Number.parseInt(carousel.dataset.interval ?? "", 10) || 5500;
+document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((gallery) => {
+  const track = gallery.querySelector<HTMLElement>("[data-gallery-track]");
+  const cards = Array.from(gallery.querySelectorAll<HTMLElement>("[data-gallery-card]"));
+  const openButtons = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-open]"));
+  const previousButton = gallery.querySelector<HTMLButtonElement>("[data-gallery-prev]");
+  const nextButton = gallery.querySelector<HTMLButtonElement>("[data-gallery-next]");
+  const counter = gallery.querySelector<HTMLElement>("[data-gallery-counter]");
+  const progress = gallery.querySelector<HTMLElement>("[data-gallery-progress]");
+  const lightbox = gallery.querySelector<HTMLDialogElement>("[data-gallery-lightbox]");
+  const lightboxImage = gallery.querySelector<HTMLImageElement>("[data-gallery-lightbox-image]");
+  const lightboxTitle = gallery.querySelector<HTMLElement>("[data-gallery-lightbox-title]");
+  const lightboxDescription = gallery.querySelector<HTMLElement>("[data-gallery-lightbox-description]");
+  const lightboxCount = gallery.querySelector<HTMLElement>("[data-gallery-lightbox-count]");
+  const lightboxClose = gallery.querySelector<HTMLButtonElement>("[data-gallery-close]");
+  const lightboxPrevious = gallery.querySelector<HTMLButtonElement>("[data-gallery-lightbox-prev]");
+  const lightboxNext = gallery.querySelector<HTMLButtonElement>("[data-gallery-lightbox-next]");
 
-  if (slides.length < 2) return;
+  if (!track || cards.length === 0 || !lightbox || !lightboxImage) return;
 
+  const total = cards.length;
   let activeIndex = 0;
-  let timerId: number | undefined;
-  let paused = false;
-  let inView = true;
-  let exitDirection: "left" | "right" = "left";
+  let animationFrame: number | null = null;
+  let lightboxTrigger: HTMLButtonElement | null = null;
 
-  const select = (index: number): void => {
-    const previousSlide = slides[activeIndex];
-    const nextIndex = (index + slides.length) % slides.length;
-    const nextSlide = slides[nextIndex];
-    if (!previousSlide || !nextSlide || nextIndex === activeIndex) return;
+  const normalizeIndex = (index: number): number => {
+    const integer = Number.isFinite(index) ? Math.trunc(index) : 0;
+    return ((integer % total) + total) % total;
+  };
+  const getSlide = (index: number): HTMLElement => cards[normalizeIndex(index)]!;
 
-    const previousDot = dots[activeIndex];
-    const nextDot = dots[nextIndex];
-    const enterDirection = exitDirection === "left" ? "right" : "left";
-    const enterClass = `is-entering-from-${enterDirection}`;
-    const exitClass = `is-leaving-to-${exitDirection}`;
+  const updateCounter = (): void => {
+    if (counter) counter.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    if (progress) progress.style.width = `${((activeIndex + 1) / total) * 100}%`;
+  };
 
-    nextSlide.classList.remove("is-leaving-to-left", "is-leaving-to-right");
-    nextSlide.classList.add(enterClass);
-    void nextSlide.offsetWidth;
+  const updateLightbox = (index: number): void => {
+    const nextIndex = normalizeIndex(index);
+    const slide = getSlide(nextIndex);
+    const image = slide.querySelector<HTMLImageElement>("img");
+    if (!image) return;
 
-    previousSlide.classList.remove("is-active", "is-leaving-to-left", "is-leaving-to-right");
-    previousSlide.classList.add(exitClass);
-    previousSlide.setAttribute("aria-hidden", "true");
-    previousDot?.classList.remove("is-active");
-    previousDot?.setAttribute("aria-pressed", "false");
-
-    nextSlide.classList.remove(enterClass);
-    nextSlide.classList.add("is-active");
-    nextSlide.removeAttribute("aria-hidden");
-    nextDot?.classList.add("is-active");
-    nextDot?.setAttribute("aria-pressed", "true");
-
-    window.setTimeout(() => previousSlide.classList.remove(exitClass), 850);
     activeIndex = nextIndex;
-    exitDirection = exitDirection === "left" ? "right" : "left";
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt;
+    if (lightboxTitle) lightboxTitle.textContent = slide.querySelector<HTMLElement>(".gallery-card__caption > span:nth-child(2)")?.textContent?.trim() ?? image.alt;
+    if (lightboxDescription) lightboxDescription.textContent = image.dataset.description ?? "";
+    if (lightboxCount) lightboxCount.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    updateCounter();
   };
 
-  const schedule = (): void => {
-    if (timerId !== undefined) window.clearTimeout(timerId);
-    if (paused || !inView || document.hidden || reducedMotion.matches) return;
+  const updateActiveIndex = (): void => {
+    animationFrame = null;
+    const trackLeft = track.getBoundingClientRect().left;
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
 
-    timerId = window.setTimeout(() => {
-      select(activeIndex + 1);
-      schedule();
-    }, interval);
+    cards.forEach((card, index) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - trackLeft);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    activeIndex = closestIndex;
+    updateCounter();
   };
 
-  dots.forEach((dot, index) => {
-    dot.addEventListener("click", () => {
-      select(index);
-      schedule();
+  const scheduleActiveIndexUpdate = (): void => {
+    if (animationFrame !== null) return;
+    animationFrame = window.requestAnimationFrame(updateActiveIndex);
+  };
+
+  const alignTrackTo = (index: number, behavior: ScrollBehavior): void => {
+    const target = getSlide(index);
+    const horizontalOffset = target.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    track.scrollTo({ left: track.scrollLeft + horizontalOffset, behavior });
+  };
+
+  const goTo = (index: number): void => {
+    const nextIndex = normalizeIndex(index);
+    alignTrackTo(nextIndex, reducedMotion.matches ? "auto" : "smooth");
+    activeIndex = nextIndex;
+    updateCounter();
+    if (lightbox.open) updateLightbox(activeIndex);
+  };
+
+  const navigateLightbox = (index: number): void => {
+    updateLightbox(index);
+    alignTrackTo(activeIndex, "auto");
+  };
+
+  previousButton?.addEventListener("click", () => goTo(activeIndex - 1));
+  nextButton?.addEventListener("click", () => goTo(activeIndex + 1));
+  track.addEventListener("scroll", scheduleActiveIndexUpdate, { passive: true });
+  window.addEventListener("resize", scheduleActiveIndexUpdate, { passive: true });
+
+  openButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const index = Number.parseInt(button.dataset.galleryOpen ?? "0", 10);
+      lightboxTrigger = button;
+      updateLightbox(index);
+      if (!lightbox.open) {
+        lightbox.showModal();
+        document.body.classList.add("gallery-open");
+      }
     });
   });
 
-  carousel.addEventListener("mouseenter", () => { paused = true; schedule(); });
-  carousel.addEventListener("mouseleave", () => { paused = false; schedule(); });
-  carousel.addEventListener("focusin", () => { paused = true; schedule(); });
-  carousel.addEventListener("focusout", (event: FocusEvent) => {
-    const nextTarget = event.relatedTarget;
-    if (!(nextTarget instanceof Node) || !carousel.contains(nextTarget)) {
-      paused = false;
-      schedule();
+  const closeLightbox = (): void => {
+    if (lightbox.open) lightbox.close();
+  };
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrevious?.addEventListener("click", () => navigateLightbox(activeIndex - 1));
+  lightboxNext?.addEventListener("click", () => navigateLightbox(activeIndex + 1));
+  lightbox.addEventListener("close", () => {
+    document.body.classList.remove("gallery-open");
+    lightboxTrigger?.focus({ preventScroll: true });
+  });
+  lightbox.addEventListener("click", (event: MouseEvent) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  lightbox.addEventListener("keydown", (event: KeyboardEvent) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      navigateLightbox(activeIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      navigateLightbox(activeIndex + 1);
     }
   });
-  document.addEventListener("visibilitychange", schedule);
-  reducedMotion.addEventListener("change", schedule);
-  new IntersectionObserver(([entry]) => {
-    inView = entry?.isIntersecting ?? false;
-    schedule();
-  }).observe(carousel);
 
-  schedule();
+  scheduleActiveIndexUpdate();
 });

@@ -135,7 +135,9 @@ document.querySelectorAll<HTMLButtonElement>("[data-book-branch]").forEach((butt
   });
 });
 
-getRequiredElement<HTMLButtonElement>("header-book").addEventListener("click", openBooking);
+document.querySelectorAll<HTMLButtonElement>("[data-open-booking]").forEach((button) => {
+  button.addEventListener("click", openBooking);
+});
 document.querySelectorAll<HTMLButtonElement>("[data-dialog-close]").forEach((button) => {
   button.addEventListener("click", closeDialog);
 });
@@ -291,6 +293,12 @@ function closeCurrentOverlay(): void {
 }
 
 function navigateFromMenu(link: HTMLAnchorElement, event: MouseEvent): void {
+  if (link.hash === "#signup-or-signin") {
+    event.preventDefault();
+    navigateToOverlay("signup-or-signin", true);
+    return;
+  }
+
   const target = document.querySelector<HTMLElement>(link.hash);
   if (!target) return;
 
@@ -351,34 +359,14 @@ const scrollLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".ch
 const navigableSectionIds = new Set(scrollLinks.map((link) => link.hash.slice(1)));
 const navigableSections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id],.editorial-section[id]"))
   .filter((section) => navigableSectionIds.has(section.id));
-const headerFillDistance = Math.max(
-  1,
-  Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-fill-distance")) || 180,
-);
 let activeSectionId: string | undefined;
 let scrollStateFrame: number | null = null;
-let headerFillProgress = Number.NaN;
-
-function syncHeaderFill(): DOMRect {
-  const headerRect = siteHeader.getBoundingClientRect();
-  const sentinelTop = chapterNavSentinel.getBoundingClientRect().top;
-  const stickyBarReachedHeader = sentinelTop <= headerRect.bottom;
-  const linearProgress = Math.min(1, Math.max(0, (headerRect.bottom + headerFillDistance - sentinelTop) / headerFillDistance));
-  const nextHeaderFillProgress = prefersReducedMotion.matches
-    ? Number(stickyBarReachedHeader)
-    : linearProgress * linearProgress * (3 - 2 * linearProgress);
-
-  if (!Number.isFinite(headerFillProgress) || Math.abs(nextHeaderFillProgress - headerFillProgress) >= 0.001) {
-    siteHeader.style.setProperty("--header-fill-progress", nextHeaderFillProgress.toFixed(3));
-    headerFillProgress = nextHeaderFillProgress;
-  }
-  siteHeader.classList.toggle("is-scrolled", stickyBarReachedHeader);
-  return headerRect;
-}
 
 function syncScrollState(): void {
   scrollStateFrame = null;
-  const headerRect = syncHeaderFill();
+  const headerRect = siteHeader.getBoundingClientRect();
+  const stickyBarReachedHeader = chapterNavSentinel.getBoundingClientRect().top <= headerRect.bottom;
+  siteHeader.classList.toggle("is-scrolled", stickyBarReachedHeader);
 
   const focusLine = headerRect.bottom + (chapterNav?.getBoundingClientRect().height ?? 0);
   let nextSectionId: string | undefined;
@@ -398,8 +386,6 @@ function scheduleScrollStateSync(): void {
 }
 
 function handlePageScroll(): void {
-  // Keep the header fill in the same frame as the moving hero/page boundary.
-  syncHeaderFill();
   scheduleScrollStateSync();
 }
 
