@@ -9,11 +9,11 @@ interface Props {
   description: string;
   actionLabel: string;
   slidesLabel: string;
-  coordinates: [string, string];
+  locationLabel: string;
   interval?: number;
 }
 
-const { slides, eyebrow, title, description, actionLabel, slidesLabel, coordinates, interval = 5500 } = Astro.props;
+const { slides, eyebrow, title, description, actionLabel, slidesLabel, locationLabel, interval = 5500 } = Astro.props;
 ---
 
 <section id="home" class="resort-hero relative isolate flex min-h-svh items-end overflow-hidden bg-[#12372A] text-white">
@@ -27,7 +27,7 @@ const { slides, eyebrow, title, description, actionLabel, slidesLabel, coordinat
     </div>
     <a href="#rooms" class="hero-enter hero-enter--action group inline-flex w-fit items-center gap-4 border-b border-white/60 pb-3 text-[10px] font-bold uppercase tracking-[.2em] text-white transition hover:border-amber-300 hover:text-amber-200">{actionLabel} <span class="text-lg transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span></a>
   </div>
-  <div class="pointer-events-none absolute bottom-7 left-6 z-10 hidden items-center gap-3 text-[9px] uppercase tracking-[.2em] text-white/75 lg:flex"><span>{coordinates[0]}</span><span class="h-px w-12 bg-white/50"></span><span>{coordinates[1]}</span></div>
+  <div class="pointer-events-none absolute bottom-7 left-6 z-10 hidden items-center gap-3 text-[9px] uppercase tracking-[.2em] text-white/75 lg:flex"><span>{locationLabel}</span></div>
 </section>
 
 <style>

@@ -1,57 +1,62 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import RoomCard from "../components/RoomCard.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { BRANCHES } from "../data/branches";
-import type { Branch } from "../types/lodging";
+import { BRANCHES, BRANCH_ORDER } from "../data/branches";
+import { SITE_CONTENT } from "../data/site";
+import type { Branch, BranchKey } from "../types/lodging";
 
 interface Props {
   branch: Branch;
 }
 
 export function getStaticPaths() {
-  return Object.values(BRANCHES).map((branch) => ({
-    params: { branch: branch.key },
-    props: { branch },
+  return BRANCH_ORDER.map((key: BranchKey) => ({
+    params: { branch: key },
+    props: { branch: BRANCHES[key] },
   }));
 }
 
 const { branch } = Astro.props;
+const contact = SITE_CONTENT.contact;
+const accommodation = SITE_CONTENT.accommodation;
 ---
 
-<BaseLayout title={`Acamm's Lodge ${branch.name} | Rooms & Rates`}>
+<BaseLayout title={`${branch.name} | Acamms Lodge Limited`}>
   <header class="bg-[#12372A] px-4 py-4 text-white sm:px-6">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-      <a href="/" class="font-display text-lg font-bold text-amber-300">
-        ← All Branches
-      </a>
-      <a
-        href={`https://wa.me/${branch.phone}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="max-w-full break-words rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-[#12372A]"
-      >
-        WhatsApp {branch.name}: {branch.displayPhone}
+      <a href="/" class="font-display text-lg font-bold text-amber-300">← Acamms Lodge</a>
+      <a href={`https://wa.me/${contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="max-w-full break-words rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-[#12372A]">
+        WhatsApp reception · {contact.receptionPhone}
       </a>
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-    <div>
-      <span class="text-xs font-bold uppercase tracking-widest text-[#C86D3B]">
-        {branch.address}
-      </span>
-      <h1 class="mt-1 font-display text-3xl font-bold text-[#12372A] sm:text-4xl">
-        Acamm's Lodge — {branch.name}
-      </h1>
-      <p class="text-stone-600 mt-2 max-w-2xl">{branch.sections.rooms.intro}</p>
-    </div>
+  <main class="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 sm:py-16">
+    <section class="max-w-3xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#C86D3B]">{branch.address ?? branch.locationNote}</p>
+      <h1 class="mt-3 font-display text-4xl font-medium text-[#12372A] sm:text-6xl">Acamms Lodge · {branch.name}</h1>
+      <p class="mt-5 text-stone-600">{accommodation.description}</p>
+      <p class="mt-3 text-sm text-stone-600">{branch.locationNote}</p>
+    </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {branch.sections.rooms.rooms.map((room) => (
-        <RoomCard room={room} branchName={branch.name} />
-      ))}
+    <section class="grid gap-5 border-y border-stone-300 py-8 sm:grid-cols-2">
+      <div>
+        <p class="eyebrow">Accommodation</p>
+        <h2 class="mt-2 font-display text-2xl text-[#12372A]">Confirm availability and current rates.</h2>
+        <p class="mt-3 text-sm leading-6 text-stone-600">{accommodation.bookingNote}</p>
+      </div>
+      <div>
+        <p class="eyebrow">Reception</p>
+        <h2 class="mt-2 font-display text-2xl text-[#12372A]">{contact.receptionHours}</h2>
+        <a class="mt-3 block text-sm text-[#12372A] underline underline-offset-4" href={`tel:${contact.receptionPhone.replaceAll(" ", "")}`}>{contact.receptionPhone}</a>
+        <a class="mt-1 block text-sm text-[#12372A] underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap gap-3">
+      <a href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(`Hello Acamms Lodge (${branch.name}), I would like to ask about accommodation availability and rates.`)}`} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#12372A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white">Ask about a stay ↗</a>
+      <a href="/#info" class="rounded-full border border-stone-400 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#12372A]">All locations</a>
     </div>
   </main>
-  <SiteFooter branches={Object.values(BRANCHES)} />
+  <SiteFooter branches={BRANCH_ORDER.map((key) => BRANCHES[key])} />
 </BaseLayout>

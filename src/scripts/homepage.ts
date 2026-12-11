@@ -1,19 +1,17 @@
 import { BRANCHES, BRANCH_ORDER } from "../data/branches";
-import { DAY_PASSES } from "../data/dayPasses";
-import type { BranchKey, DayPassKey } from "../types/lodging";
+import { SITE_CONTENT } from "../data/site";
+import type { BranchKey } from "../types/lodging";
 import { getRequiredElement } from "../lib/dom";
 
 const branchSelect = getRequiredElement<HTMLSelectElement>("booking-branch");
-const roomSelect = getRequiredElement<HTMLSelectElement>("booking-room");
+const contactBranchSelect = getRequiredElement<HTMLSelectElement>("footer-branch");
 const siteDialog = getRequiredElement<HTMLDivElement>("site-dialog");
 const bookingDialogPanel = getRequiredElement<HTMLDivElement>("booking-dialog-panel");
 const accountDialogPanel = getRequiredElement<HTMLDivElement>("signup-or-signin");
 const branchPickerTrack = getRequiredElement<HTMLDivElement>("branch-picker-track");
 const branchChoices = Array.from(branchPickerTrack.querySelectorAll<HTMLButtonElement>(".branch-choice"));
-const branchRoomCards = Array.from(document.querySelectorAll<HTMLElement>(".stay-card[data-branch]"));
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let activeBranch: BranchKey = BRANCH_ORDER[0];
-let passCount = 1;
 const branchEntryAnimations = new WeakMap<HTMLElement, Animation>();
 
 function scrollToElement(target: HTMLElement, block: ScrollLogicalPosition = "start"): void {
@@ -47,44 +45,23 @@ function isBranchKey(value: string | undefined): value is BranchKey {
   return value !== undefined && Object.hasOwn(BRANCHES, value);
 }
 
-function isDayPassKey(value: string): value is DayPassKey {
-  return Object.hasOwn(DAY_PASSES, value);
-}
-
 function chooseBranch(key: BranchKey, animateRoomChange = false): void {
   const branch = BRANCHES[key];
   const branchChanged = activeBranch !== key;
   activeBranch = key;
-  let visibleCardIndex = 0;
 
   document.querySelectorAll<HTMLElement>("[data-branch-content]").forEach((content) => {
     const isSelected = content.dataset.branch === key;
     content.hidden = !isSelected;
+    if (isSelected) content.classList.add("is-visible");
 
     if (
       isSelected &&
-      content.dataset.branchContent !== "rooms" &&
       animateRoomChange &&
       branchChanged &&
       !prefersReducedMotion.matches
     ) {
-      if (content.classList.contains("section-heading")) content.classList.add("is-visible");
       animateBranchEntry(content);
-    }
-  });
-
-  branchRoomCards.forEach((card) => {
-    const isVisible = card.dataset.branch === key;
-    branchEntryAnimations.get(card)?.cancel();
-    branchEntryAnimations.delete(card);
-    card.hidden = !isVisible;
-
-    if (isVisible) {
-      card.classList.add("is-visible");
-      if (animateRoomChange && branchChanged && !prefersReducedMotion.matches) {
-        animateBranchEntry(card, Math.min(visibleCardIndex, 3) * 55);
-      }
-      visibleCardIndex += 1;
     }
   });
 
@@ -98,11 +75,8 @@ function chooseBranch(key: BranchKey, animateRoomChange = false): void {
   });
 
   branchSelect.value = key;
-  roomSelect.querySelectorAll<HTMLOptionElement>("option").forEach((option) => {
-    option.hidden = option.dataset.branch !== key;
-  });
-  roomSelect.value = branch.sections.rooms.rooms[0]?.id ?? "";
-  getRequiredElement<HTMLElement>("booking-branch-copy").textContent = `${branch.name} · ${branch.address}`;
+  contactBranchSelect.value = key;
+  getRequiredElement<HTMLElement>("booking-branch-copy").textContent = `${branch.name} · ${branch.address ?? branch.locationNote}`;
 
   document.querySelectorAll<HTMLElement>("[data-location]").forEach((card) => {
     card.classList.toggle("location-active", card.dataset.location === key);
@@ -146,17 +120,17 @@ branchSelect.addEventListener("change", () => {
   if (isBranchKey(branchSelect.value)) chooseBranch(branchSelect.value);
 });
 
-document.querySelectorAll<HTMLElement>("[data-book-room]").forEach((button) => {
+contactBranchSelect.addEventListener("change", () => {
+  if (isBranchKey(contactBranchSelect.value)) chooseBranch(contactBranchSelect.value);
+});
+
+document.querySelectorAll<HTMLButtonElement>("[data-book-branch]").forEach((button) => {
   button.addEventListener("click", (event: MouseEvent) => {
     event.preventDefault();
-    const roomId = button.dataset.bookRoom;
-    if (!roomId) return;
+    const branchKey = button.dataset.bookBranch;
+    if (!isBranchKey(branchKey)) return;
 
-    const owner = Object.values(BRANCHES).find((branch) => branch.sections.rooms.rooms.some((room) => room.id === roomId));
-    if (!owner) return;
-
-    chooseBranch(owner.key);
-    roomSelect.value = roomId;
+    chooseBranch(branchKey);
     openBooking();
   });
 });
@@ -175,16 +149,14 @@ getRequiredElement<HTMLFormElement>("booking-form").addEventListener("submit", (
   if (!isBranchKey(branchKey)) return;
 
   const branch = BRANCHES[branchKey];
-  const room = branch.sections.rooms.rooms.find((item) => item.id === roomSelect.value);
   const checkIn = getRequiredElement<HTMLInputElement>("booking-date").value;
   const message = [
-    `Hello Acamm's Lodge (${branch.name}),`,
-    `I would like to enquire about ${room?.name ?? "a stay"}.`,
+    `Hello Acamms Lodge (${branch.name}),`,
+    "I would like to enquire about accommodation availability and current rates.",
     `Check-in: ${checkIn}`,
-    "Guests: 2",
   ].join("\n");
 
-  sendWhatsApp(branch.phone, message);
+  sendWhatsApp(SITE_CONTENT.contact.whatsappNumber, message);
   closeDialog();
 });
 
@@ -200,45 +172,29 @@ document.querySelectorAll<HTMLButtonElement>("[data-event-type]").forEach((butto
 
 getRequiredElement<HTMLFormElement>("event-form").addEventListener("submit", (event: SubmitEvent) => {
   event.preventDefault();
-  const branchKey = getRequiredElement<HTMLSelectElement>("footer-branch").value;
+  const branchKey = contactBranchSelect.value;
   if (!isBranchKey(branchKey)) return;
 
   const branch = BRANCHES[branchKey];
   const guests = getRequiredElement<HTMLInputElement>("event-guests").value || "Not specified";
   const date = getRequiredElement<HTMLInputElement>("event-date").value || "Flexible";
   const message = [
-    `Hello Acamm's Lodge (${branch.name}),`,
+    `Hello Acamms Lodge (${branch.name}),`,
     `Event enquiry: ${getRequiredElement<HTMLSelectElement>("event-type").value}`,
     `Name: ${getRequiredElement<HTMLInputElement>("event-name").value}`,
     `Guests: ${guests}`,
     `Date: ${date}`,
   ].join("\n");
 
-  sendWhatsApp(branch.phone, message);
+  sendWhatsApp(SITE_CONTENT.contact.whatsappNumber, message);
 });
 
 getRequiredElement<HTMLButtonElement>("contact-branch").addEventListener("click", () => {
-  const branchKey = getRequiredElement<HTMLSelectElement>("footer-branch").value;
-  if (isBranchKey(branchKey)) sendWhatsApp(BRANCHES[branchKey].phone);
-});
-
-getRequiredElement<HTMLButtonElement>("pass-minus").addEventListener("click", () => {
-  passCount = Math.max(1, passCount - 1);
-  getRequiredElement<HTMLElement>("pass-count").textContent = String(passCount);
-});
-getRequiredElement<HTMLButtonElement>("pass-plus").addEventListener("click", () => {
-  passCount = Math.min(20, passCount + 1);
-  getRequiredElement<HTMLElement>("pass-count").textContent = String(passCount);
-});
-getRequiredElement<HTMLButtonElement>("pass-book").addEventListener("click", () => {
-  const branch = BRANCHES[activeBranch];
-  const selectedPass = getRequiredElement<HTMLSelectElement>("day-pass-kind");
-  if (!isDayPassKey(selectedPass.value)) return;
-
-  const pass = DAY_PASSES[selectedPass.value];
-  const label = selectedPass.selectedOptions[0]?.text ?? pass.label;
-  const message = `Hello Acamm's Lodge (${branch.name}), I would like to enquire about ${passCount} ${label} (K${(pass.price * passCount).toLocaleString()}).`;
-  sendWhatsApp(branch.phone, message);
+  const branchKey = contactBranchSelect.value;
+  if (isBranchKey(branchKey)) {
+    const branch = BRANCHES[branchKey];
+    sendWhatsApp(SITE_CONTENT.contact.whatsappNumber, `Hello Acamms Lodge (${branch.name}), I have an enquiry.`);
+  }
 });
 
 const menuButton = getRequiredElement<HTMLButtonElement>("menu-toggle");

@@ -1,5 +1,6 @@
 ---
 import type { Branch, BranchKey } from "../types/lodging";
+import { SITE_CONTENT } from "../data/site";
 
 interface Props {
   branches: Branch[];
@@ -9,41 +10,50 @@ interface Props {
 const { branches, initialBranch } = Astro.props;
 const branchCount = Math.max(branches.length, 1);
 const initialBranchIndex = Math.max(branches.findIndex((branch) => branch.key === initialBranch), 0);
+const accommodation = SITE_CONTENT.accommodation;
 ---
 
 <section id="rooms" class="editorial-section bg-[#F1EEE8] py-16 sm:py-24">
   <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-    {branches.map((branch) => <div class="section-heading reveal" data-branch-content="rooms-heading" data-branch={branch.key} hidden={branch.key !== initialBranch}><span class="section-number">II</span><div><p class="eyebrow">{branch.sections.rooms.eyebrow}</p><h2>{branch.sections.rooms.title}</h2></div></div>)}
-    <div class="mb-7 flex flex-wrap items-end justify-between gap-4 reveal">
-      {branches.map((branch) => <p class="max-w-xl text-sm leading-6 text-stone-600" data-branch-content="rooms-intro" data-branch={branch.key} hidden={branch.key !== initialBranch}>{branch.sections.rooms.intro}</p>)}
+    <div class="section-heading reveal">
+      <span class="section-number">II</span>
+      <div><p class="eyebrow">{accommodation.eyebrow}</p><h2>{accommodation.title}</h2></div>
+    </div>
+
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-5 reveal">
+      <p class="max-w-xl text-sm leading-6 text-stone-600">{accommodation.description}</p>
       <div id="branch-picker" class="branch-picker" role="group" aria-label="Choose a lodge location">
         <div id="branch-picker-track" class="branch-picker-track" style={`--branch-count: ${branchCount}; --branch-segment-width: ${100 / branchCount}%; --branch-offset: ${initialBranchIndex * 100}%;`}>
           <span class="branch-picker-indicator" aria-hidden="true"></span>
-          {branches.map((branch) => <button type="button" data-branch={branch.key} class:list={['branch-choice', branch.key === initialBranch && 'is-active']} aria-pressed={branch.key === initialBranch}>{branch.name}</button>)}
+          {branches.map((branch) => <button type="button" data-branch={branch.key} class:list={["branch-choice", branch.key === initialBranch && "is-active"]} aria-pressed={branch.key === initialBranch}>{branch.name}</button>)}
         </div>
       </div>
     </div>
-    {branches.map((branch) => (
-      <div class="branch-room-content" data-branch-content="rooms" data-branch={branch.key} hidden={branch.key !== initialBranch}>
-        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {branch.sections.rooms.rooms.map((room, index) => (
-            <article class="stay-card reveal" data-branch={branch.key} data-category={room.category}>
-              <a href="#booking" class="stay-image-link" data-book-room={room.id} data-scroll-frame data-scroll-motion="subtle">
-                <img data-image-reveal data-scroll-image src={room.image.src} alt={room.image.alt} loading="lazy" />
-                <span class="stay-index">0{index + 1}</span>
-                <span class="stay-price">K{room.rate.toLocaleString()} <small>/ night</small></span>
-              </a>
-              <div class="p-5 sm:p-6">
-                <p class="eyebrow">{room.category} · {room.guests}</p>
-                <h3 class="mt-2 font-display text-2xl text-[#12372A]">{room.name}</h3>
-                <p class="mt-3 text-sm leading-6 text-stone-600">{room.desc}</p>
-                <div class="mt-5 flex flex-wrap gap-2">{room.amenities.slice(0, 3).map((amenity) => <span class="amenity">{amenity}</span>)}</div>
-                <button type="button" data-book-room={room.id} class="text-link mt-6">Find your stay <span aria-hidden="true">↗</span></button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    ))}
+
+    <div class="grid gap-5 lg:grid-cols-2">
+      {branches.map((branch) => (
+        <article class="location-stay-card reveal grid gap-6 rounded-xl border border-stone-200 bg-[#FAF8F4] p-6 shadow-sm sm:p-8 lg:grid-cols-2" data-branch-content="rooms" data-branch={branch.key} hidden={branch.key !== initialBranch}>
+          <div>
+            <p class="eyebrow">Selected location</p>
+            <h3 class="mt-2 font-display text-3xl text-[#12372A]">{branch.name}</h3>
+            <p class="mt-3 text-sm leading-6 text-stone-600">{branch.address ?? branch.locationNote}</p>
+            {branch.address && <p class="mt-2 text-sm leading-6 text-stone-600">{branch.locationNote}</p>}
+          </div>
+          <div class="border-t border-stone-300 pt-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+            <p class="eyebrow">Plan your stay</p>
+            <p class="mt-2 font-display text-2xl text-[#12372A]">Ask about availability and rates.</p>
+            <p class="mt-3 text-sm leading-6 text-stone-600">{accommodation.bookingNote}</p>
+            <button type="button" data-book-branch={branch.key} class="text-link mt-5">Contact reception <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="mt-6 border-t border-stone-300 pt-6">
+      <p class="eyebrow">Amenities listed for accommodation</p>
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-stone-600">Please confirm which amenities are available at your selected location when enquiring.</p>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {accommodation.amenities.map((amenity) => <li class="rounded-full border border-stone-300 px-3 py-2 text-xs text-stone-600">{amenity}</li>)}
+      </ul>
+    </div>
   </div>
 </section>
