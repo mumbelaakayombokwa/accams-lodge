@@ -9,6 +9,9 @@ const roomSelect = getRequiredElement<HTMLSelectElement>("booking-room");
 const siteDialog = getRequiredElement<HTMLDivElement>("site-dialog");
 const bookingDialogPanel = getRequiredElement<HTMLDivElement>("booking-dialog-panel");
 const accountDialogPanel = getRequiredElement<HTMLDivElement>("signup-or-signin");
+const branchPickerTrack = getRequiredElement<HTMLDivElement>("branch-picker-track");
+const branchChoices = Array.from(branchPickerTrack.querySelectorAll<HTMLButtonElement>(".branch-choice"));
+const branchRoomCards = Array.from(document.querySelectorAll<HTMLElement>(".stay-card[data-branch]"));
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let activeBranch: BranchKey = BRANCH_ORDER[0];
 let passCount = 1;
@@ -56,29 +59,42 @@ function chooseBranch(key: BranchKey, animateRoomChange = false): void {
   let visibleCardIndex = 0;
 
   document.querySelectorAll<HTMLElement>("[data-branch-content]").forEach((content) => {
-    content.hidden = content.dataset.branch !== key;
+    const isSelected = content.dataset.branch === key;
+    content.hidden = !isSelected;
+
+    if (
+      isSelected &&
+      content.dataset.branchContent !== "rooms" &&
+      animateRoomChange &&
+      branchChanged &&
+      !prefersReducedMotion.matches
+    ) {
+      if (content.classList.contains("section-heading")) content.classList.add("is-visible");
+      animateBranchEntry(content);
+    }
   });
 
-  document.querySelectorAll<HTMLElement>("[data-branch]").forEach((element) => {
-    if (element.classList.contains("stay-card")) {
-      const isVisible = element.dataset.branch === key;
-      branchEntryAnimations.get(element)?.cancel();
-      branchEntryAnimations.delete(element);
-      element.hidden = !isVisible;
+  branchRoomCards.forEach((card) => {
+    const isVisible = card.dataset.branch === key;
+    branchEntryAnimations.get(card)?.cancel();
+    branchEntryAnimations.delete(card);
+    card.hidden = !isVisible;
 
-      if (isVisible) {
-        element.classList.add("is-visible");
-        if (animateRoomChange && branchChanged && !prefersReducedMotion.matches) {
-          animateBranchEntry(element, Math.min(visibleCardIndex, 3) * 55);
-        }
-        visibleCardIndex += 1;
+    if (isVisible) {
+      card.classList.add("is-visible");
+      if (animateRoomChange && branchChanged && !prefersReducedMotion.matches) {
+        animateBranchEntry(card, Math.min(visibleCardIndex, 3) * 55);
       }
+      visibleCardIndex += 1;
     }
+  });
 
-    if (element instanceof HTMLButtonElement && element.classList.contains("branch-choice")) {
-      const isSelected = element.dataset.branch === key;
-      element.classList.toggle("is-active", isSelected);
-      element.setAttribute("aria-pressed", String(isSelected));
+  branchChoices.forEach((button, index) => {
+    const isSelected = button.dataset.branch === key;
+    button.classList.toggle("is-active", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+    if (isSelected) {
+      branchPickerTrack.style.setProperty("--branch-offset", `${index * 100}%`);
     }
   });
 
