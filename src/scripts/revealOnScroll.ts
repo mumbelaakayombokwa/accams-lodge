@@ -7,7 +7,6 @@ interface ScrollMotionPreset {
   desktopDistance: number;
   mobileDistance: number;
   scale: number;
-  entryScale: number;
 }
 
 interface ScrollImageMotion {
@@ -16,10 +15,10 @@ interface ScrollImageMotion {
 }
 
 const scrollMotionPresets: Record<ScrollMotionPresetName, ScrollMotionPreset> = {
-  // Markup selects one zoom and parallax profile per frame; mobile travel stays shorter.
-  subtle: { desktopDistance: 18, mobileDistance: 12, scale: 0.02, entryScale: 1.045 },
-  standard: { desktopDistance: 30, mobileDistance: 20, scale: 0.035, entryScale: 1.04 },
-  featured: { desktopDistance: 50, mobileDistance: 28, scale: 0.05, entryScale: 1.045 },
+  // Markup selects a restrained preset per image frame; mobile travel stays shorter.
+  subtle: { desktopDistance: 18, mobileDistance: 12, scale: 0.02 },
+  standard: { desktopDistance: 30, mobileDistance: 20, scale: 0.035 },
+  featured: { desktopDistance: 50, mobileDistance: 28, scale: 0.05 },
 };
 
 const scrollImages = new Map<HTMLElement, ScrollImageMotion>();
@@ -75,20 +74,6 @@ const scrollFrameObserver = typeof IntersectionObserver === "undefined"
       if (visibilityChanged) updateScrollImageMotion();
     }, { rootMargin: `${scrollFrameMargin}px 0px` });
 
-const imageEntryObserver = typeof IntersectionObserver === "undefined"
-  ? null
-  : new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!(entry.target instanceof HTMLElement)) return;
-
-        const motion = scrollImages.get(entry.target);
-        if (!motion) return;
-
-        const isInView = entry.isIntersecting && entry.target.getClientRects().length > 0 && !prefersReducedMotion.matches;
-        motion.image.classList.toggle("is-image-in-view", isInView);
-      });
-    }, { threshold: 0.12 });
-
 function resetScrollImage(image: HTMLElement): void {
   image.style.setProperty("--scroll-image-offset", "0px");
   image.style.setProperty("--scroll-image-scale", "1");
@@ -118,11 +103,8 @@ export function observeReveals(root: ParentNode = document): void {
     const image = frame.querySelector<HTMLElement>("[data-scroll-image]");
     if (!image || scrollImages.has(frame)) return;
 
-    const motion = { image, preset: getScrollMotionPreset(frame) };
-    scrollImages.set(frame, motion);
-    image.style.setProperty("--scroll-image-entry-scale", String(motion.preset.entryScale));
+    scrollImages.set(frame, { image, preset: getScrollMotionPreset(frame) });
     scrollFrameObserver?.observe(frame);
-    imageEntryObserver?.observe(frame);
   });
 }
 
@@ -141,11 +123,11 @@ export function updateScrollImageMotion(): void {
     const travelRange = Math.max(1, (viewportHeight + frameRect.height) / 2);
     const progress = Math.max(-1, Math.min(1, (frameCenter - viewportHeight / 2) / travelRange));
     const requestedDistance = smallScreen.matches ? motion.preset.mobileDistance : motion.preset.desktopDistance;
-    const distance = Math.min(requestedDistance, frameHeight * 0.04);
+    const distance = Math.min(requestedDistance, frameHeight * 0.05);
     const offset = -progress * distance;
     const centerProgress = 1 - Math.abs(progress);
     const coverageScale = 1 + (distance * 2) / frameHeight;
-    const availableScale = Math.max(0, 1.08 - coverageScale);
+    const availableScale = Math.max(0, 1.12 - coverageScale);
     const scale = coverageScale + centerProgress * Math.min(motion.preset.scale, availableScale);
 
     motion.image.style.setProperty("--scroll-image-offset", `${offset.toFixed(2)}px`);
@@ -182,17 +164,16 @@ prefersReducedMotion.addEventListener("change", (event) => {
     scrollImages.forEach((_, frame) => {
       scrollFrameObserver?.unobserve(frame);
       scrollFrameObserver?.observe(frame);
-      imageEntryObserver?.unobserve(frame);
-      imageEntryObserver?.observe(frame);
     });
     return;
   }
 
-  scrollImages.forEach(({ image }, frame) => {
-    scrollFrameObserver?.unobserve(frame);
-    imageEntryObserver?.unobserve(frame);
-    resetScrollImage(image);
-    image.classList.remove("is-scroll-active", "is-image-in-view");
+  visibleScrollFrames.forEach((frame) => {
+    const motion = scrollImages.get(frame);
+    if (!motion) return;
+
+    resetScrollImage(motion.image);
+    motion.image.classList.remove("is-scroll-active");
   });
   visibleScrollFrames.clear();
 });
