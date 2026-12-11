@@ -2,7 +2,6 @@ import { BRANCHES, BRANCH_ORDER } from "../data/branches";
 import { DAY_PASSES } from "../data/dayPasses";
 import type { BranchKey, DayPassKey } from "../types/lodging";
 import { getRequiredElement } from "../lib/dom";
-import { observeReveals, updateScrollImageMotion } from "./revealOnScroll";
 
 const branchSelect = getRequiredElement<HTMLSelectElement>("booking-branch");
 const roomSelect = getRequiredElement<HTMLSelectElement>("booking-room");
@@ -389,8 +388,6 @@ document.querySelectorAll<HTMLAnchorElement>(".chapter-link,.nav-link").forEach(
   });
 });
 
-observeReveals();
-
 const siteHeader = getRequiredElement<HTMLElement>("site-header");
 const chapterNavSentinel = getRequiredElement<HTMLElement>("chapter-nav-sentinel");
 const chapterNav = document.querySelector<HTMLElement>(".chapter-nav");
@@ -425,7 +422,6 @@ function syncHeaderFill(): DOMRect {
 
 function syncScrollState(): void {
   scrollStateFrame = null;
-  updateScrollImageMotion();
   const headerRect = syncHeaderFill();
 
   const focusLine = headerRect.bottom + (chapterNav?.getBoundingClientRect().height ?? 0);

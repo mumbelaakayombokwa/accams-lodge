@@ -1,4 +1,6 @@
 ---
+import "../styles/motion.css";
+
 interface Props {
   title?: string;
   description?: string;
@@ -52,5 +54,9 @@ const {
   </head>
   <body class="antialiased selection:bg-emerald-900 selection:text-white">
     <slot />
+    <script>
+      import { initializeScrollMotion } from "../scripts/revealOnScroll";
+      initializeScrollMotion();
+    </script>
   </body>
 </html>

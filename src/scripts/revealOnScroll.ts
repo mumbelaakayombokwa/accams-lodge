@@ -1,14 +1,32 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const observedRevealElements = new WeakSet<HTMLElement>();
-const scrollImages = new Map<HTMLElement, HTMLElement>();
+const smallScreen = window.matchMedia("(max-width: 639px)");
+type ScrollMotionPresetName = "subtle" | "standard" | "featured";
+
+interface ScrollMotionPreset {
+  desktopDistance: number;
+  mobileDistance: number;
+  scale: number;
+}
+
+interface ScrollImageMotion {
+  image: HTMLElement;
+  preset: ScrollMotionPreset;
+}
+
+const scrollMotionPresets: Record<ScrollMotionPresetName, ScrollMotionPreset> = {
+  // Markup selects a restrained preset per image frame; mobile travel stays shorter.
+  subtle: { desktopDistance: 18, mobileDistance: 12, scale: 0.02 },
+  standard: { desktopDistance: 30, mobileDistance: 20, scale: 0.035 },
+  featured: { desktopDistance: 50, mobileDistance: 28, scale: 0.05 },
+};
+
+const scrollImages = new Map<HTMLElement, ScrollImageMotion>();
 const visibleScrollFrames = new Set<HTMLElement>();
 const revealStaggerStep = Number.parseFloat(
   getComputedStyle(document.documentElement).getPropertyValue("--motion-stagger-step"),
 ) || 80;
 const scrollFrameMargin = 120;
-const maxScrollImageOffset = Number.parseFloat(
-  getComputedStyle(document.documentElement).getPropertyValue("--motion-parallax-distance"),
-) || 6;
 
 const revealObserver = typeof IntersectionObserver === "undefined"
   ? null
@@ -32,23 +50,41 @@ const revealObserver = typeof IntersectionObserver === "undefined"
 const scrollFrameObserver = typeof IntersectionObserver === "undefined"
   ? null
   : new IntersectionObserver((entries) => {
+      let visibilityChanged = false;
+
       entries.forEach((entry) => {
         if (!(entry.target instanceof HTMLElement)) return;
 
         const frame = entry.target;
-        const image = scrollImages.get(frame);
-        if (!image) return;
+        const motion = scrollImages.get(frame);
+        if (!motion) return;
 
         if (entry.isIntersecting && frame.getClientRects().length > 0 && !prefersReducedMotion.matches) {
           visibleScrollFrames.add(frame);
-          image.classList.add("is-scroll-active");
+          motion.image.classList.add("is-scroll-active");
+          visibilityChanged = true;
         } else {
           visibleScrollFrames.delete(frame);
-          image.classList.remove("is-scroll-active");
-          image.style.setProperty("--scroll-image-offset", "0px");
+          motion.image.classList.remove("is-scroll-active");
+          resetScrollImage(motion.image);
+          visibilityChanged = true;
         }
       });
+
+      if (visibilityChanged) updateScrollImageMotion();
     }, { rootMargin: `${scrollFrameMargin}px 0px` });
+
+function resetScrollImage(image: HTMLElement): void {
+  image.style.setProperty("--scroll-image-offset", "0px");
+  image.style.setProperty("--scroll-image-scale", "1");
+}
+
+function getScrollMotionPreset(frame: HTMLElement): ScrollMotionPreset {
+  const presetName = frame.dataset.scrollMotion as ScrollMotionPresetName | undefined;
+  return presetName && Object.hasOwn(scrollMotionPresets, presetName)
+    ? scrollMotionPresets[presetName]
+    : scrollMotionPresets.standard;
+}
 
 export function observeReveals(root: ParentNode = document): void {
   root.querySelectorAll<HTMLElement>(".reveal").forEach((element) => {
@@ -67,7 +103,7 @@ export function observeReveals(root: ParentNode = document): void {
     const image = frame.querySelector<HTMLElement>("[data-scroll-image]");
     if (!image || scrollImages.has(frame)) return;
 
-    scrollImages.set(frame, image);
+    scrollImages.set(frame, { image, preset: getScrollMotionPreset(frame) });
     scrollFrameObserver?.observe(frame);
   });
 }
@@ -78,16 +114,49 @@ export function updateScrollImageMotion(): void {
   const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
   visibleScrollFrames.forEach((frame) => {
-    const image = scrollImages.get(frame);
-    if (!image) return;
+    const motion = scrollImages.get(frame);
+    if (!motion) return;
 
     const frameRect = frame.getBoundingClientRect();
+    const frameHeight = Math.max(1, frameRect.height);
     const frameCenter = frameRect.top + frameRect.height / 2;
     const travelRange = Math.max(1, (viewportHeight + frameRect.height) / 2);
     const progress = Math.max(-1, Math.min(1, (frameCenter - viewportHeight / 2) / travelRange));
-    const offset = -progress * maxScrollImageOffset;
-    image.style.setProperty("--scroll-image-offset", `${offset.toFixed(2)}px`);
+    const requestedDistance = smallScreen.matches ? motion.preset.mobileDistance : motion.preset.desktopDistance;
+    const distance = Math.min(requestedDistance, frameHeight * 0.05);
+    const offset = -progress * distance;
+    const centerProgress = 1 - Math.abs(progress);
+    const coverageScale = 1 + (distance * 2) / frameHeight;
+    const availableScale = Math.max(0, 1.12 - coverageScale);
+    const scale = coverageScale + centerProgress * Math.min(motion.preset.scale, availableScale);
+
+    motion.image.style.setProperty("--scroll-image-offset", `${offset.toFixed(2)}px`);
+    motion.image.style.setProperty("--scroll-image-scale", scale.toFixed(4));
   });
+}
+
+let scrollMotionInitialized = false;
+
+export function initializeScrollMotion(): void {
+  if (scrollMotionInitialized) return;
+  scrollMotionInitialized = true;
+
+  observeReveals();
+
+  let animationFrame: number | null = null;
+  const scheduleMotionUpdate = (): void => {
+    if (animationFrame !== null) return;
+
+    animationFrame = window.requestAnimationFrame(() => {
+      animationFrame = null;
+      updateScrollImageMotion();
+    });
+  };
+
+  window.addEventListener("scroll", scheduleMotionUpdate, { passive: true });
+  window.addEventListener("resize", scheduleMotionUpdate, { passive: true });
+  window.addEventListener("pageshow", scheduleMotionUpdate);
+  scheduleMotionUpdate();
 }
 
 prefersReducedMotion.addEventListener("change", (event) => {
@@ -100,9 +169,11 @@ prefersReducedMotion.addEventListener("change", (event) => {
   }
 
   visibleScrollFrames.forEach((frame) => {
-    const image = scrollImages.get(frame);
-    image?.style.setProperty("--scroll-image-offset", "0px");
-    image?.classList.remove("is-scroll-active");
+    const motion = scrollImages.get(frame);
+    if (!motion) return;
+
+    resetScrollImage(motion.image);
+    motion.image.classList.remove("is-scroll-active");
   });
   visibleScrollFrames.clear();
 });
