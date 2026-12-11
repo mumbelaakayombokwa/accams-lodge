@@ -49,18 +49,25 @@ body.menu-open, body.modal-open, body.gallery-open { overflow: hidden; }
 .leaflet-container { z-index: 10; font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
 .story-ring { background: linear-gradient(135deg, var(--color-bronze), #d6c4a8 50%, var(--color-lodge-green)); }
 
-/* Compact, centered identity with a stable alabaster surface above the page. */
+/* The welcome photo begins at the top edge; the sticky header layers above it. */
+.resort-hero { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--color-espresso); }
+.resort-hero__image, .resort-hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.resort-hero__image { z-index: 0; display: block; object-fit: cover; object-position: center 54%; }
+.resort-hero__shade { z-index: 1; background: linear-gradient(180deg, rgb(16 26 20 / 28%) 0%, transparent 32%, rgb(16 26 20 / 12%) 100%); pointer-events: none; }
+
+/* Compact identity remains above the hero and every scrolling page section. */
 .site-header {
   position: sticky;
   top: 0;
+  z-index: 100;
   isolation: isolate;
   height: var(--site-header-height);
   margin-bottom: calc(0px - var(--site-header-height));
-  background: rgb(248 245 240 / 96%);
-  color: var(--color-espresso);
+  background: rgb(18 55 42 / 94%);
+  color: var(--color-page-surface);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  transition: box-shadow 450ms var(--ease-editorial), background-color 450ms var(--ease-editorial);
+  transition: box-shadow 450ms var(--ease-editorial);
 }
 .site-header::before, .site-header::after { display: none; }
 .site-header__content {
@@ -98,7 +105,7 @@ body.menu-open, body.modal-open, body.gallery-open { overflow: hidden; }
   align-items: center;
   justify-content: center;
   gap: .7rem;
-  color: var(--color-espresso);
+  color: var(--color-page-surface);
   text-align: left;
 }
 .site-header__brand img { width: 2.4rem; height: 2.4rem; object-fit: contain; }
@@ -114,7 +121,7 @@ body.menu-open, body.modal-open, body.gallery-open { overflow: hidden; }
 .site-header__brand-tagline {
   display: block;
   margin-top: .28rem;
-  color: var(--color-text-muted);
+  color: rgb(248 245 240 / 70%);
   font-size: .52rem;
   font-weight: 600;
   letter-spacing: .2em;
@@ -126,10 +133,10 @@ body.menu-open, body.modal-open, body.gallery-open { overflow: hidden; }
   align-items: center;
   justify-self: end;
   gap: .55rem;
-  border: 1px solid var(--color-espresso);
+  border: 1px solid rgb(248 245 240 / 58%);
   border-radius: 999px;
   padding: .65rem 1rem;
-  background: var(--color-espresso);
+  background: rgb(248 245 240 / 7%);
   color: var(--color-page-surface);
   font-size: .62rem;
   font-weight: 600;
@@ -139,7 +146,7 @@ body.menu-open, body.modal-open, body.gallery-open { overflow: hidden; }
 }
 .site-header__action:hover { transform: translateY(-1px); border-color: var(--color-bronze); background: var(--color-bronze); color: white; }
 .site-header__action-mark { color: var(--color-bronze); }
-.site-header.is-scrolled { box-shadow: 0 8px 28px rgb(26 25 23 / 8%); }
+.site-header.is-scrolled { box-shadow: 0 8px 28px rgb(20 19 17 / 20%); }
 body.menu-open .site-header__menu-toggle, body.menu-open .site-header__brand { color: var(--color-page-surface); }
 body.menu-open .site-header__action { border-color: var(--color-bronze); background: var(--color-bronze); color: white; }
 .menu-glyph { display: grid; width: 1.4rem; gap: 5px; }
