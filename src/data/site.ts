@@ -44,14 +44,6 @@ export const SITE_CONTENT = {
       { label: "Events", href: "#events" },
       { label: "Contact", href: "#info" },
     ],
-    chapterNavigation: [
-      { number: "I", label: "Lodge", href: "#lodge" },
-      { number: "II", label: "Accommodation", href: "#rooms" },
-      { number: "III", label: "Resident facilities", href: "#wellness" },
-      { number: "IV", label: "Restaurant & bar", href: "#gastro" },
-      { number: "V", label: "Events", href: "#events" },
-      { number: "VI", label: "Contact", href: "#info" },
-    ],
     expandedNavigation: [
       { number: "I", label: "Lodge", href: "#lodge" },
       { number: "II", label: "Accommodation", href: "#rooms" },
@@ -63,78 +55,67 @@ export const SITE_CONTENT = {
       { number: "VIII", label: "Sign up / sign in", href: "#signup-or-signin" },
     ],
   },
-  hero: {
-    eyebrow: "Family-owned hospitality",
-    title: "A warm welcome in Zambia.",
-    description:
-      "Discover Acamms Lodge in Lusaka, Mongu, and Kalabo. Contact reception for accommodation, dining, and event enquiries.",
-    actionLabel: "Ask about a stay",
-    slidesLabel: "Acamms Lodge photo gallery",
-    slides: [
-      {
-        src: "/images/reference/accommodation-room.jpg",
-        alt: "Comfortably furnished guest room",
-        label: "Accommodation",
-        description: "Air-conditioned accommodation. Ask reception about availability at your chosen location.",
-      },
-      {
-        src: "/images/reference/accommodation-suite.jpg",
-        alt: "Guest room with a separate sitting area",
-        label: "A place to settle in",
-        description: "Contact reception to confirm room availability and current rates.",
-      },
-      {
-        src: "/images/reference/outdoor-pool.jpg",
-        alt: "Outdoor swimming pool bordered by a garden",
-        label: "Swimming",
-        description: "Swimming is complimentary for residents. Confirm availability at your chosen location.",
-      },
-      {
-        src: "/images/reference/restaurant-table.jpg",
-        alt: "Restaurant table prepared for dining",
-        label: "Restaurant and bar",
-        description: "Ask reception about menus, service times, and outside catering.",
-      },
-      {
-        src: "/images/acamms-conference.jpg",
-        alt: "Conference room at Acamms Lodge in Roma, Lusaka",
-        label: "Meetings",
-        description: "The Roma lodge has an executive conference room.",
-      },
-      {
-        src: "/images/reference/celebration-venue.jpg",
-        alt: "Banquet tables arranged in an event venue",
-        label: "Events and functions",
-        description: "Contact reception to discuss venue availability and arrangements.",
-      },
-      {
-        src: "/images/reference/garden-villa.jpg",
-        alt: "A garden framed by tropical greenery",
-        label: "Garden setting",
-        description: "A quiet garden setting for a pause between plans.",
-      },
-      {
-        src: "/images/reference/lodge-exterior.jpg",
-        alt: "A lodge building set among palm trees",
-        label: "A warm welcome",
-        description: "Contact reception for directions to your chosen Acamms location.",
-      },
-    ],
-    locationLabel: "Lusaka · Mongu · Kalabo",
-  },
   lodge: {
     eyebrow: "Acamms Lodge Limited",
     title: "A family-owned lodge in Roma.",
     description:
-      "Set in the quiet surroundings of Roma, Lusaka, Acamms Lodge is about a 10-minute drive from Arcades and Manda Hill malls. Our locations are in Lusaka, Mongu, and Kalabo.",
+      "Explore the lodge through this gallery. Acamms Lodge is set in the quiet surroundings of Roma, about a 10-minute drive from Arcades and Manda Hill malls, with locations in Lusaka, Mongu, and Kalabo.",
     stats: [
       { value: "03", label: "Lodge locations" },
       { value: RECEPTION_HOURS, label: "Daily reception hours" },
     ],
-    image: {
-      src: "/images/acamms-entrance.jpg",
-      alt: "Landscaped entrance and parking at Acamms Lodge in Roma, Lusaka",
-      caption: "Acamms Lodge · Roma, Lusaka",
+    gallery: {
+      label: "Acamms Lodge photo gallery",
+      images: [
+        {
+          src: "/images/reference/accommodation-room.jpg",
+          alt: "Comfortably furnished guest room",
+          label: "Accommodation",
+          description: "Air-conditioned accommodation. Ask reception about availability at your chosen location.",
+        },
+        {
+          src: "/images/reference/accommodation-suite.jpg",
+          alt: "Guest room with a separate sitting area",
+          label: "A place to settle in",
+          description: "Contact reception to confirm room availability and current rates.",
+        },
+        {
+          src: "/images/reference/outdoor-pool.jpg",
+          alt: "Outdoor swimming pool bordered by a garden",
+          label: "Swimming",
+          description: "Swimming is complimentary for residents. Confirm availability at your chosen location.",
+        },
+        {
+          src: "/images/reference/restaurant-table.jpg",
+          alt: "Restaurant table prepared for dining",
+          label: "Restaurant and bar",
+          description: "Ask reception about menus, service times, and outside catering.",
+        },
+        {
+          src: "/images/acamms-conference.jpg",
+          alt: "Conference room at Acamms Lodge in Roma, Lusaka",
+          label: "Meetings",
+          description: "The Roma lodge has an executive conference room.",
+        },
+        {
+          src: "/images/reference/celebration-venue.jpg",
+          alt: "Banquet tables arranged in an event venue",
+          label: "Events and functions",
+          description: "Contact reception to discuss venue availability and arrangements.",
+        },
+        {
+          src: "/images/reference/garden-villa.jpg",
+          alt: "A garden framed by tropical greenery",
+          label: "Garden setting",
+          description: "A quiet garden setting for a pause between plans.",
+        },
+        {
+          src: "/images/reference/lodge-exterior.jpg",
+          alt: "A lodge building set among palm trees",
+          label: "A warm welcome",
+          description: "Contact reception for directions to your chosen Acamms location.",
+        },
+      ],
     },
   },
   accommodation: {

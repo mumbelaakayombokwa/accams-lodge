@@ -17,7 +17,7 @@ const phoneHref = `tel:${contact.receptionPhone.replace(/\s/g, "")}`;
 <footer class="site-footer">
   <div class="site-footer__main mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
     <div class="site-footer__brand-column">
-      <a href="/#home" class="site-footer__brand" aria-label={SITE_CONTENT.brand.accessibleName}>
+      <a href="/#lodge" class="site-footer__brand" aria-label={SITE_CONTENT.brand.accessibleName}>
         <img src={SITE_CONTENT.brand.logo} alt="" loading="lazy" />
         <span>
           <span class="site-footer__brand-name block">{SITE_CONTENT.brand.name}</span>
@@ -61,7 +61,7 @@ const phoneHref = `tel:${contact.receptionPhone.replace(/\s/g, "")}`;
     <div class="site-footer__bottom-inner mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
       <span>&copy; {year} {SITE_CONTENT.brand.name} {SITE_CONTENT.brand.tagline}</span>
       <span>{branches.map((branch) => branch.name).join(" / ")}</span>
-      <a href="/#home" class="site-footer__top-link">{SITE_CONTENT.footer.backToTopLabel} &uarr;</a>
+      <a href="/#lodge" class="site-footer__top-link">{SITE_CONTENT.footer.backToTopLabel} &uarr;</a>
     </div>
   </div>
 </footer>

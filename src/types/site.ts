@@ -37,24 +37,17 @@ export interface SiteContent {
     closeMenuLabel: string;
     bookingMenuLabel: string;
     primaryNavigation: SiteNavigationItem[];
-    chapterNavigation: SiteNavigationItem[];
     expandedNavigation: SiteNavigationItem[];
-  };
-  hero: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    actionLabel: string;
-    slidesLabel: string;
-    slides: ImageSlide[];
-    locationLabel: string;
   };
   lodge: {
     eyebrow: string;
     title: string;
     description: string;
     stats: { value: string; label: string }[];
-    image: { src: string; alt: string; caption: string };
+    gallery: {
+      label: string;
+      images: ImageSlide[];
+    };
   };
   accommodation: {
     eyebrow: string;

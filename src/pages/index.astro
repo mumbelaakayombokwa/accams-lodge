@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ResortHeader from "../components/ResortHeader.astro";
-import ResortHero from "../components/ResortHero.astro";
+import ImageSlideshow from "../components/ImageSlideshow.astro";
 import EditorialSection from "../components/EditorialSection.astro";
 import RoomsSection from "../components/RoomsSection.astro";
 import LocationMarquee from "../components/LocationMarquee.astro";
@@ -21,21 +21,22 @@ const lodge = SITE_CONTENT.lodge;
 ---
 
 <BaseLayout title="Acamms Lodge Limited | Lusaka, Mongu and Kalabo">
+  <ResortHeader />
   <main>
-    <ResortHeader />
-    <ResortHero {...SITE_CONTENT.hero} />
-
-    <span id="chapter-nav-sentinel" class="chapter-nav-sentinel" aria-hidden="true"></span>
-    <div class="chapter-nav sticky z-30 border-b border-stone-200/70">
-      <nav class="mx-auto flex max-w-[1500px] items-center justify-between gap-3 overflow-x-auto px-5 py-3 sm:px-8 lg:px-12" aria-label="Explore the lodge">
-        {SITE_CONTENT.header.chapterNavigation.map((item) => <a href={item.href} class="chapter-link"><span>{item.number}</span>{item.label}</a>)}
-      </nav>
-    </div>
-
     <section id="lodge" class="bg-[#FAF8F4] py-16 sm:py-24 lg:py-32">
-      <div class="mx-auto grid max-w-[1500px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
-        <div class="reveal motion-image-frame relative lg:col-span-7" data-scroll-frame data-scroll-motion="featured"><img data-image-reveal data-scroll-image src={lodge.image.src} alt={lodge.image.alt} class="h-[340px] w-full object-cover sm:h-[520px]" loading="lazy"/><span class="image-caption">{lodge.image.caption}</span></div>
-        <div class="section-heading reveal lg:col-span-5 lg:pl-4"><span class="section-number">I</span><div><p class="eyebrow">{lodge.eyebrow}</p><h2>{lodge.title}</h2><p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">{lodge.description}</p><div class="mt-9 grid grid-cols-2 gap-5 border-t border-stone-300 pt-5">{lodge.stats.map((stat) => <div><strong class="block font-display text-2xl font-medium text-[#12372A]">{stat.value}</strong><span class="mt-1 block text-[9px] font-semibold uppercase tracking-[.18em] text-stone-500">{stat.label}</span></div>)}</div></div></div>
+      <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+        <div class="section-heading reveal">
+          <span class="section-number">I</span>
+          <div>
+            <p class="eyebrow">{lodge.eyebrow}</p>
+            <h1>{lodge.title}</h1>
+            <p class="mt-6 max-w-3xl text-sm leading-7 text-stone-600">{lodge.description}</p>
+          </div>
+        </div>
+        <ImageSlideshow images={lodge.gallery.images} label={lodge.gallery.label} />
+        <dl class="mt-8 grid max-w-xl grid-cols-2 gap-5 border-y border-stone-300 py-5">
+          {lodge.stats.map((stat) => <div><dt class="text-[9px] font-semibold uppercase tracking-[.18em] text-stone-500">{stat.label}</dt><dd class="mt-1 font-display text-2xl font-medium text-[#12372A]">{stat.value}</dd></div>)}
+        </dl>
       </div>
     </section>
 
