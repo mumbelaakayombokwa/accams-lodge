@@ -33,7 +33,7 @@ const lodge = SITE_CONTENT.lodge;
 
     <section id="lodge" class="bg-[#FAF8F4] py-16 sm:py-24 lg:py-32">
       <div class="mx-auto grid max-w-[1500px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
-        <div class="reveal motion-image-frame relative lg:col-span-7" data-scroll-frame data-scroll-motion="featured"><img data-image-reveal data-scroll-image src={lodge.image.src} alt={lodge.image.alt} class="h-[340px] w-full object-cover sm:h-[520px]" loading="lazy"/><span class="image-caption">{lodge.image.caption}</span></div>
+        <div class="reveal motion-image-frame relative lg:col-span-7" data-scroll-frame data-scroll-motion="featured"><img data-scroll-image src={lodge.image.src} alt={lodge.image.alt} class="h-[340px] w-full object-cover sm:h-[520px]" loading="lazy"/><span class="image-caption">{lodge.image.caption}</span></div>
         <div class="section-heading reveal lg:col-span-5 lg:pl-4"><span class="section-number">I</span><div><p class="eyebrow">{lodge.eyebrow}</p><h2>{lodge.title}</h2><p class="mt-6 max-w-lg text-sm leading-7 text-stone-600">{lodge.description}</p><div class="mt-9 grid grid-cols-2 gap-5 border-t border-stone-300 pt-5">{lodge.stats.map((stat) => <div><strong class="block font-display text-2xl font-medium text-[#12372A]">{stat.value}</strong><span class="mt-1 block text-[9px] font-semibold uppercase tracking-[.18em] text-stone-500">{stat.label}</span></div>)}</div></div></div>
       </div>
     </section>
@@ -152,8 +152,6 @@ const lodge = SITE_CONTENT.lodge;
   .stay-card[hidden] { display: none; }
   .stay-image-link { position: relative; display: block; aspect-ratio: 1.5; overflow: hidden; background: #d8d4cb; }
   .stay-image-link img { width: 100%; height: 100%; object-fit: cover; }
-  .stay-card.is-visible .stay-image-link [data-image-reveal] { transform: scale(1); }
-  .stay-card:hover .stay-image-link [data-image-reveal] { transform: scale(1.045); }
   .stay-index, .stay-price { position: absolute; bottom: .8rem; color: white; text-shadow: 0 1px 8px #0008; }
   .stay-index { left: .9rem; font-family: Georgia,serif; font-size: 1.3rem; }
   .stay-price { right: .9rem; font-size: .8rem; font-weight: 700; }
@@ -164,7 +162,6 @@ const lodge = SITE_CONTENT.lodge;
   .light-link { border-color: #ffffff80; color: white; }
   .feature-tile { position: relative; min-height: 390px; overflow: hidden; background: #30453a; }
   .feature-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .75; }
-  .feature-tile.reveal:hover > [data-image-reveal] { transform: scale(1.04); }
   .feature-tile::after { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg,#0c241bd9,transparent 75%); }
   .feature-tile > div { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; padding: 1.5rem; }
   .feature-tile h3, .event-panel h3 { margin-top: .35rem; font-family: "Playfair Display",Georgia,serif; font-size: clamp(1.8rem,3vw,2.7rem); line-height: 1.05; }
