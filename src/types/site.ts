@@ -41,9 +41,13 @@ export interface SiteContent {
     expandedNavigation: SiteNavigationItem[];
   };
   hero: {
-    welcomeImage: ImageSlide;
+    eyebrow: string;
+    title: string;
+    description: string;
+    actionLabel: string;
     slidesLabel: string;
     slides: ImageSlide[];
+    locationLabel: string;
   };
   lodge: {
     eyebrow: string;

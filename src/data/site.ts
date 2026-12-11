@@ -3,10 +3,6 @@ import type { SiteContent, SocialProfile } from "../types/site";
 const RECEPTION_HOURS = "6 AM–9 PM";
 const CHECK_IN_TIME = "2 PM–11:30 PM";
 const CHECK_OUT_TIME = "11 AM";
-const LODGE_ENTRANCE_IMAGE = {
-  src: "/images/acamms-entrance.jpg",
-  alt: "Landscaped entrance and parking at Acamms Lodge in Roma, Lusaka",
-};
 
 export const SITE_CONTENT = {
   eventTypes: [
@@ -68,7 +64,11 @@ export const SITE_CONTENT = {
     ],
   },
   hero: {
-    welcomeImage: LODGE_ENTRANCE_IMAGE,
+    eyebrow: "Family-owned hospitality",
+    title: "A warm welcome in Zambia.",
+    description:
+      "Discover Acamms Lodge in Lusaka, Mongu, and Kalabo. Contact reception for accommodation, dining, and event enquiries.",
+    actionLabel: "Ask about a stay",
     slidesLabel: "Acamms Lodge photo gallery",
     slides: [
       {
@@ -120,6 +120,7 @@ export const SITE_CONTENT = {
         description: "Contact reception for directions to your chosen Acamms location.",
       },
     ],
+    locationLabel: "Lusaka · Mongu · Kalabo",
   },
   lodge: {
     eyebrow: "Acamms Lodge Limited",
@@ -131,7 +132,8 @@ export const SITE_CONTENT = {
       { value: RECEPTION_HOURS, label: "Daily reception hours" },
     ],
     image: {
-      ...LODGE_ENTRANCE_IMAGE,
+      src: "/images/acamms-entrance.jpg",
+      alt: "Landscaped entrance and parking at Acamms Lodge in Roma, Lusaka",
       caption: "Acamms Lodge · Roma, Lusaka",
     },
   },
