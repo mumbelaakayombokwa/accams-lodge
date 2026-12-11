@@ -3,7 +3,7 @@ import type { Branch, BranchKey } from "../types/lodging";
 /** Keep location identity and ordering in one place for every location selector. */
 export const BRANCH_ORDER = ["lusaka", "mongu", "kalabo"] as const satisfies readonly BranchKey[];
 
-export const BRANCHES = {
+export const BRANCHES: Record<BranchKey, Branch> = {
   lusaka: {
     key: "lusaka",
     name: "Lusaka",
@@ -21,4 +21,4 @@ export const BRANCHES = {
     name: "Kalabo",
     locationNote: "Contact reception for directions and location details.",
   },
-} satisfies Record<BranchKey, Branch>;
+};
