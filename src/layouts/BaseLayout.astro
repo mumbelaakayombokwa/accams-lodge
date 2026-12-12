@@ -1,14 +1,15 @@
 ---
 import "../styles/site.css";
 import "../styles/motion.css";
+import { SITE_CONTENT } from "../data/site";
 
 interface Props {
   title?: string;
   description?: string;
 }
 const {
-  title = "Acamms Lodge Limited | Lusaka, Mongu and Kalabo",
-  description = "A family-owned lodge with locations in Lusaka, Mongu, and Kalabo. Contact Acamms Lodge reception for accommodation and event enquiries.",
+  title = `${SITE_CONTENT.brand.name} | Lusaka, Mongu and Kalabo`,
+  description = `A family-owned lodge with locations in Lusaka, Mongu, and Kalabo. Contact ${SITE_CONTENT.brand.name} reception for accommodation and event enquiries.`,
 } = Astro.props;
 ---
 

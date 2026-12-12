@@ -3,6 +3,7 @@ import type { SiteContent, SocialProfile } from "../types/site";
 const RECEPTION_HOURS = "6 AM–9 PM";
 const CHECK_IN_TIME = "2 PM–11:30 PM";
 const CHECK_OUT_TIME = "11 AM";
+const BRAND_NAME = "ACAMM'S LODGE & GARDENS";
 
 export const SITE_CONTENT = {
   eventTypes: [
@@ -17,9 +18,8 @@ export const SITE_CONTENT = {
     "Other",
   ],
   brand: {
-    name: "Acamms Lodge",
-    tagline: "Limited",
-    accessibleName: "Acamms Lodge home",
+    name: BRAND_NAME,
+    accessibleName: `${BRAND_NAME} home`,
     logo: "/images/acamm-logo.png",
   },
   contact: {
@@ -56,16 +56,16 @@ export const SITE_CONTENT = {
     ],
   },
   lodge: {
-    eyebrow: "Acamms Lodge Limited",
+    eyebrow: BRAND_NAME,
     title: "A family-owned lodge in Roma.",
     description:
-      "Explore the lodge through this gallery. Acamms Lodge is set in the quiet surroundings of Roma, about a 10-minute drive from Arcades and Manda Hill malls, with locations in Lusaka, Mongu, and Kalabo.",
+      `Explore the lodge through this gallery. ${BRAND_NAME} is set in the quiet surroundings of Roma, about a 10-minute drive from Arcades and Manda Hill malls, with locations in Lusaka, Mongu, and Kalabo.`,
     stats: [
       { value: "03", label: "Lodge locations" },
       { value: RECEPTION_HOURS, label: "Daily reception hours" },
     ],
     gallery: {
-      label: "Acamms Lodge photo gallery",
+      label: `${BRAND_NAME} photo gallery`,
       images: [
         {
           src: "/images/reference/accommodation-room.jpg",
@@ -93,7 +93,7 @@ export const SITE_CONTENT = {
         },
         {
           src: "/images/acamms-conference.jpg",
-          alt: "Conference room at Acamms Lodge in Roma, Lusaka",
+          alt: `Conference room at ${BRAND_NAME} in Roma, Lusaka`,
           label: "Meetings",
           description: "The Roma lodge has an executive conference room.",
         },
@@ -159,7 +159,7 @@ export const SITE_CONTENT = {
     eyebrow: "Food & hospitality",
     title: "Restaurant, bar & catering.",
     description:
-      "Acamms Lodge offers restaurant and bar service, along with outside catering. Contact reception for menus, quotations, and availability at your chosen location.",
+      `${BRAND_NAME} offers restaurant and bar service, along with outside catering. Contact reception for menus, quotations, and availability at your chosen location.`,
     services: ["Restaurant", "Bar", "Outside catering"],
     contactLabel: "Ask reception",
     image: {
@@ -181,7 +181,7 @@ export const SITE_CONTENT = {
         actionLabel: "Enquire about a meeting",
         image: {
           src: "/images/acamms-conference.jpg",
-          alt: "Conference room at Acamms Lodge in Roma, Lusaka",
+          alt: `Conference room at ${BRAND_NAME} in Roma, Lusaka`,
         },
       },
       {
@@ -220,11 +220,11 @@ export const SOCIAL_PROFILES = [
   {
     platform: "tiktok",
     href: "https://www.tiktok.com/@acamms.lodge",
-    label: "Acamms Lodge on TikTok",
+    label: `${BRAND_NAME} on TikTok`,
   },
   {
     platform: "facebook",
     href: "https://web.facebook.com/p/Acamms-lodge-and-gardens-zambia-61592244339130/",
-    label: "Acamms Lodge on Facebook",
+    label: `${BRAND_NAME} on Facebook`,
   },
 ] satisfies SocialProfile[];

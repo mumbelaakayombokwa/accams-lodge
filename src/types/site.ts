@@ -18,7 +18,6 @@ export interface SiteContent {
   eventTypes: readonly string[];
   brand: {
     name: string;
-    tagline: string;
     accessibleName: string;
     logo: string;
   };

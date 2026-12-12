@@ -21,7 +21,6 @@ const phoneHref = `tel:${contact.receptionPhone.replace(/\s/g, "")}`;
         <img src={SITE_CONTENT.brand.logo} alt="" loading="lazy" />
         <span>
           <span class="site-footer__brand-name block">{SITE_CONTENT.brand.name}</span>
-          <span class="site-footer__brand-tagline block">{SITE_CONTENT.brand.tagline}</span>
         </span>
       </a>
       <p class="site-footer__summary">A family-owned lodge with locations in Lusaka, Mongu, and Kalabo. Contact reception for accommodation, dining, and event enquiries.</p>
@@ -59,7 +58,7 @@ const phoneHref = `tel:${contact.receptionPhone.replace(/\s/g, "")}`;
 
   <div class="site-footer__bottom">
     <div class="site-footer__bottom-inner mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-      <span>&copy; {year} {SITE_CONTENT.brand.name} {SITE_CONTENT.brand.tagline}</span>
+      <span>&copy; {year} {SITE_CONTENT.brand.name}</span>
       <span>{branches.map((branch) => branch.name).join(" / ")}</span>
       <a href="/#lodge" class="site-footer__top-link">{SITE_CONTENT.footer.backToTopLabel} &uarr;</a>
     </div>
