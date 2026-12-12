@@ -1,0 +1,47 @@
+---
+import EditorialSection from "./EditorialSection.astro";
+import { SITE_CONTENT } from "../data/site";
+import type { Branch } from "../types/lodging";
+
+interface Props {
+  branches: Branch[];
+}
+
+const { branches } = Astro.props;
+const { contact } = SITE_CONTENT;
+const phoneHref = `tel:${contact.receptionPhone.replace(/\s/g, "")}`;
+---
+
+<EditorialSection id="info" number="VI" eyebrow="Find us in Zambia" title="Three places to arrive." class="bg-[#FAF8F4] py-16 sm:py-24">
+  <div class="grid gap-4 md:grid-cols-3">
+    {branches.map((branch, index) => (
+      <article class="location-card reveal flex flex-col" data-location={branch.key}>
+        <span class="eyebrow">0{index + 1} / Acamms Lodge</span>
+        <h3 class="mt-3 font-display text-3xl text-[#12372A]">{branch.name}</h3>
+        <p class="mt-3 min-h-12 text-sm leading-6 text-stone-600">{branch.address ?? branch.locationNote}</p>
+        {branch.address && <p class="mt-2 text-sm leading-6 text-stone-500">{branch.locationNote}</p>}
+        <button type="button" data-book-branch={branch.key} class="text-link mt-auto pt-6">Enquire about a stay <span aria-hidden="true">&rarr;</span></button>
+      </article>
+    ))}
+  </div>
+
+  <aside class="location-contact-strip mt-8 reveal" aria-label="Reception contact information">
+    <div class="location-contact-intro">
+      <p class="eyebrow">Talk to reception</p>
+      <p class="mt-2 font-display text-2xl leading-tight">We can help you plan your arrival.</p>
+    </div>
+    <div class="location-contact-detail">
+      <span>Call reception</span>
+      <a href={phoneHref}>{contact.receptionPhone}</a>
+    </div>
+    <div class="location-contact-detail">
+      <span>Email</span>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </div>
+    <div class="location-contact-detail">
+      <span>Reception hours</span>
+      <p>{contact.receptionHours}</p>
+    </div>
+    <a class="location-contact-action" href={`https://wa.me/${contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer">WhatsApp reception <span aria-hidden="true">&rarr;</span></a>
+  </aside>
+</EditorialSection>

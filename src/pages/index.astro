@@ -2,8 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ResortHeader from "../components/ResortHeader.astro";
 import ImageSlideshow from "../components/ImageSlideshow.astro";
-import EditorialSection from "../components/EditorialSection.astro";
 import RoomsSection from "../components/RoomsSection.astro";
+import LocationsSection from "../components/LocationsSection.astro";
 import LocationMarquee from "../components/LocationMarquee.astro";
 import SlowDownSection from "../components/SlowDownSection.astro";
 import GatherAroundTheTableSection from "../components/GatherAroundTheTableSection.astro";
@@ -16,7 +16,6 @@ import { SITE_CONTENT } from "../data/site";
 import type { Branch } from "../types/lodging";
 
 const branches: Branch[] = BRANCH_ORDER.map((key) => BRANCHES[key]);
-const initialBranch = BRANCH_ORDER[0];
 const lodge = SITE_CONTENT.lodge;
 ---
 
@@ -41,19 +40,13 @@ const lodge = SITE_CONTENT.lodge;
     </section>
 
     <LocationMarquee branches={branches} />
-    <RoomsSection branches={branches} initialBranch={initialBranch} />
+    <RoomsSection />
     <SlowDownSection />
     <GatherAroundTheTableSection />
 
-    <BringEveryoneTogetherSection />
+    <BringEveryoneTogetherSection branches={branches} />
 
-    <EditorialSection id="info" number="VI" eyebrow="Find us in Zambia" title="Three places to arrive." class="bg-[#FAF8F4] py-16 sm:py-24">
-      <div class="grid gap-4 md:grid-cols-3">{branches.map((branch, index) => <article class="location-card reveal" data-location={branch.key}><span class="eyebrow">0{index + 1} / Acamms Lodge</span><h3 class="mt-3 font-display text-3xl text-[#12372A]">{branch.name}</h3><p class="mt-3 min-h-12 text-sm leading-6 text-stone-600">{branch.address ?? branch.locationNote}</p><a class="location-phone" href={`https://wa.me/${SITE_CONTENT.contact.whatsappNumber}`} target="_blank" rel="noopener noreferrer">{SITE_CONTENT.contact.receptionPhone}</a><button type="button" data-select-branch={branch.key} class="text-link mt-5">Explore this location</button></article>)}</div>
-      <div class="mt-8 grid gap-6 border-t border-stone-300 pt-8 lg:grid-cols-2">
-        <form id="event-form" class="grid gap-3 sm:grid-cols-2"><h3 class="font-display text-2xl text-[#12372A] sm:col-span-2">Plan an occasion</h3><label class="field-label">Your name<input id="event-name" required class="editorial-input" placeholder="Name or organization"/></label><label class="field-label">Event type<select id="event-type" class="editorial-input">{SITE_CONTENT.eventTypes.map((eventType) => <option>{eventType}</option>)}</select></label><label class="field-label">Guests<input id="event-guests" type="number" class="editorial-input" placeholder="Number of guests"/></label><label class="field-label">Preferred date<input id="event-date" type="date" class="editorial-input"/></label><button class="rounded-full bg-[#12372A] px-6 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white sm:col-span-2">Send event enquiry</button></form>
-        <div class="flex flex-col justify-between bg-[#12372A] p-6 text-white sm:p-9"><div><p class="eyebrow text-amber-200">Contact reception</p><p class="mt-4 max-w-sm font-display text-3xl leading-snug">We are happy to help with your enquiry.</p><a class="mt-4 inline-block text-sm text-white/85 underline underline-offset-4" href={`mailto:${SITE_CONTENT.contact.email}`}>{SITE_CONTENT.contact.email}</a><p class="mt-2 text-sm text-white/70">{SITE_CONTENT.contact.receptionHours}</p><p class="mt-2 text-sm text-white/70">{SITE_CONTENT.accommodation.bookingNote}</p><ul class="mt-3 space-y-1 text-xs leading-5 text-white/65">{SITE_CONTENT.contact.stayNotes.map((note) => <li>{note}</li>)}</ul></div><div class="mt-8"><label for="footer-branch" class="eyebrow">Choose a location</label><select id="footer-branch" class="editorial-select mt-3">{branches.map((branch) => <option value={branch.key}>{branch.name}</option>)}</select><button id="contact-branch" class="light-link mt-4">WhatsApp reception</button></div></div>
-      </div>
-    </EditorialSection>
+    <LocationsSection branches={branches} />
 
     <ReviewsSection />
   </main>

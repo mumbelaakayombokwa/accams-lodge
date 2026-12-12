@@ -55,6 +55,7 @@ export interface SiteContent {
     description: string;
     bookingNote: string;
     amenities: readonly string[];
+    image: { src: string; alt: string };
   };
   residentFacilities: {
     eyebrow: string;

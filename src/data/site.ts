@@ -120,11 +120,15 @@ export const SITE_CONTENT = {
   },
   accommodation: {
     eyebrow: "Stay with us",
-    title: "Air-conditioned accommodation.",
+    title: "A comfortable place to settle in.",
     description:
-      "Acamms Lodge offers air-conditioned accommodation. Contact reception to confirm room availability and current rates for your chosen location.",
+      "Each stay includes air-conditioned accommodation. Speak with reception to confirm room availability and current rates at your chosen location.",
     bookingNote: `Check-in: ${CHECK_IN_TIME} · Check-out: ${CHECK_OUT_TIME}`,
     amenities: ["Private bathroom", "Refrigerator", "Free toiletries", "LCD TV", "Daily housekeeping"],
+    image: {
+      src: "/images/hero-room.jpg",
+      alt: "Guest room with a double bed, seating area, and balcony doors",
+    },
   },
   residentFacilities: {
     eyebrow: "For lodge residents",
