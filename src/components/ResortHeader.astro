@@ -15,6 +15,7 @@ const { brand, header, contact } = SITE_CONTENT;
       <img src={brand.logo} alt="" />
       <span class="site-header__brand-copy">
         <span id="brand-name" class="site-header__brand-name">{brand.name}</span>
+        <span id="brand-tagline" class="site-header__brand-tagline">{brand.tagline}</span>
       </span>
     </a>
 
@@ -36,7 +37,7 @@ const { brand, header, contact } = SITE_CONTENT;
 
       <aside class="site-menu__contact">
         <div class="site-menu__contact-image">
-          <img src="/images/acamms-reception.jpg" alt={`${brand.name} reception in Roma, Lusaka`} loading="lazy" />
+          <img src="/images/acamms-reception.jpg" alt={`${brand.fullName} reception in Roma, Lusaka`} loading="lazy" />
         </div>
         <div class="site-menu__contact-copy">
           <p class="site-menu__contact-label">{contact.receptionHours}</p>
@@ -48,7 +49,7 @@ const { brand, header, contact } = SITE_CONTENT;
     </div>
 
     <div class="site-menu__foot">
-      <span>{brand.name}</span>
+      <span>{brand.fullName}</span>
       <span>Lusaka · Mongu · Kalabo</span>
     </div>
   </nav>

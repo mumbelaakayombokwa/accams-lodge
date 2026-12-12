@@ -3,7 +3,9 @@ import type { SiteContent, SocialProfile } from "../types/site";
 const RECEPTION_HOURS = "6 AM–9 PM";
 const CHECK_IN_TIME = "2 PM–11:30 PM";
 const CHECK_OUT_TIME = "11 AM";
-const BRAND_NAME = "ACAMM'S LODGE & GARDENS";
+const BRAND_PRIMARY = "ACAMM'S LODGE";
+const BRAND_TAGLINE = "& GARDENS";
+const BRAND_NAME = `${BRAND_PRIMARY} ${BRAND_TAGLINE}`;
 
 export const SITE_CONTENT = {
   eventTypes: [
@@ -18,7 +20,9 @@ export const SITE_CONTENT = {
     "Other",
   ],
   brand: {
-    name: BRAND_NAME,
+    name: BRAND_PRIMARY,
+    tagline: BRAND_TAGLINE,
+    fullName: BRAND_NAME,
     accessibleName: `${BRAND_NAME} home`,
     logo: "/images/acamm-logo.png",
   },

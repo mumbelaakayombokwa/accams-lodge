@@ -20,15 +20,15 @@ const { branch } = Astro.props;
 const contact = SITE_CONTENT.contact;
 const accommodation = SITE_CONTENT.accommodation;
 const allBranches = BRANCH_ORDER.map((key) => BRANCHES[key]);
-const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(`Hello ${SITE_CONTENT.brand.name} (${branch.name}), I would like to ask about accommodation availability and rates.`)}`;
+const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(`Hello ${SITE_CONTENT.brand.fullName} (${branch.name}), I would like to ask about accommodation availability and rates.`)}`;
 ---
 
-<BaseLayout title={`${branch.name} | ${SITE_CONTENT.brand.name}`}>
+<BaseLayout title={`${branch.name} | ${SITE_CONTENT.brand.fullName}`}>
   <header class="branch-page-header">
     <div class="branch-page-header__inner mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
       <a href="/" class="branch-page-brand" aria-label={SITE_CONTENT.brand.accessibleName}>
         <img src={SITE_CONTENT.brand.logo} alt="" />
-        <span>{SITE_CONTENT.brand.name}</span>
+        <span>{SITE_CONTENT.brand.name}<small>{SITE_CONTENT.brand.tagline}</small></span>
       </a>
       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="button-primary branch-page-contact">WhatsApp reception <span aria-hidden="true">&nearr;</span></a>
     </div>
@@ -36,11 +36,11 @@ const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICom
 
   <main class="branch-page-main mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
     <section class="branch-page-hero">
-      <nav aria-label="Breadcrumb" class="branch-page-breadcrumb"><a href="/">{SITE_CONTENT.brand.name}</a><span aria-hidden="true">/</span><span>{branch.name}</span></nav>
+      <nav aria-label="Breadcrumb" class="branch-page-breadcrumb"><a href="/">{SITE_CONTENT.brand.fullName}</a><span aria-hidden="true">/</span><span>{branch.name}</span></nav>
       <div class="branch-page-intro">
         <div>
           <p class="eyebrow">Our locations / {branch.name}</p>
-          <h1>{SITE_CONTENT.brand.name} in {branch.name}.</h1>
+          <h1>{SITE_CONTENT.brand.fullName} in {branch.name}.</h1>
         </div>
         <div class="branch-page-location-copy">
           <p class="branch-page-address">{branch.address ?? branch.locationNote}</p>

@@ -73,7 +73,7 @@ getRequiredElement<HTMLFormElement>("booking-form").addEventListener("submit", (
   const branch = BRANCHES[branchKey];
   const checkIn = getRequiredElement<HTMLInputElement>("booking-date").value;
   const message = [
-    `Hello ${SITE_CONTENT.brand.name} (${branch.name}),`,
+    `Hello ${SITE_CONTENT.brand.fullName} (${branch.name}),`,
     "I would like to enquire about accommodation availability and current rates.",
     `Check-in: ${checkIn}`,
   ].join("\n");
@@ -101,7 +101,7 @@ getRequiredElement<HTMLFormElement>("event-form").addEventListener("submit", (ev
   const guests = getRequiredElement<HTMLInputElement>("event-guests").value || "Not specified";
   const date = getRequiredElement<HTMLInputElement>("event-date").value || "Flexible";
   const message = [
-    `Hello ${SITE_CONTENT.brand.name} (${branch.name}),`,
+    `Hello ${SITE_CONTENT.brand.fullName} (${branch.name}),`,
     `Event enquiry: ${getRequiredElement<HTMLSelectElement>("event-type").value}`,
     `Name: ${getRequiredElement<HTMLInputElement>("event-name").value}`,
     `Guests: ${guests}`,
