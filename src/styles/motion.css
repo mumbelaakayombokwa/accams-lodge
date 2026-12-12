@@ -1,7 +1,7 @@
 :root {
   --motion-ease: cubic-bezier(.22,.61,.36,1);
   --motion-reveal-duration: 680ms;
-  --motion-image-duration: 820ms;
+  --motion-image-duration: 1300ms;
   --motion-reveal-distance: 16px;
   --motion-stagger-step: 80ms;
 }
@@ -34,11 +34,11 @@
 }
 
 [data-image-reveal] {
-  transform: scale(1.04);
+  transform: scale(1.08);
   transition: transform var(--motion-image-duration) var(--motion-ease);
 }
 
-.reveal.is-visible [data-image-reveal] {
+[data-image-reveal].is-image-visible {
   transform: scale(1);
 }
 

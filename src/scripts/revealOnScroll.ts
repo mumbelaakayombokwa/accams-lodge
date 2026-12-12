@@ -1,5 +1,6 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const observedRevealElements = new WeakSet<HTMLElement>();
+const observedImageReveals = new WeakSet<HTMLElement>();
 const smallScreen = window.matchMedia("(max-width: 639px)");
 type ScrollMotionPresetName = "subtle" | "standard" | "featured";
 
@@ -47,6 +48,26 @@ const revealObserver = typeof IntersectionObserver === "undefined"
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
 
+const imageRevealObserver = typeof IntersectionObserver === "undefined"
+  ? null
+  : new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement) || entry.target.getClientRects().length === 0) return;
+
+        const image = entry.target;
+        imageRevealObserver?.unobserve(image);
+
+        const revealImage = (): void => image.classList.add("is-image-visible");
+        if (image instanceof HTMLImageElement && !image.complete) {
+          image.addEventListener("load", revealImage, { once: true });
+          image.addEventListener("error", revealImage, { once: true });
+          return;
+        }
+
+        revealImage();
+      });
+    }, { threshold: 0.01 });
+
 const scrollFrameObserver = typeof IntersectionObserver === "undefined"
   ? null
   : new IntersectionObserver((entries) => {
@@ -87,6 +108,18 @@ function getScrollMotionPreset(frame: HTMLElement): ScrollMotionPreset {
 }
 
 export function observeReveals(root: ParentNode = document): void {
+  root.querySelectorAll<HTMLElement>("[data-image-reveal]").forEach((image) => {
+    if (observedImageReveals.has(image)) return;
+    observedImageReveals.add(image);
+
+    if (prefersReducedMotion.matches || !imageRevealObserver) {
+      image.classList.add("is-image-visible");
+      return;
+    }
+
+    imageRevealObserver.observe(image);
+  });
+
   root.querySelectorAll<HTMLElement>(".reveal").forEach((element) => {
     if (observedRevealElements.has(element)) return;
     observedRevealElements.add(element);

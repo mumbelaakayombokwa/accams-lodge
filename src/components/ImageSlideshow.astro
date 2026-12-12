@@ -13,7 +13,7 @@ const firstImage = images[0];
 <div class="image-gallery" data-image-slideshow role="region" aria-label={label}>
   <div class="image-gallery__track no-scrollbar" data-gallery-track tabindex="0" aria-label="Scroll through lodge photos">
     {images.map((image, index) => (
-      <figure class="gallery-card reveal" data-gallery-card data-scroll-frame data-scroll-motion="subtle">
+      <figure class="gallery-card" data-gallery-card data-scroll-frame data-scroll-motion="subtle">
         <button type="button" class="gallery-card__open" data-gallery-open={index} aria-label={`View photo: ${image.label ?? image.alt}`}>
           <img
             data-image-reveal

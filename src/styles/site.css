@@ -311,9 +311,9 @@ body.menu-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: no
 .image-gallery { position: relative; min-width: 0; }
 .image-gallery__track { display: flex; gap: clamp(.65rem, 1.4vw, 1.25rem); overflow-x: auto; overscroll-behavior-inline: contain; padding: .25rem 0 1rem; scroll-padding-inline: 0; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
 .image-gallery__track:focus-visible { outline-offset: -3px; }
-.gallery-card { position: relative; flex: 0 0 clamp(280px, 44vw, 620px); height: clamp(300px, 42vw, 520px); overflow: hidden; border-radius: .9rem; background: var(--color-surface-raised); scroll-snap-align: start; }
+.gallery-card { position: relative; flex: 0 0 min(84%, 620px); height: clamp(300px, 42vw, 520px); overflow: hidden; border-radius: .9rem; background: var(--color-surface-raised); scroll-snap-align: start; }
 .gallery-card__open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: hidden; padding: 0; background: var(--color-surface-raised); text-align: left; }
-.gallery-card__open img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1100ms var(--ease-editorial), scale 1100ms var(--ease-editorial), filter 700ms var(--ease-editorial); }
+.gallery-card__open img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-image-duration) var(--ease-editorial), scale var(--motion-image-duration) var(--ease-editorial), filter 700ms var(--ease-editorial); }
 .gallery-card__open:hover img, .gallery-card__open:focus-visible img { scale: 1.045; }
 .gallery-card__shade { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(20 19 17 / 72%)); pointer-events: none; }
 .gallery-card__caption { position: absolute; right: 1.1rem; bottom: 1rem; left: 1.1rem; display: flex; align-items: center; gap: .8rem; color: white; font-size: clamp(.72rem, 1vw, .9rem); font-weight: 500; letter-spacing: .04em; pointer-events: none; }
@@ -430,7 +430,7 @@ body.menu-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: no
   .accommodation-visual { min-height: 280px; }
   .accommodation-amenities { grid-template-columns: 1fr; }
   .gallery-lightbox__controls { flex-wrap: wrap; }
-  .gallery-card { flex-basis: min(84vw, 430px); height: clamp(300px, 92vw, 460px); }
+  .gallery-card { height: clamp(300px, 92vw, 460px); }
   .image-gallery__hint { display: none; }
   .image-gallery__progress { width: min(28vw, 8rem); }
   .site-footer__main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -446,7 +446,6 @@ body.menu-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: no
 }
 
 @media (max-width: 420px) {
-  .gallery-card { flex-basis: 86vw; }
   .image-gallery__controls { align-items: flex-start; }
   .site-footer__main { grid-template-columns: 1fr; }
   .site-footer__brand-column { grid-column: auto; }
