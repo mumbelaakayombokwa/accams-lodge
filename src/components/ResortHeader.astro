@@ -28,10 +28,10 @@ const { brand, header, contact } = SITE_CONTENT;
     <div class="site-menu__inner">
       <div class="site-menu__links">
         <button id="menu-book" type="button" class="menu-item text-left">
-          <span>↗</span>{header.bookingMenuLabel}<b aria-hidden="true">↗</b>
+          <span>↗</span><span class="menu-item__label">{header.bookingMenuLabel}</span><b aria-hidden="true">↗</b>
         </button>
         {header.expandedNavigation.map((item) => (
-          <a href={item.href} class="menu-item"><span>{item.number}</span>{item.label}<b aria-hidden="true">↗</b></a>
+          <a href={item.href} class="menu-item"><span>{item.number}</span><span class="menu-item__label">{item.label}</span><b aria-hidden="true">↗</b></a>
         ))}
       </div>
 
