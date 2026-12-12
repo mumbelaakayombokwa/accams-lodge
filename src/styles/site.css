@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
 
 :root {
+  --site-content-gutter: 1.25rem;
   --color-espresso: #1a1917;
   --color-espresso-deep: #141311;
   --color-bronze: #a68a64;
@@ -23,7 +24,11 @@
 }
 
 @media (min-width: 640px) {
-  :root { --site-header-height: 5.5rem; }
+  :root { --site-header-height: 5.5rem; --site-content-gutter: 2rem; }
+}
+
+@media (min-width: 1024px) {
+  :root { --site-content-gutter: 3rem; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -221,8 +226,8 @@ body.menu-open .site-header__action { border-color: var(--color-bronze-dark); ba
 .accommodation-times span { color: var(--color-text-muted); font-size: .55rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .accommodation-times strong { color: var(--color-espresso); font-size: .76rem; font-weight: 500; }
 .accommodation-notes { display: grid; gap: .35rem; margin-top: .9rem; color: var(--color-text-muted); font-size: .62rem; line-height: 1.6; }
-.wellness-image, .dining-image { position: relative; min-width: 0; min-height: 300px; overflow: hidden; border-radius: 1rem; background: var(--color-sand); }
-.wellness-image { width: 100%; min-width: 0; aspect-ratio: 1.22; }
+.wellness-image, .dining-image { position: relative; width: 100%; min-width: 0; max-width: 100%; min-height: 300px; overflow: hidden; border-radius: 1rem; background: var(--color-sand); }
+.wellness-image { aspect-ratio: 1.22; }
 .dining-image { aspect-ratio: 1.38; }
 .wellness-image img, .dining-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .wellness-image figcaption, .dining-image figcaption { position: absolute; right: 1rem; bottom: 1rem; left: 1rem; width: fit-content; max-width: calc(100% - 2rem); border: 1px solid rgb(248 245 240 / 24%); border-radius: 999px; padding: .65rem .85rem; background: rgb(26 25 23 / 70%); color: white; font-size: .6rem; letter-spacing: .05em; backdrop-filter: blur(10px); }
@@ -273,7 +278,7 @@ body.menu-open .site-header__action { border-color: var(--color-bronze-dark); ba
 .location-contact-action { justify-self: end; white-space: nowrap; }
 .site-menu__contact-copy a, .site-footer__contact a, .site-footer__location small, .branch-contact-list a { overflow-wrap: anywhere; }
 #reviews-list > * { min-width: 0; overflow-wrap: anywhere; }
-.modal-shell { position: fixed; z-index: 100; inset: 0; display: grid; place-items: end center; padding: 1rem; background: rgb(20 19 17 / 62%); opacity: 0; pointer-events: none; transition: opacity 300ms ease; backdrop-filter: blur(4px); }
+.modal-shell { position: fixed; z-index: 100; inset: 0; display: grid; place-items: end center; padding: var(--site-content-gutter); background: rgb(20 19 17 / 62%); opacity: 0; pointer-events: none; transition: opacity 300ms ease; backdrop-filter: blur(4px); }
 .modal-shell.is-open { opacity: 1; pointer-events: auto; }
 .dialog-panel { position: relative; width: min(100%, 34rem); min-width: 0; max-height: min(90vh, 45rem); max-height: min(90dvh, 45rem); overflow-y: auto; border: 1px solid var(--color-rule); border-radius: 1.2rem; padding: clamp(1.35rem, 5vw, 2.6rem); background: var(--color-page-surface); transform: translateY(24px); transition: transform 420ms var(--ease-editorial); }
 .dialog-form { margin-top: 1.5rem; }
@@ -289,7 +294,7 @@ body.menu-open .site-header__action { border-color: var(--color-bronze-dark); ba
 .section-heading.reveal.is-visible > div > h1 { opacity: 1; transform: none; transition-delay: 180ms; }
 
 /* Native gallery lightbox and its controls. */
-.gallery-lightbox { width: min(96vw, 1440px); max-width: none; max-height: 94dvh; overflow: auto; border: 1px solid rgb(248 245 240 / 16%); border-radius: 1.1rem; padding: clamp(.75rem, 2vw, 1.25rem); background: var(--color-page-surface); color: var(--color-espresso); }
+.gallery-lightbox { width: min(calc(100vw - var(--site-content-gutter) - var(--site-content-gutter)), 1440px); max-width: none; max-height: 94dvh; overflow: auto; border: 1px solid rgb(248 245 240 / 16%); border-radius: 1.1rem; padding: clamp(.75rem, 2vw, 1.25rem); background: var(--color-page-surface); color: var(--color-espresso); }
 .gallery-lightbox { margin: auto; }
 .gallery-lightbox::backdrop { background: rgb(20 19 17 / 82%); backdrop-filter: blur(7px); }
 .gallery-lightbox__image { display: block; width: 100%; max-height: min(72dvh, 900px); border-radius: .7rem; object-fit: contain; background: var(--color-espresso-deep); }
