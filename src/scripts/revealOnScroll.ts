@@ -48,29 +48,25 @@ const revealObserver = typeof IntersectionObserver === "undefined"
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
 
-function createImageRevealObserver(options: IntersectionObserverInit): IntersectionObserver | null {
-  if (typeof IntersectionObserver === "undefined") return null;
+const imageRevealObserver = typeof IntersectionObserver === "undefined"
+  ? null
+  : new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement) || entry.target.getClientRects().length === 0) return;
 
-  return new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting || !(entry.target instanceof HTMLElement) || entry.target.getClientRects().length === 0) return;
+        const image = entry.target;
+        imageRevealObserver?.unobserve(image);
 
-      const image = entry.target;
-      observer.unobserve(image);
+        const revealImage = (): void => image.classList.add("is-image-visible");
+        if (image instanceof HTMLImageElement && !image.complete) {
+          image.addEventListener("load", revealImage, { once: true });
+          image.addEventListener("error", revealImage, { once: true });
+          return;
+        }
 
-      const revealImage = (): void => image.classList.add("is-image-visible");
-      if (image instanceof HTMLImageElement && !image.complete) {
-        image.addEventListener("load", revealImage, { once: true });
-        image.addEventListener("error", revealImage, { once: true });
-        return;
-      }
-
-      revealImage();
-    });
-  }, options);
-}
-
-const imageRevealObserver = createImageRevealObserver({ threshold: 0.15 });
+        revealImage();
+      });
+    }, { threshold: 0.01 });
 
 const scrollFrameObserver = typeof IntersectionObserver === "undefined"
   ? null
@@ -113,7 +109,6 @@ function getScrollMotionPreset(frame: HTMLElement): ScrollMotionPreset {
 
 export function observeReveals(root: ParentNode = document): void {
   root.querySelectorAll<HTMLElement>("[data-image-reveal]").forEach((image) => {
-    if (image.closest("[data-gallery-track]")) return;
     if (observedImageReveals.has(image)) return;
     observedImageReveals.add(image);
 

@@ -42,10 +42,6 @@
   transform: scale(1);
 }
 
-.image-gallery [data-image-reveal] {
-  transform: scale(1);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;

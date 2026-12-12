@@ -13,15 +13,16 @@ const firstImage = images[0];
 <div class="image-gallery" data-image-slideshow role="region" aria-label={label}>
   <div class="image-gallery__track no-scrollbar" data-gallery-track tabindex="0" aria-label="Scroll through lodge photos">
     {images.map((image, index) => (
-      <figure class="gallery-card" data-gallery-card>
+      <figure class="gallery-card" data-gallery-card data-scroll-frame data-scroll-motion="subtle">
         <button type="button" class="gallery-card__open" data-gallery-open={index} aria-label={`View photo: ${image.label ?? image.alt}`}>
           <img
             data-image-reveal
+            data-scroll-image
             src={image.src}
             alt={image.alt}
             data-description={image.description ?? ""}
             fetchpriority={index === 0 ? "high" : "auto"}
-            loading={index <= 1 ? "eager" : "lazy"}
+            loading={index === 0 ? "eager" : "lazy"}
           />
           <span class="gallery-card__shade" aria-hidden="true"></span>
         </button>
