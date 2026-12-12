@@ -71,7 +71,6 @@ function createImageRevealObserver(options: IntersectionObserverInit): Intersect
 }
 
 const imageRevealObserver = createImageRevealObserver({ threshold: 0.15 });
-const galleryImageRevealObservers = new WeakMap<HTMLElement, IntersectionObserver>();
 
 const scrollFrameObserver = typeof IntersectionObserver === "undefined"
   ? null
@@ -114,23 +113,16 @@ function getScrollMotionPreset(frame: HTMLElement): ScrollMotionPreset {
 
 export function observeReveals(root: ParentNode = document): void {
   root.querySelectorAll<HTMLElement>("[data-image-reveal]").forEach((image) => {
+    if (image.closest("[data-gallery-track]")) return;
     if (observedImageReveals.has(image)) return;
     observedImageReveals.add(image);
 
-    const galleryTrack = image.closest<HTMLElement>("[data-gallery-track]");
-    let observer = imageRevealObserver;
-
-    if (galleryTrack) {
-      observer = galleryImageRevealObservers.get(galleryTrack) ?? createImageRevealObserver({ root: galleryTrack, threshold: 0.6 });
-      if (observer) galleryImageRevealObservers.set(galleryTrack, observer);
-    }
-
-    if (prefersReducedMotion.matches || !observer) {
+    if (prefersReducedMotion.matches || !imageRevealObserver) {
       image.classList.add("is-image-visible");
       return;
     }
 
-    observer.observe(image);
+    imageRevealObserver.observe(image);
   });
 
   root.querySelectorAll<HTMLElement>(".reveal").forEach((element) => {

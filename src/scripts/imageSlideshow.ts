@@ -1,4 +1,25 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const imageMotionStyles = getComputedStyle(document.documentElement);
+const imageMotionDurationValue = imageMotionStyles.getPropertyValue("--motion-image-duration").trim();
+const imageMotionDurationNumber = Number.parseFloat(imageMotionDurationValue) || 1300;
+const imageMotionDuration = imageMotionDurationValue.endsWith("ms") ? imageMotionDurationNumber : imageMotionDurationNumber * 1000;
+const imageMotionEasing = imageMotionStyles.getPropertyValue("--motion-ease").trim() || "cubic-bezier(.22,.61,.36,1)";
+const imageRevealAnimations = new WeakMap<HTMLImageElement, Animation>();
+
+function animateGalleryImage(image: HTMLImageElement): void {
+  if (reducedMotion.matches || typeof image.animate !== "function") return;
+
+  imageRevealAnimations.get(image)?.cancel();
+  const animation = image.animate(
+    [{ transform: "scale(1.08)" }, { transform: "scale(1)" }],
+    { duration: imageMotionDuration, easing: imageMotionEasing, fill: "both" },
+  );
+  imageRevealAnimations.set(image, animation);
+  animation.addEventListener("finish", () => {
+    animation.cancel();
+    if (imageRevealAnimations.get(image) === animation) imageRevealAnimations.delete(image);
+  }, { once: true });
+}
 
 document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((gallery) => {
   const track = gallery.querySelector<HTMLElement>("[data-gallery-track]");
@@ -21,7 +42,10 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
 
   const total = cards.length;
   let activeIndex = 0;
+  let settledIndex = 0;
   let animationFrame: number | null = null;
+  let scrollSettleTimer: number | null = null;
+  let revealRequest = 0;
   let lightboxTrigger: HTMLButtonElement | null = null;
 
   const normalizeIndex = (index: number): number => {
@@ -32,6 +56,37 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
   const warmSlide = (index: number): void => {
     const image = getSlide(index).querySelector<HTMLImageElement>("[data-image-reveal]");
     if (image) image.loading = "eager";
+  };
+  const revealSlide = (index: number): void => {
+    const image = getSlide(index).querySelector<HTMLImageElement>("[data-image-reveal]");
+    if (!image || reducedMotion.matches) return;
+
+    const request = ++revealRequest;
+    const startAnimation = (): void => {
+      if (request !== revealRequest || settledIndex !== index) return;
+      animateGalleryImage(image);
+    };
+
+    if (image.complete) startAnimation();
+    else image.addEventListener("load", startAnimation, { once: true });
+  };
+  const observeInitialSlide = (): void => {
+    const firstImage = getSlide(0).querySelector<HTMLImageElement>("[data-image-reveal]");
+    if (!firstImage || reducedMotion.matches) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      revealSlide(0);
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.target !== firstImage || !entry.isIntersecting) return;
+        observer.unobserve(firstImage);
+        if (settledIndex === 0 && activeIndex === 0) revealSlide(0);
+      });
+    }, { threshold: 0.15 });
+    observer.observe(firstImage);
   };
 
   const updateCounter = (): void => {
@@ -78,6 +133,30 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
     animationFrame = window.requestAnimationFrame(updateActiveIndex);
   };
 
+  const settleActiveSlide = (): void => {
+    if (scrollSettleTimer !== null) {
+      window.clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = null;
+    }
+
+    if (animationFrame !== null) {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+
+    updateActiveIndex();
+    if (activeIndex === settledIndex) return;
+
+    settledIndex = activeIndex;
+    revealSlide(settledIndex);
+  };
+
+  const scheduleSlideSettle = (): void => {
+    scheduleActiveIndexUpdate();
+    if (scrollSettleTimer !== null) window.clearTimeout(scrollSettleTimer);
+    scrollSettleTimer = window.setTimeout(settleActiveSlide, 180);
+  };
+
   const alignTrackTo = (index: number, behavior: ScrollBehavior): void => {
     const target = getSlide(index);
     const horizontalOffset = target.getBoundingClientRect().left - track.getBoundingClientRect().left;
@@ -100,8 +179,15 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
   previousButton?.addEventListener("click", () => goTo(activeIndex - 1));
   nextButton?.addEventListener("click", () => goTo(activeIndex + 1));
   warmSlide(activeIndex + 1);
-  track.addEventListener("scroll", scheduleActiveIndexUpdate, { passive: true });
-  window.addEventListener("resize", scheduleActiveIndexUpdate, { passive: true });
+  track.addEventListener("scroll", scheduleSlideSettle, { passive: true });
+  track.addEventListener("scrollend", settleActiveSlide);
+  window.addEventListener("resize", () => {
+    scheduleActiveIndexUpdate();
+    window.requestAnimationFrame(() => {
+      if (scrollSettleTimer === null) settledIndex = activeIndex;
+    });
+  }, { passive: true });
+  observeInitialSlide();
 
   openButtons.forEach((button) => {
     button.addEventListener("click", () => {
