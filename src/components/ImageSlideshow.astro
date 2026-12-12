@@ -22,7 +22,7 @@ const firstImage = images[0];
             alt={image.alt}
             data-description={image.description ?? ""}
             fetchpriority={index === 0 ? "high" : "auto"}
-            loading={index === 0 ? "eager" : "lazy"}
+            loading={index <= 1 ? "eager" : "lazy"}
           />
           <span class="gallery-card__shade" aria-hidden="true"></span>
         </button>

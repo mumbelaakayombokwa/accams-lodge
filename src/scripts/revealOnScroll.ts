@@ -48,25 +48,30 @@ const revealObserver = typeof IntersectionObserver === "undefined"
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
 
-const imageRevealObserver = typeof IntersectionObserver === "undefined"
-  ? null
-  : new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement) || entry.target.getClientRects().length === 0) return;
+function createImageRevealObserver(options: IntersectionObserverInit): IntersectionObserver | null {
+  if (typeof IntersectionObserver === "undefined") return null;
 
-        const image = entry.target;
-        imageRevealObserver?.unobserve(image);
+  return new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || !(entry.target instanceof HTMLElement) || entry.target.getClientRects().length === 0) return;
 
-        const revealImage = (): void => image.classList.add("is-image-visible");
-        if (image instanceof HTMLImageElement && !image.complete) {
-          image.addEventListener("load", revealImage, { once: true });
-          image.addEventListener("error", revealImage, { once: true });
-          return;
-        }
+      const image = entry.target;
+      observer.unobserve(image);
 
-        revealImage();
-      });
-    }, { threshold: 0.01 });
+      const revealImage = (): void => image.classList.add("is-image-visible");
+      if (image instanceof HTMLImageElement && !image.complete) {
+        image.addEventListener("load", revealImage, { once: true });
+        image.addEventListener("error", revealImage, { once: true });
+        return;
+      }
+
+      revealImage();
+    });
+  }, options);
+}
+
+const imageRevealObserver = createImageRevealObserver({ threshold: 0.15 });
+const galleryImageRevealObservers = new WeakMap<HTMLElement, IntersectionObserver>();
 
 const scrollFrameObserver = typeof IntersectionObserver === "undefined"
   ? null
@@ -112,12 +117,20 @@ export function observeReveals(root: ParentNode = document): void {
     if (observedImageReveals.has(image)) return;
     observedImageReveals.add(image);
 
-    if (prefersReducedMotion.matches || !imageRevealObserver) {
+    const galleryTrack = image.closest<HTMLElement>("[data-gallery-track]");
+    let observer = imageRevealObserver;
+
+    if (galleryTrack) {
+      observer = galleryImageRevealObservers.get(galleryTrack) ?? createImageRevealObserver({ root: galleryTrack, threshold: 0.6 });
+      if (observer) galleryImageRevealObservers.set(galleryTrack, observer);
+    }
+
+    if (prefersReducedMotion.matches || !observer) {
       image.classList.add("is-image-visible");
       return;
     }
 
-    imageRevealObserver.observe(image);
+    observer.observe(image);
   });
 
   root.querySelectorAll<HTMLElement>(".reveal").forEach((element) => {
