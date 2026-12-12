@@ -206,6 +206,7 @@ body.menu-open .site-header__action { border-color: var(--color-bronze-dark); ba
 .eyebrow { color: var(--color-bronze-dark); font-size: .61rem; font-weight: 600; letter-spacing: .22em; line-height: 1.6; text-transform: uppercase; }
 .section-heading-light .eyebrow { color: var(--color-bronze-dark); }
 .accommodation-overview { align-items: stretch; }
+.wellness-layout > * { min-width: 0; }
 .accommodation-visual { position: relative; min-height: 340px; overflow: hidden; border-radius: 1rem; background: var(--color-sand); isolation: isolate; }
 .accommodation-visual img { position: absolute; z-index: -1; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .accommodation-visual figcaption { position: absolute; right: 0; bottom: 0; left: 0; display: grid; gap: .35rem; padding: clamp(1.25rem, 3vw, 2.5rem); background: linear-gradient(transparent, rgb(20 19 17 / 72%)); color: white; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1; }
@@ -220,7 +221,7 @@ body.menu-open .site-header__action { border-color: var(--color-bronze-dark); ba
 .accommodation-times strong { color: var(--color-espresso); font-size: .76rem; font-weight: 500; }
 .accommodation-notes { display: grid; gap: .35rem; margin-top: .9rem; color: var(--color-text-muted); font-size: .62rem; line-height: 1.6; }
 .wellness-image, .dining-image { position: relative; min-height: 300px; overflow: hidden; border-radius: 1rem; background: var(--color-sand); }
-.wellness-image { aspect-ratio: 1.22; }
+.wellness-image { width: 100%; min-width: 0; aspect-ratio: 1.22; }
 .dining-image { aspect-ratio: 1.38; }
 .wellness-image img, .dining-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .wellness-image figcaption, .dining-image figcaption { position: absolute; right: 1rem; bottom: 1rem; left: 1rem; width: fit-content; max-width: calc(100% - 2rem); border: 1px solid rgb(248 245 240 / 24%); border-radius: 999px; padding: .65rem .85rem; background: rgb(26 25 23 / 70%); color: white; font-size: .6rem; letter-spacing: .05em; backdrop-filter: blur(10px); }
@@ -296,8 +297,8 @@ body.menu-open .site-header__action { border-color: var(--color-bronze-dark); ba
 .gallery-lightbox__step:hover { border-color: var(--color-espresso); background: var(--color-espresso); color: white; }
 
 /* Horizontal accommodation gallery: native scrolling on touch, controls on every input. */
-.image-gallery { position: relative; margin-inline: calc(clamp(1rem, 4vw, 3.5rem) * -1); }
-.image-gallery__track { display: flex; gap: clamp(.65rem, 1.4vw, 1.25rem); overflow-x: auto; overscroll-behavior-inline: contain; padding: .25rem clamp(1rem, 4vw, 3.5rem) 1rem; scroll-padding-inline: clamp(1rem, 4vw, 3.5rem); scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.image-gallery { position: relative; min-width: 0; }
+.image-gallery__track { display: flex; gap: clamp(.65rem, 1.4vw, 1.25rem); overflow-x: auto; overscroll-behavior-inline: contain; padding: .25rem 0 1rem; scroll-padding-inline: 0; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
 .image-gallery__track:focus-visible { outline-offset: -3px; }
 .gallery-card { position: relative; flex: 0 0 clamp(280px, 44vw, 620px); height: clamp(300px, 42vw, 520px); overflow: hidden; border-radius: .9rem; background: var(--color-surface-raised); scroll-snap-align: start; }
 .gallery-card__open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: hidden; padding: 0; background: var(--color-surface-raised); text-align: left; }
@@ -308,7 +309,7 @@ body.menu-open .site-header__action { border-color: var(--color-bronze-dark); ba
 .gallery-card__index { color: #e0c9a6; font-size: .62rem; letter-spacing: .12em; }
 .gallery-card__open-mark { display: grid; width: 2rem; height: 2rem; place-items: center; margin-left: auto; border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; font-size: 1rem; transition: background-color 250ms ease, color 250ms ease; }
 .gallery-card__open:hover .gallery-card__open-mark { background: white; color: var(--color-espresso); }
-.image-gallery__controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem clamp(1rem, 4vw, 3.5rem) 0; }
+.image-gallery__controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem 0 0; }
 .image-gallery__status { display: flex; min-width: 0; flex: 1; align-items: center; gap: clamp(.7rem, 2vw, 1.5rem); }
 .image-gallery__counter { flex: 0 0 auto; color: var(--color-espresso); font-size: .62rem; font-weight: 600; letter-spacing: .14em; }
 .image-gallery__progress { position: relative; width: min(18rem, 30vw); height: 1px; overflow: hidden; background: #d8d0c3; }
