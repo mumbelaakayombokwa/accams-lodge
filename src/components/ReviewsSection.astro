@@ -17,21 +17,21 @@
     <div class="mt-8 grid gap-6 border-t border-stone-400/70 pt-7 lg:grid-cols-2 lg:items-start">
       <div id="review-visitor" class="max-w-xl">
         <p class="eyebrow">Your experience matters</p>
-        <h3 class="mt-2 font-display text-2xl text-[#12372A]">Stayed with us? Share your story.</h3>
+        <h3 class="mt-2 font-display text-2xl text-espresso">Stayed with us? Share your story.</h3>
         <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <button type="button" data-auth-open="signup" data-auth-context="review" class="inline-flex items-center gap-2 rounded-full bg-[#12372A] px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white transition hover:bg-[#1b4b38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86D3B]">
+          <button type="button" data-auth-open="signup" data-auth-context="review" class="button-primary">
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg">
               <path d="m12.9 3.1 4 4M3 17l3.8-.8L16.6 6.4a1.4 1.4 0 0 0-2-2L4.8 14.2 3 17Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             Write a review
           </button>
-          <p class="text-sm text-stone-600">Already have an account? <button type="button" data-auth-open="login" data-auth-context="review" class="font-semibold text-[#12372A] underline-offset-4 transition hover:text-[#A65D24] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86D3B]">Sign in</button></p>
+          <p class="text-sm text-stone-600">Already have an account? <button type="button" data-auth-open="login" data-auth-context="review" class="link-accent font-semibold text-espresso underline-offset-4 transition hover:underline">Sign in</button></p>
         </div>
       </div>
 
       <div id="review-member" class="max-w-xl" hidden>
         <p class="eyebrow">Welcome back</p>
-        <p class="mt-2 font-display text-2xl text-[#12372A]">Hello, <span id="review-member-name"></span>.</p>
+        <p class="mt-2 font-display text-2xl text-espresso">Hello, <span id="review-member-name"></span>.</p>
         <p id="review-member-note" class="mt-2 text-sm leading-6 text-stone-600"></p>
         <button id="logout-button" type="button" class="mt-4 text-link">Log out <span aria-hidden="true">&rarr;</span></button>
         <form id="review-form" class="mt-5 grid gap-3" hidden>
@@ -47,7 +47,7 @@
           <label class="field-label" for="review-content">Your review
             <textarea id="review-content" name="content" required minlength="10" maxlength="1200" rows="4" class="editorial-input resize-y" placeholder="Tell us about your stay (10-1200 characters)."></textarea>
           </label>
-          <button class="w-fit rounded-full bg-[#12372A] px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white">Publish review</button>
+          <button class="button-primary w-fit">Publish review</button>
         </form>
       </div>
     </div>

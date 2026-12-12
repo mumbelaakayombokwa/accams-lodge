@@ -82,7 +82,7 @@ function renderReviews(reviews: GuestReview[]): void {
     card.className = "border border-stone-300 bg-[#FAF8F4] p-5 sm:p-6";
 
     const rating = document.createElement("p");
-    rating.className = "text-sm tracking-[.12em] text-[#A65D24]";
+    rating.className = "text-bronze-dark text-sm tracking-[.12em]";
     rating.setAttribute("aria-label", `${review.rating} out of 5 stars`);
     rating.textContent = `${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}`;
 
@@ -91,7 +91,7 @@ function renderReviews(reviews: GuestReview[]): void {
     content.textContent = review.content;
 
     const author = document.createElement("p");
-    author.className = "mt-5 text-[10px] font-bold uppercase tracking-[.14em] text-[#12372A]";
+    author.className = "mt-5 text-espresso text-[10px] font-bold uppercase tracking-[.14em]";
     author.textContent = review.user.displayName;
 
     const date = document.createElement("p");

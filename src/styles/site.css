@@ -1,7 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
 
 :root {
-  --color-lodge-green: #12372a;
   --color-espresso: #1a1917;
   --color-espresso-deep: #141311;
   --color-bronze: #a68a64;
@@ -13,6 +12,8 @@
   --color-text-secondary: #5c574f;
   --color-text-muted: #8c8478;
   --color-rule: #e5dfd5;
+  --color-action-primary: var(--color-espresso);
+  --color-action-hover: var(--color-bronze-dark);
   --site-header-height: 4.75rem;
   --motion-heading-duration: 650ms;
   --motion-heading-distance: 14px;
@@ -39,13 +40,36 @@ body {
 
 body.menu-open, body.modal-open, body.gallery-open { overflow: hidden; }
 ::selection { background: var(--color-bronze); color: white; }
-:focus-visible { outline: 2px solid var(--color-bronze); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-bronze-dark); outline-offset: 3px; }
 .font-display, .font-serif-editorial { font-family: "Cormorant Garamond", Georgia, serif; }
 .font-sans-ui { font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
+.text-espresso { color: var(--color-espresso); }
+.text-bronze-dark { color: var(--color-bronze-dark); }
+.link-accent:hover { color: var(--color-bronze-dark); }
+.button-primary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  border: 1px solid var(--color-action-primary);
+  border-radius: 999px;
+  padding: .75rem 1.1rem;
+  background: var(--color-action-primary);
+  color: var(--color-page-surface);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: border-color 260ms var(--ease-editorial), background-color 260ms var(--ease-editorial), color 260ms var(--ease-editorial), transform 260ms var(--ease-editorial);
+}
+.button-primary:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--color-action-hover); background: var(--color-action-hover); color: white; }
+.button-primary:focus-visible { outline: 2px solid var(--color-bronze-dark); outline-offset: 3px; }
+.button-primary:disabled { cursor: wait; opacity: .6; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .leaflet-container { z-index: 10; font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
-.story-ring { background: linear-gradient(135deg, var(--color-bronze), #d6c4a8 50%, var(--color-lodge-green)); }
 
 /* Compact, centered identity with a stable alabaster surface above the page. */
 .site-header {
@@ -117,26 +141,13 @@ body.menu-open, body.modal-open, body.gallery-open { overflow: hidden; }
   text-transform: uppercase;
 }
 .site-header__action {
-  display: inline-flex;
   min-height: 2.7rem;
-  align-items: center;
   justify-self: end;
-  gap: .55rem;
-  border: 1px solid var(--color-espresso);
-  border-radius: 999px;
   padding: .65rem 1rem;
-  background: var(--color-espresso);
-  color: var(--color-page-surface);
-  font-size: .62rem;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  transition: background-color 300ms var(--ease-editorial), border-color 300ms var(--ease-editorial), color 300ms var(--ease-editorial), transform 300ms var(--ease-editorial);
 }
-.site-header__action:hover { transform: translateY(-1px); border-color: var(--color-bronze); background: var(--color-bronze); color: white; }
 .site-header__action-mark { color: var(--color-bronze); }
 body.menu-open .site-header__menu-toggle, body.menu-open .site-header__brand { color: var(--color-page-surface); }
-body.menu-open .site-header__action { border-color: var(--color-bronze); background: var(--color-bronze); color: white; }
+body.menu-open .site-header__action { border-color: var(--color-bronze-dark); background: var(--color-bronze-dark); color: white; }
 .menu-glyph { display: grid; width: 1.4rem; gap: 5px; }
 .menu-glyph i { display: block; width: 1.35rem; height: 1px; background: currentColor; transition: transform 350ms var(--ease-editorial), width 350ms var(--ease-editorial); }
 .menu-glyph i:last-child { width: .9rem; }
@@ -254,13 +265,14 @@ body.menu-open .site-header__action { border-color: var(--color-bronze); backgro
 .field-label { display: grid; gap: .48rem; color: var(--color-text-secondary); font-size: .62rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
 .location-card { min-height: 100%; border: 1px solid var(--color-rule); border-radius: 1rem; padding: clamp(1.25rem, 2.4vw, 2rem); background: rgb(255 255 255 / 34%); transition: background-color 350ms var(--ease-editorial), border-color 350ms var(--ease-editorial), transform 350ms var(--ease-editorial); }
 .location-card:hover { border-color: #d4c8b4; background: var(--color-surface-raised); transform: translateY(-3px); }
-.location-contact-strip { display: grid; grid-template-columns: 1.15fr 1fr 1.1fr .9fr auto; align-items: center; gap: 1.25rem; border-radius: 1rem; padding: clamp(1.25rem, 2.6vw, 2rem); background: var(--color-lodge-green); color: white; }
-.location-contact-strip .eyebrow { color: #e0c9a6; }
+.location-contact-strip { display: grid; grid-template-columns: 1.15fr 1fr 1.1fr .9fr auto; align-items: center; gap: 1.25rem; border: 1px solid var(--color-rule); border-radius: 1rem; padding: clamp(1.25rem, 2.6vw, 2rem); background: var(--color-surface-raised); color: var(--color-espresso); }
+.location-contact-strip .eyebrow { color: var(--color-bronze-dark); }
 .location-contact-detail { display: grid; min-width: 0; gap: .4rem; }
-.location-contact-detail > span { color: #d6c4a8; font-size: .54rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
-.location-contact-detail > a, .location-contact-detail > p { overflow-wrap: anywhere; color: rgb(255 255 255 / 88%); font-size: .7rem; line-height: 1.55; }
-.location-contact-action { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border: 1px solid rgb(255 255 255 / 36%); border-radius: 999px; padding: .8rem 1rem; color: white; font-size: .56rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; transition: background-color 220ms ease, border-color 220ms ease; }
-.location-contact-action:hover { border-color: var(--color-bronze); background: var(--color-bronze); }
+.location-contact-detail > span { color: var(--color-bronze-dark); font-size: .54rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.location-contact-detail > a, .location-contact-detail > p { overflow-wrap: anywhere; color: var(--color-espresso); font-size: .7rem; line-height: 1.55; }
+.location-contact-detail > a { text-decoration: underline; text-decoration-color: #cfc5b5; text-underline-offset: .2rem; }
+.location-contact-detail > a:hover { color: var(--color-bronze-dark); }
+.location-contact-action { justify-self: end; white-space: nowrap; }
 .modal-shell { position: fixed; z-index: 100; inset: 0; display: grid; place-items: end center; padding: 1rem; background: rgb(20 19 17 / 62%); opacity: 0; pointer-events: none; transition: opacity 300ms ease; backdrop-filter: blur(4px); }
 .modal-shell.is-open { opacity: 1; pointer-events: auto; }
 .dialog-panel { position: relative; width: min(100%, 34rem); max-height: min(90vh, 45rem); max-height: min(90dvh, 45rem); overflow-y: auto; border: 1px solid var(--color-rule); border-radius: 1.2rem; padding: clamp(1.35rem, 5vw, 2.6rem); background: var(--color-page-surface); transform: translateY(24px); transition: transform 420ms var(--ease-editorial); }
@@ -341,8 +353,7 @@ body.menu-open .site-header__action { border-color: var(--color-bronze); backgro
 .branch-page-brand img { width: 2.3rem; height: 2.3rem; object-fit: contain; }
 .branch-page-brand > span { display: flex; flex-direction: column; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.2rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .branch-page-brand small { margin-top: .08rem; color: var(--color-text-muted); font-family: "Plus Jakarta Sans", sans-serif; font-size: .48rem; font-weight: 500; letter-spacing: .18em; }
-.branch-page-contact { display: inline-flex; min-height: 2.7rem; align-items: center; gap: .7rem; border-radius: 999px; padding: .65rem 1rem; background: var(--color-espresso); color: var(--color-page-surface); font-size: .61rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; transition: background-color 220ms ease, transform 220ms var(--ease-editorial); }
-.branch-page-contact:hover { transform: translateY(-1px); background: var(--color-bronze-dark); }
+.branch-page-contact { min-height: 2.7rem; padding: .65rem 1rem; font-size: .61rem; letter-spacing: .12em; }
 .branch-page-main { padding-bottom: clamp(3rem, 8vw, 7rem); }
 .branch-page-hero { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 6vw, 5rem); }
 .branch-page-breadcrumb { display: flex; gap: .75rem; color: var(--color-text-muted); font-size: .6rem; letter-spacing: .13em; text-transform: uppercase; }
