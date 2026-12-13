@@ -7,7 +7,7 @@ Astro serves the lodge website, account pages, review API, and admin review tool
 1. Copy `.env.example` to `.env`.
 2. Set `DATABASE_URL` to a PostgreSQL database URL.
 3. Run `npm ci`.
-4. Apply the committed schema migrations with `npm run db:deploy`.
+4. Sync the Prisma schema to the database with `npm run db:push`.
 5. Run `npm run dev` and open `http://localhost:4321`.
 
 ## Render
@@ -15,15 +15,15 @@ Astro serves the lodge website, account pages, review API, and admin review tool
 The root `render.yaml` configures the Astro project as a Render Web Service:
 
 - Root directory: `.`
-- Build command: `npm ci --include=dev && npm run build && npm run db:deploy`
+- Build command: `npm ci --include=dev && npm run build && npm run db:push`
 - Start command: `npm start`
 - Health check: `/api/health`
 
-Set `DATABASE_URL` to the Render Postgres internal URL in the service environment.
+Set `DATABASE_URL` to the Neon connection URL in the service environment. Prisma `db push` syncs the schema without creating migration files. It is run on each deploy and is not configured to accept data-loss changes automatically.
 
 ## Administrator setup
 
-Sign up for the account that should manage reviews, then promote it explicitly in the Render Postgres console:
+Sign up for the account that should manage reviews, then promote it explicitly in the Postgres console:
 
 ```sql
 UPDATE "User" SET "role" = 'admin' WHERE "email" = 'admin@example.com';
