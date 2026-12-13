@@ -1,0 +1,18 @@
+---
+export const prerender = true;
+
+import AuthPageForm from "../components/AuthPageForm.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_CONTENT } from "../data/site";
+---
+
+<BaseLayout title={"Create account | " + SITE_CONTENT.brand.fullName}>
+  <main class="mx-auto min-h-[70vh] max-w-2xl px-5 py-16 sm:px-8 sm:py-24">
+    <p class="eyebrow">Guest account</p>
+    <h1 class="mt-3 font-display text-4xl text-espresso">Join us.</h1>
+    <p class="mt-3 max-w-xl text-sm leading-7 text-stone-600">Create an account to share a review after your stay.</p>
+    <AuthPageForm mode="signup" />
+    <p class="mt-6 text-sm text-stone-600">Already have an account? <a class="link-accent font-semibold text-espresso underline-offset-4 hover:underline" href="/login">Sign in</a></p>
+    <a class="mt-8 inline-block text-link" href="/">Back to the lodge <span aria-hidden="true">&rarr;</span></a>
+  </main>
+</BaseLayout>

@@ -1,16 +1,40 @@
-# Acamm's Lodge & Gardens — Astro + Cloudflare Starter
+# Acamm's Lodge
 
-## 1. Run Locally in VS Code
-1. Unzip this folder and open it in VS Code (**File -> Open Folder**).
-2. Open the terminal (`Ctrl + ~`).
-3. Run `npm install` (wait for it to finish).
-4. Run `npm run dev` and open `http://localhost:4321` in your browser.
+Astro serves the lodge website, account pages, review API, and admin review tools from one Node service. PostgreSQL access uses Prisma. The existing `server/` directory is retained and is not part of this Astro service.
 
-## 2. Put It Online for Free on Cloudflare Pages
-1. Upload this folder to a free **GitHub** repository.
-2. Sign up at **dash.cloudflare.com** -> **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
-3. Pick your GitHub repo and use these exact settings:
-   - **Framework preset:** Astro
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-4. Click **Save and Deploy** — your site + `/api/quote` API route will be live in ~1 minute!
+## Local development
+
+1. Copy `.env.example` to `.env`.
+2. Set `DATABASE_URL` to a PostgreSQL database URL.
+3. Run `npm ci`.
+4. Apply the committed schema migrations with `npm run db:deploy`.
+5. Run `npm run dev` and open `http://localhost:4321`.
+
+## Render
+
+The root `render.yaml` configures the Astro project as a Render Web Service:
+
+- Root directory: `.`
+- Build command: `npm ci --include=dev && npm run build && npm run db:deploy`
+- Start command: `npm start`
+- Health check: `/api/health`
+
+Set `DATABASE_URL` to the Render Postgres internal URL in the service environment.
+
+## Administrator setup
+
+Sign up for the account that should manage reviews, then promote it explicitly in the Render Postgres console:
+
+```sql
+UPDATE "User" SET "role" = 'admin' WHERE "email" = 'admin@example.com';
+```
+
+Account signup cannot assign a role. The admin page and API check the role stored in PostgreSQL.
+
+## Routes
+
+- `/` and `/[branch]`: prerendered public pages
+- `/login`, `/signup`: account forms
+- `/reviews/new`: signed-in review form
+- `/admin`: review management for administrators
+- `/api/auth/*`, `/api/reviews`, `/api/admin/reviews/*`: server endpoints

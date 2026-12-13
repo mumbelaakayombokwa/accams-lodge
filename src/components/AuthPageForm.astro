@@ -1,0 +1,45 @@
+---
+interface Props {
+  mode: "login" | "signup";
+}
+
+const { mode } = Astro.props;
+const isSignup = mode === "signup";
+---
+
+<form
+  id="auth-page-form"
+  data-endpoint={isSignup ? "/api/auth/signup" : "/api/auth/login"}
+  class="mt-8 grid gap-4"
+>
+  {isSignup && (
+    <label class="field-label" for="account-display-name">
+      Your name
+      <input id="account-display-name" name="displayName" autocomplete="name" required minlength="2" maxlength="80" class="editorial-input" />
+    </label>
+  )}
+  <label class="field-label" for="account-email">
+    Email
+    <input id="account-email" name="email" type="email" autocomplete="email" required maxlength="254" class="editorial-input" />
+  </label>
+  <label class="field-label" for="account-password">
+    Password
+    <input
+      id="account-password"
+      name="password"
+      type="password"
+      autocomplete={isSignup ? "new-password" : "current-password"}
+      required
+      minlength={isSignup ? 10 : undefined}
+      maxlength="128"
+      class="editorial-input"
+    />
+    {isSignup && <span class="font-normal normal-case tracking-normal">At least 10 characters.</span>}
+  </label>
+  <p id="account-form-status" class="text-sm text-stone-600" role="status" aria-live="polite"></p>
+  <button type="submit" class="button-primary w-fit">{isSignup ? "Create account" : "Sign in"}</button>
+</form>
+
+<script>
+  import "../scripts/authPage";
+</script>

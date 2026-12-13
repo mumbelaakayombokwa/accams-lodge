@@ -1,9 +1,8 @@
 import { defineConfig } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
+import node from '@astrojs/node';
 
 export default defineConfig({
-  output: 'static',
-  adapter: cloudflare(),
-  // Authentication sessions live in the Render/Postgres API, not Astro's store.
+  output: 'server',
+  adapter: node({ mode: 'standalone' }),
   session: { driver: 'memory' },
 });

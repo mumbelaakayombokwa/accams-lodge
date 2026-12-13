@@ -4,21 +4,31 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:types && astro build",
+    "build": "prisma generate && npm run check:types && astro build",
     "preview": "astro preview",
-    "check:types": "astro check"
+    "check:types": "astro check",
+    "start": "node ./dist/server/entry.mjs",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^12.0.0",
-    "astro": "^5.0.0"
+    "@astrojs/node": "^9.5.3",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "astro": "^5.0.0",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "prisma": "^7.10.1",
     "typescript": "^5.9.3"
   },
-  "overrides": {
-    "@napi-rs/wasm-runtime": {
-      "@emnapi/runtime": "2.0.0-beta.3"
-    }
+  "engines": {
+    "node": ">=22 <27"
   }
 }
