@@ -1,6 +1,5 @@
 ---
 import "../styles/site.css";
-import "../styles/motion.css";
 import { SITE_CONTENT } from "../data/site";
 
 interface Props {
@@ -14,7 +13,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,9 +31,5 @@ const {
   </head>
   <body class="antialiased">
     <slot />
-    <script>
-      import { initializeScrollMotion } from "../scripts/revealOnScroll";
-      initializeScrollMotion();
-    </script>
   </body>
 </html>

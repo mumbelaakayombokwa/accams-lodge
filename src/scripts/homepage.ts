@@ -8,11 +8,10 @@ const eventBranchSelect = getRequiredElement<HTMLSelectElement>("event-branch");
 const siteDialog = getRequiredElement<HTMLDivElement>("site-dialog");
 const bookingDialogPanel = getRequiredElement<HTMLDivElement>("booking-dialog-panel");
 const accountDialogPanel = getRequiredElement<HTMLDivElement>("signup-or-signin");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function scrollToElement(target: HTMLElement, block: ScrollLogicalPosition = "start"): void {
   target.scrollIntoView({
-    behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+    behavior: "auto",
     block,
   });
 }

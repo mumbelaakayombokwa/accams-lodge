@@ -12,14 +12,14 @@ const events = SITE_CONTENT.events;
 
 <section id="events" class="events-section py-16 sm:py-24 lg:py-32">
   <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-    <div class="section-heading reveal">
+    <div class="section-heading">
       <span class="section-number">V</span>
       <div><p class="eyebrow">{events.eyebrow}</p><h2>{events.title}</h2></div>
     </div>
     <div class="grid gap-5 lg:grid-cols-2">
       {events.offerings.map((offering) => (
-        <article class="event-panel reveal" data-scroll-frame data-scroll-motion="standard">
-          <img class="event-panel__image" data-image-reveal data-scroll-image src={offering.image.src} alt={offering.image.alt} loading="lazy" />
+        <article class="event-panel">
+          <img class="event-panel__image" src={offering.image.src} alt={offering.image.alt} loading="lazy" />
           <span class="event-panel__shade" aria-hidden="true"></span>
           <div class="event-panel__content">
             <p class="eyebrow">{offering.eyebrow}</p>
@@ -31,7 +31,7 @@ const events = SITE_CONTENT.events;
       ))}
     </div>
 
-    <div class="event-enquiry reveal mt-8 grid gap-7 rounded-xl border border-stone-300/80 bg-[#FAF8F4] p-5 sm:p-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-12 lg:p-10">
+    <div class="event-enquiry mt-8 grid gap-7 rounded-xl border border-stone-300/80 bg-[#FAF8F4] p-5 sm:p-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-12 lg:p-10">
       <div class="max-w-md">
         <p class="eyebrow">Plan an occasion</p>
         <h3 class="mt-3 font-display text-3xl leading-tight text-espresso sm:text-4xl">Tell us what you’re bringing together.</h3>

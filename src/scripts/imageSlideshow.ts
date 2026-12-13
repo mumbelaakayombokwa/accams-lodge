@@ -1,5 +1,3 @@
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
 document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((gallery) => {
   const track = gallery.querySelector<HTMLElement>("[data-gallery-track]");
   const cards = Array.from(gallery.querySelectorAll<HTMLElement>("[data-gallery-card]"));
@@ -21,7 +19,7 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
 
   const total = cards.length;
   let activeIndex = 0;
-  let animationFrame: number | null = null;
+  let activeIndexUpdateFrame: number | null = null;
   let lightboxTrigger: HTMLButtonElement | null = null;
 
   const normalizeIndex = (index: number): number => {
@@ -51,7 +49,7 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
   };
 
   const updateActiveIndex = (): void => {
-    animationFrame = null;
+    activeIndexUpdateFrame = null;
     const trackLeft = track.getBoundingClientRect().left;
     let closestIndex = 0;
     let closestDistance = Number.POSITIVE_INFINITY;
@@ -69,8 +67,8 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
   };
 
   const scheduleActiveIndexUpdate = (): void => {
-    if (animationFrame !== null) return;
-    animationFrame = window.requestAnimationFrame(updateActiveIndex);
+    if (activeIndexUpdateFrame !== null) return;
+    activeIndexUpdateFrame = window.requestAnimationFrame(updateActiveIndex);
   };
 
   const alignTrackTo = (index: number, behavior: ScrollBehavior): void => {
@@ -81,7 +79,7 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
 
   const goTo = (index: number): void => {
     const nextIndex = normalizeIndex(index);
-    alignTrackTo(nextIndex, reducedMotion.matches ? "auto" : "smooth");
+    alignTrackTo(nextIndex, "auto");
     activeIndex = nextIndex;
     updateCounter();
     if (lightbox.open) updateLightbox(activeIndex);
