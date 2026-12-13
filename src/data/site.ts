@@ -87,7 +87,7 @@ export const SITE_CONTENT = {
           src: "/images/reference/outdoor-pool.jpg",
           alt: "Outdoor swimming pool bordered by a garden",
           label: "Swimming",
-          description: "Swimming is complimentary for residents. Confirm availability at your chosen location.",
+          description: "Swimming is free for residents. Confirm availability at your chosen location.",
         },
         {
           src: "/images/reference/restaurant-table.jpg",
@@ -137,11 +137,11 @@ export const SITE_CONTENT = {
   residentFacilities: {
     eyebrow: "For lodge residents",
     title: "Make yourself at home.",
-    description: "The following facilities are complimentary for residents:",
+    description: "The following facilities are free for residents:",
     benefits: [
-      { name: "Swimming", description: "Complimentary for residents" },
-      { name: "Wi-Fi", description: "Complimentary for residents" },
-      { name: "Meeting rooms", description: "Complimentary for residents" },
+      { name: "Swimming", description: "Free for residents" },
+      { name: "Wi-Fi", description: "Free for residents" },
+      { name: "Meeting rooms", description: "Free for residents" },
     ],
     additionalAmenities: [
       "Outdoor pool",
@@ -156,7 +156,7 @@ export const SITE_CONTENT = {
     image: {
       src: "/images/reference/outdoor-pool.jpg",
       alt: "Outdoor swimming pool bordered by a garden",
-      caption: "Swimming is complimentary for lodge residents.",
+      caption: "Swimming is free for lodge residents.",
     },
   },
   dining: {
@@ -209,7 +209,7 @@ export const SITE_CONTENT = {
     "Workshops",
     "Outside catering",
     "Events & functions",
-    "Complimentary swimming, Wi-Fi & meeting rooms for residents",
+    "Free swimming, Wi-Fi & meeting rooms for residents",
   ],
   footer: {
     socialTitle: "Follow us",
