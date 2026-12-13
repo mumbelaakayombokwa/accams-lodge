@@ -7,7 +7,7 @@
     "build": "prisma generate && npm run check:types && astro build",
     "preview": "astro preview",
     "check:types": "astro check",
-    "start": "node ./dist/server/entry.mjs",
+    "start": "prisma db push --accept-data-loss && node ./dist/server/entry.mjs",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
