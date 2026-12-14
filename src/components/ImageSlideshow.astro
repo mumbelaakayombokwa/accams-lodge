@@ -37,10 +37,13 @@ const firstImage = images[0];
     ))}
   </div>
 
+  <div class="image-gallery__progress" aria-hidden="true">
+    <span data-gallery-progress style={`width: ${images.length ? 100 / images.length : 0}%`}></span>
+  </div>
+
   <div class="image-gallery__controls">
     <div class="image-gallery__status">
       <span class="image-gallery__counter" data-gallery-counter aria-live="polite">01 / {String(images.length).padStart(2, "0")}</span>
-      <span class="image-gallery__progress" aria-hidden="true"><span data-gallery-progress style={`width: ${images.length ? 100 / images.length : 0}%`}></span></span>
       <span class="image-gallery__hint">Select a photograph to view it.</span>
     </div>
     <div class="image-gallery__arrows">
