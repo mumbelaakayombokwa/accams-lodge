@@ -6,7 +6,6 @@
   ],
   "exclude": [
     "dist",
-    "server",
     "node_modules"
   ]
 }

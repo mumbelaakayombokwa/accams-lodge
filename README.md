@@ -1,6 +1,6 @@
 # Acamm's Lodge
 
-Astro serves the lodge website, account pages, review API, and admin review tools from one Node service. PostgreSQL access uses Prisma. The existing `server/` directory is retained and is not part of this Astro service.
+Astro serves the lodge website, account pages, review API, and admin review tools from one Node service. PostgreSQL access uses Prisma.
 
 ## Local development
 

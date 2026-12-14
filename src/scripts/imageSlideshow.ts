@@ -27,6 +27,10 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
     return ((integer % total) + total) % total;
   };
   const getSlide = (index: number): HTMLElement => cards[normalizeIndex(index)]!;
+  const warmImage = (index: number): void => {
+    const image = getSlide(index).querySelector<HTMLImageElement>("img");
+    if (image?.loading === "lazy") image.loading = "eager";
+  };
 
   const updateCounter = (): void => {
     if (counter) counter.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
@@ -63,6 +67,7 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
     });
 
     activeIndex = closestIndex;
+    warmImage(activeIndex + 1);
     updateCounter();
   };
 
@@ -79,6 +84,8 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
 
   const goTo = (index: number): void => {
     const nextIndex = normalizeIndex(index);
+    warmImage(nextIndex);
+    warmImage(nextIndex + 1);
     alignTrackTo(nextIndex, "auto");
     activeIndex = nextIndex;
     updateCounter();
@@ -131,5 +138,6 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
     }
   });
 
+  warmImage(activeIndex + 1);
   scheduleActiveIndexUpdate();
 });
