@@ -16,6 +16,15 @@ function scrollToElement(target: HTMLElement, block: ScrollLogicalPosition = "st
   });
 }
 
+function scrollToElementAfterOverlayClose(target: HTMLElement): void {
+  // Allow the overlay and body scroll lock to settle before scrolling on mobile browsers.
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      if (target.isConnected) scrollToElement(target);
+    });
+  });
+}
+
 function isBranchKey(value: string | undefined): value is BranchKey {
   return value !== undefined && Object.hasOwn(BRANCHES, value);
 }
@@ -222,7 +231,7 @@ function navigateFromMenu(link: HTMLAnchorElement, event: MouseEvent): void {
     `${window.location.pathname}${window.location.search}${link.hash}`,
   );
   syncOverlayFromLocation();
-  scrollToElement(target);
+  scrollToElementAfterOverlayClose(target);
 }
 
 menuButton.addEventListener("click", () => {
