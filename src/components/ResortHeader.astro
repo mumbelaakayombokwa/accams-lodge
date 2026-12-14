@@ -1,5 +1,7 @@
 ---
 import { SITE_CONTENT } from "../data/site";
+import receptionImage from "../assets/images/acamms-reception.jpg";
+import ResponsiveImage from "./ResponsiveImage.astro";
 
 const { brand, header, contact } = SITE_CONTENT;
 ---
@@ -12,7 +14,15 @@ const { brand, header, contact } = SITE_CONTENT;
     </button>
 
     <a href="#lodge" class="site-header__brand" aria-label={brand.accessibleName}>
-      <img src={brand.logo} alt="" />
+      <ResponsiveImage
+        src={brand.logo}
+        alt=""
+        sizes="(max-width: 640px) 2.35rem, 2.9rem"
+        widths={[48, 72, 96, 144]}
+        quality={90}
+        loading="eager"
+        fetchpriority="high"
+      />
       <span class="site-header__brand-copy">
         <span id="brand-name" class="site-header__brand-name">{brand.name}</span>
         <span id="brand-tagline" class="site-header__brand-tagline">{brand.tagline}</span>
@@ -37,7 +47,11 @@ const { brand, header, contact } = SITE_CONTENT;
 
       <aside class="site-menu__contact">
         <div class="site-menu__contact-image">
-          <img src="/images/acamms-reception.jpg" alt={`${brand.fullName} reception in Roma, Lusaka`} loading="lazy" />
+          <ResponsiveImage
+            src={receptionImage}
+            alt={`${brand.fullName} reception in Roma, Lusaka`}
+            sizes="(min-width: 900px) 28rem, calc(100vw - 2.5rem)"
+          />
         </div>
         <div class="site-menu__contact-copy">
           <p class="site-menu__contact-label">{contact.receptionHours}</p>

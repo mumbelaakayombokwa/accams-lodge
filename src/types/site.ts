@@ -1,3 +1,4 @@
+import type { ImageMetadata } from "astro";
 import type { ImageSlide } from "./media";
 
 export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "twitter" | "x";
@@ -21,7 +22,7 @@ export interface SiteContent {
     tagline: string;
     fullName: string;
     accessibleName: string;
-    logo: string;
+    logo: ImageMetadata;
   };
   contact: {
     receptionPhone: string;
@@ -56,7 +57,7 @@ export interface SiteContent {
     description: string;
     bookingNote: string;
     amenities: readonly string[];
-    image: { src: string; alt: string };
+    image: { src: ImageMetadata; alt: string };
   };
   residentFacilities: {
     eyebrow: string;
@@ -65,7 +66,7 @@ export interface SiteContent {
     benefits: readonly { name: string; description: string }[];
     additionalAmenities: readonly string[];
     availabilityNote: string;
-    image: { src: string; alt: string; caption: string };
+    image: { src: ImageMetadata; alt: string; caption: string };
   };
   dining: {
     eyebrow: string;
@@ -73,7 +74,7 @@ export interface SiteContent {
     description: string;
     services: readonly string[];
     contactLabel: string;
-    image: { src: string; alt: string; caption: string };
+    image: { src: ImageMetadata; alt: string; caption: string };
   };
   events: {
     eyebrow: string;
@@ -84,7 +85,7 @@ export interface SiteContent {
       title: string;
       description: string;
       actionLabel: string;
-      image: { src: string; alt: string };
+      image: { src: ImageMetadata; alt: string };
     }[];
   };
   services: readonly string[];

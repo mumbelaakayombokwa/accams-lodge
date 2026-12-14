@@ -1,5 +1,6 @@
 ---
 import { SITE_CONTENT } from "../data/site";
+import ResponsiveImage from "./ResponsiveImage.astro";
 import type { Branch } from "../types/lodging";
 
 interface Props {
@@ -19,7 +20,12 @@ const events = SITE_CONTENT.events;
     <div class="grid gap-5 lg:grid-cols-2">
       {events.offerings.map((offering) => (
         <article class="event-panel">
-          <img class="event-panel__image" src={offering.image.src} alt={offering.image.alt} loading="lazy" />
+          <ResponsiveImage
+            class="event-panel__image"
+            src={offering.image.src}
+            alt={offering.image.alt}
+            sizes="(min-width: 1024px) 50vw, calc(100vw - 2.5rem)"
+          />
           <span class="event-panel__shade" aria-hidden="true"></span>
           <div class="event-panel__content">
             <p class="eyebrow">{offering.eyebrow}</p>

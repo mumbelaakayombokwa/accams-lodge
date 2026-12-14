@@ -1,6 +1,7 @@
 ---
 import FollowUs from "./FollowUs.astro";
 import FacilitiesList from "./FacilitiesList.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
 import { FACILITIES, SITE_CONTENT, SOCIAL_PROFILES } from "../data/site";
 import type { Branch } from "../types/lodging";
 
@@ -18,7 +19,12 @@ const phoneHref = `tel:${contact.receptionPhone.replace(/\s/g, "")}`;
   <div class="site-footer__main mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
     <div class="site-footer__brand-column">
       <a href="/#lodge" class="site-footer__brand" aria-label={SITE_CONTENT.brand.accessibleName}>
-        <img src={SITE_CONTENT.brand.logo} alt="" loading="lazy" />
+        <ResponsiveImage
+          src={SITE_CONTENT.brand.logo}
+          alt=""
+          sizes="2.6rem"
+          widths={[48, 72, 96, 144]}
+        />
         <span>
           <span class="site-footer__brand-name block">{SITE_CONTENT.brand.name}</span>
           <span class="site-footer__brand-tagline block">{SITE_CONTENT.brand.tagline}</span>

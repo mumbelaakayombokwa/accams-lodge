@@ -1,4 +1,14 @@
 import type { SiteContent, SocialProfile } from "../types/site";
+import logo from "../assets/images/acamm-logo.png";
+import accommodationRoom from "../assets/images/reference/accommodation-room.jpg";
+import accommodationSuite from "../assets/images/reference/accommodation-suite.jpg";
+import outdoorPool from "../assets/images/reference/outdoor-pool.jpg";
+import restaurantTable from "../assets/images/reference/restaurant-table.jpg";
+import conferenceRoom from "../assets/images/acamms-conference.jpg";
+import celebrationVenue from "../assets/images/reference/celebration-venue.jpg";
+import gardenVilla from "../assets/images/reference/garden-villa.jpg";
+import lodgeExterior from "../assets/images/reference/lodge-exterior.jpg";
+import heroRoom from "../assets/images/hero-room.jpg";
 
 const RECEPTION_HOURS = "6 AM–9 PM";
 const CHECK_IN_TIME = "2 PM–11:30 PM";
@@ -24,7 +34,7 @@ export const SITE_CONTENT = {
     tagline: BRAND_TAGLINE,
     fullName: BRAND_NAME,
     accessibleName: `${BRAND_NAME} home`,
-    logo: "/images/acamm-logo.png",
+    logo,
   },
   contact: {
     receptionPhone: "+260 979 569 759",
@@ -72,49 +82,49 @@ export const SITE_CONTENT = {
       label: `${BRAND_NAME} photo gallery`,
       images: [
         {
-          src: "/images/reference/accommodation-room.jpg",
+          src: accommodationRoom,
           alt: "Comfortably furnished guest room",
           label: "Accommodation",
           description: "Air-conditioned accommodation. Ask reception about availability at your chosen location.",
         },
         {
-          src: "/images/reference/accommodation-suite.jpg",
+          src: accommodationSuite,
           alt: "Guest room with a separate sitting area",
           label: "A place to settle in",
           description: "Contact reception to confirm room availability and current rates.",
         },
         {
-          src: "/images/reference/outdoor-pool.jpg",
+          src: outdoorPool,
           alt: "Outdoor swimming pool bordered by a garden",
           label: "Swimming",
           description: "Swimming is free for residents. Confirm availability at your chosen location.",
         },
         {
-          src: "/images/reference/restaurant-table.jpg",
+          src: restaurantTable,
           alt: "Restaurant table prepared for dining",
           label: "Restaurant and bar",
           description: "Ask reception about menus, service times, and outside catering.",
         },
         {
-          src: "/images/acamms-conference.jpg",
+          src: conferenceRoom,
           alt: `Conference room at ${BRAND_NAME} in Roma, Lusaka`,
           label: "Meetings",
           description: "The Roma lodge has an executive conference room.",
         },
         {
-          src: "/images/reference/celebration-venue.jpg",
+          src: celebrationVenue,
           alt: "Banquet tables arranged in an event venue",
           label: "Events and functions",
           description: "Contact reception to discuss venue availability and arrangements.",
         },
         {
-          src: "/images/reference/garden-villa.jpg",
+          src: gardenVilla,
           alt: "A garden framed by tropical greenery",
           label: "Garden setting",
           description: "A quiet garden setting for a pause between plans.",
         },
         {
-          src: "/images/reference/lodge-exterior.jpg",
+          src: lodgeExterior,
           alt: "A lodge building set among palm trees",
           label: "A warm welcome",
           description: "Contact reception for directions to your chosen Acamms location.",
@@ -130,7 +140,7 @@ export const SITE_CONTENT = {
     bookingNote: `Check-in: ${CHECK_IN_TIME} · Check-out: ${CHECK_OUT_TIME}`,
     amenities: ["Private bathroom", "Refrigerator", "Free toiletries", "LCD TV", "Daily housekeeping"],
     image: {
-      src: "/images/hero-room.jpg",
+      src: heroRoom,
       alt: "Guest room with a double bed, seating area, and balcony doors",
     },
   },
@@ -154,7 +164,7 @@ export const SITE_CONTENT = {
     ],
     availabilityNote: "Amenities can vary by location. Contact reception to confirm what is available at your chosen lodge.",
     image: {
-      src: "/images/reference/outdoor-pool.jpg",
+      src: outdoorPool,
       alt: "Outdoor swimming pool bordered by a garden",
       caption: "Swimming is free for lodge residents.",
     },
@@ -167,7 +177,7 @@ export const SITE_CONTENT = {
     services: ["Restaurant", "Bar", "Outside catering"],
     contactLabel: "Ask reception",
     image: {
-      src: "/images/reference/restaurant-table.jpg",
+      src: restaurantTable,
       alt: "Restaurant table prepared for dining",
       caption: "Ask reception about dining and outside catering.",
     },
@@ -184,7 +194,7 @@ export const SITE_CONTENT = {
           "Conference and boardroom facilities and workshops are offered. The Roma lodge has an executive conference room. Contact reception to confirm availability at your chosen location.",
         actionLabel: "Enquire about a meeting",
         image: {
-          src: "/images/acamms-conference.jpg",
+          src: conferenceRoom,
           alt: `Conference room at ${BRAND_NAME} in Roma, Lusaka`,
         },
       },
@@ -196,7 +206,7 @@ export const SITE_CONTENT = {
           "Venue is offered free for birthday parties, tea parties, weddings, bridal parties, and cooperative functions. Contact reception to confirm availability and arrangements.",
         actionLabel: "Plan an occasion",
         image: {
-          src: "/images/reference/celebration-venue.jpg",
+          src: celebrationVenue,
           alt: "Banquet tables arranged in an event venue",
         },
       },

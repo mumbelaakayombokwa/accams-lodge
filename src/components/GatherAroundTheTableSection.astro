@@ -1,5 +1,6 @@
 ---
 import { SITE_CONTENT } from "../data/site";
+import ResponsiveImage from "./ResponsiveImage.astro";
 
 const dining = SITE_CONTENT.dining;
 ---
@@ -12,7 +13,11 @@ const dining = SITE_CONTENT.dining;
     </div>
     <div class="dining-layout grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
       <figure class="dining-image image-frame lg:col-span-7">
-        <img src={dining.image.src} alt={dining.image.alt} loading="lazy" />
+        <ResponsiveImage
+          src={dining.image.src}
+          alt={dining.image.alt}
+          sizes="(min-width: 1024px) 58vw, calc(100vw - 2.5rem)"
+        />
         <figcaption>{dining.image.caption}</figcaption>
       </figure>
       <div class="lg:col-span-5">

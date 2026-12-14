@@ -1,5 +1,6 @@
 ---
 import { SITE_CONTENT } from "../data/site";
+import ResponsiveImage from "./ResponsiveImage.astro";
 
 const accommodation = SITE_CONTENT.accommodation;
 const { checkIn, checkOut } = SITE_CONTENT.contact;
@@ -14,7 +15,11 @@ const { checkIn, checkOut } = SITE_CONTENT.contact;
 
     <div class="accommodation-overview grid gap-6 lg:grid-cols-[1.15fr_.85fr] lg:gap-8">
       <figure class="accommodation-visual">
-        <img src={accommodation.image.src} alt={accommodation.image.alt} loading="lazy" />
+        <ResponsiveImage
+          src={accommodation.image.src}
+          alt={accommodation.image.alt}
+          sizes="(min-width: 1024px) 56vw, calc(100vw - 2.5rem)"
+        />
         <figcaption><span class="eyebrow">{SITE_CONTENT.brand.fullName}</span><span>Room to settle in</span></figcaption>
       </figure>
 

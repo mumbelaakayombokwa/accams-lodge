@@ -1,5 +1,6 @@
 ---
 import { SITE_CONTENT } from "../data/site";
+import ResponsiveImage from "./ResponsiveImage.astro";
 
 const facilities = SITE_CONTENT.residentFacilities;
 const contact = SITE_CONTENT.contact;
@@ -14,7 +15,11 @@ const contact = SITE_CONTENT.contact;
       </div>
       <p class="max-w-lg text-sm leading-7 text-stone-600">{facilities.description} Ask reception to confirm which facilities are available at your chosen location.</p>
       <figure class="wellness-image image-frame mt-8">
-        <img src={facilities.image.src} alt={facilities.image.alt} loading="lazy" />
+        <ResponsiveImage
+          src={facilities.image.src}
+          alt={facilities.image.alt}
+          sizes="(min-width: 1024px) 58vw, calc(100vw - 2.5rem)"
+        />
         <figcaption>{facilities.image.caption}</figcaption>
       </figure>
     </div>

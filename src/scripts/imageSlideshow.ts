@@ -44,7 +44,7 @@ document.querySelectorAll<HTMLElement>("[data-image-slideshow]").forEach((galler
     if (!image) return;
 
     activeIndex = nextIndex;
-    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.src = image.dataset.fullSrc || image.currentSrc || image.src;
     lightboxImage.alt = image.alt;
     if (lightboxTitle) lightboxTitle.textContent = slide.querySelector<HTMLElement>(".gallery-card__caption > span:nth-child(2)")?.textContent?.trim() ?? image.alt;
     if (lightboxDescription) lightboxDescription.textContent = image.dataset.description ?? "";

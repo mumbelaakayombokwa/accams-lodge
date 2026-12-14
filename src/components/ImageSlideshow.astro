@@ -1,5 +1,6 @@
 ---
 import type { ImageSlide } from "../types/media";
+import ResponsiveImage from "./ResponsiveImage.astro";
 
 interface Props {
   images: ImageSlide[];
@@ -15,12 +16,15 @@ const firstImage = images[0];
     {images.map((image, index) => (
       <figure class="gallery-card" data-gallery-card>
         <button type="button" class="gallery-card__open" data-gallery-open={index} aria-label={`View photo: ${image.label ?? image.alt}`}>
-          <img
+          <ResponsiveImage
             src={image.src}
             alt={image.alt}
-            data-description={image.description ?? ""}
+            sizes="(min-width: 740px) 620px, 84vw"
+            widths={[320, 480, 640, 960, 1280]}
+            description={image.description}
             fetchpriority={index === 0 ? "high" : "auto"}
             loading={index <= 1 ? "eager" : "lazy"}
+            fullSize
           />
           <span class="gallery-card__shade" aria-hidden="true"></span>
         </button>
@@ -47,7 +51,7 @@ const firstImage = images[0];
 
   <dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Lodge photo">
     <button type="button" class="gallery-lightbox__close" data-gallery-close aria-label="Close photo">×</button>
-    <img class="gallery-lightbox__image" data-gallery-lightbox-image src={firstImage?.src} alt={firstImage?.alt ?? "Lodge photo"} />
+    <img class="gallery-lightbox__image" data-gallery-lightbox-image alt={firstImage?.alt ?? "Lodge photo"} />
     <div class="gallery-lightbox__controls">
       <button type="button" class="gallery-lightbox__step" data-gallery-lightbox-prev>← Previous</button>
       <div class="text-center">

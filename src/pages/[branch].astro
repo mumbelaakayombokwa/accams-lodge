@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
 import { BRANCHES, BRANCH_ORDER } from "../data/branches";
 import { SITE_CONTENT } from "../data/site";
 import type { Branch, BranchKey } from "../types/lodging";
@@ -29,7 +30,15 @@ const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURICom
   <header class="branch-page-header">
     <div class="branch-page-header__inner mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
       <a href="/" class="branch-page-brand" aria-label={SITE_CONTENT.brand.accessibleName}>
-        <img src={SITE_CONTENT.brand.logo} alt="" />
+        <ResponsiveImage
+          src={SITE_CONTENT.brand.logo}
+          alt=""
+          sizes="(max-width: 640px) 1.9rem, 2.3rem"
+          widths={[48, 72, 96, 144]}
+          quality={90}
+          loading="eager"
+          fetchpriority="high"
+        />
         <span>{SITE_CONTENT.brand.name}<small>{SITE_CONTENT.brand.tagline}</small></span>
       </a>
       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="button-primary branch-page-contact">WhatsApp reception <span aria-hidden="true">&nearr;</span></a>
